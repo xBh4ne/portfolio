@@ -6,8 +6,6 @@ type MotionLabels = {
   label: string;
   on: string;
   off: string;
-  enable: string;
-  disable: string;
 };
 
 export default function MotionToggle({
@@ -20,7 +18,6 @@ export default function MotionToggle({
   showLabel?: boolean;
 }) {
   const { enabled, toggle } = useMotionPreference();
-  const accessibleLabel = enabled ? labels.disable : labels.enable;
 
   return (
     <button
@@ -28,8 +25,6 @@ export default function MotionToggle({
       className={`motion-toggle ${enabled ? "is-on" : "is-off"} ${className}`}
       onClick={toggle}
       aria-pressed={enabled}
-      aria-label={accessibleLabel}
-      title={accessibleLabel}
     >
       <span className="motion-toggle__bars" aria-hidden="true">
         <i />
@@ -38,7 +33,7 @@ export default function MotionToggle({
       </span>
       {showLabel ? (
         <span className="motion-toggle__text">
-          <span className="motion-toggle__name">{labels.label}</span>
+          {labels.label}{" "}
           <span className="motion-toggle__state">
             {enabled ? labels.on : labels.off}
           </span>

@@ -38,6 +38,7 @@ export default function SiteFooter({ t }: { t: Translations }) {
                     aria-label={`${name} — ${t.common.opensInNewTab}`}
                   >
                     <SocialIcon icon={item.icon} />
+                    <span>{name}</span>
                     <ArrowUpRight size={12} aria-hidden="true" />
                   </a>
                 </li>
@@ -53,7 +54,8 @@ export default function SiteFooter({ t }: { t: Translations }) {
         <div className="footer__bottom">
           <p>{t.footer.copyright}</p>
           <p className="footer__meta">
-            {t.brand.role} — {t.brand.location}
+            <span>{t.brand.role}</span>
+            <span>{t.brand.location}</span>
           </p>
           <a className="footer__top-link" href="#home">
             {t.common.backToTop}

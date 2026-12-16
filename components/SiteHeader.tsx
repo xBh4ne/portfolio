@@ -7,7 +7,7 @@ import { useMotionPreference } from "@/lib/motion-preference";
 import { SOCIAL_LABELS } from "@/lib/site";
 import type { Lang, Translations } from "@/locales";
 import { SocialIcon } from "./icons/BrandIcons";
-import { PixelMark, PixelStar } from "./icons/PixelMark";
+import { PixelMark } from "./icons/PixelMark";
 import LanguageSwitch from "./LanguageSwitch";
 import MotionToggle from "./MotionToggle";
 
@@ -19,22 +19,6 @@ type SiteHeaderProps = {
   cta: string;
   email: string;
   social: Translations["contactMe"]["social"];
-};
-
-const listVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.055, delayChildren: 0.14 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 26 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
-  },
 };
 
 export default function SiteHeader({
@@ -147,13 +131,11 @@ export default function SiteHeader({
     });
   };
 
-  const panelDuration = enabled ? 0.5 : 0;
-
   return (
     <>
       <header
         className={`site-header ${scrolled ? "site-header--scrolled" : ""} intro-fade`}
-        style={{ "--delay": "60ms" } as React.CSSProperties}
+        style={{ "--delay": "40ms" } as React.CSSProperties}
       >
         <div className="shell">
           <div className="header-bar">
@@ -179,9 +161,7 @@ export default function SiteHeader({
                 <span className="menu-trigger__label">
                   {navbar.menu.label.open}
                 </span>
-                <span className="menu-trigger__icon" aria-hidden="true">
-                  <Menu size={17} strokeWidth={2} />
-                </span>
+                <Menu size={17} strokeWidth={1.8} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -200,12 +180,14 @@ export default function SiteHeader({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: enabled ? 0.32 : 0, ease: "easeOut" }}
+            transition={{
+              duration: enabled ? 0.18 : 0,
+              ease: "easeOut",
+            }}
           >
             <h2 id="menu-overlay-title" className="sr-only">
               {navbar.menu.dialogLabel}
             </h2>
-            <div className="menu-overlay__bg" aria-hidden="true" />
 
             <div className="menu-overlay__top">
               <div className="shell">
@@ -231,9 +213,7 @@ export default function SiteHeader({
                     <span className="menu-trigger__label">
                       {navbar.menu.label.close}
                     </span>
-                    <span className="menu-trigger__icon" aria-hidden="true">
-                      <X size={18} strokeWidth={2} />
-                    </span>
+                    <X size={18} strokeWidth={1.8} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -241,27 +221,10 @@ export default function SiteHeader({
 
             <div className="menu-overlay__scroll">
               <div className="shell menu-overlay__grid">
-                <m.nav
-                  className="menu-nav"
-                  aria-label={navbar.menu.dialogLabel}
-                  variants={listVariants}
-                  initial={enabled ? "hidden" : false}
-                  animate="visible"
-                >
+                <nav className="menu-nav" aria-label={navbar.menu.dialogLabel}>
                   <ul className="menu-nav__list">
                     {navbar.menu.voices.map((voice) => (
-                      <m.li
-                        key={voice.id}
-                        className="menu-nav__item"
-                        variants={
-                          enabled
-                            ? itemVariants
-                            : {
-                                hidden: { opacity: 1, y: 0 },
-                                visible: { opacity: 1, y: 0 },
-                              }
-                        }
-                      >
+                      <li key={voice.id} className="menu-nav__item">
                         <a
                           className="menu-link"
                           href={`#${voice.id}`}
@@ -275,46 +238,30 @@ export default function SiteHeader({
                           </span>
                           <ArrowUpRight
                             className="menu-link__arrow"
-                            size={28}
+                            size={24}
                             strokeWidth={1.5}
                             aria-hidden="true"
                           />
                         </a>
-                      </m.li>
+                      </li>
                     ))}
                   </ul>
-                </m.nav>
+                </nav>
 
-                <m.aside
-                  className="menu-aside"
-                  initial={
-                    enabled ? { opacity: 0, y: 24 } : { opacity: 1, y: 0 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: panelDuration,
-                    delay: enabled ? 0.22 : 0,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <p className="menu-aside__eyebrow">
-                    <PixelStar className="pixel-star" />
-                    {brand.role}
-                  </p>
+                <aside className="menu-aside">
+                  <p className="menu-aside__role">{brand.role}</p>
                   <a className="menu-aside__email" href={`mailto:${email}`}>
                     {email}
                   </a>
                   <p className="menu-aside__location">{brand.location}</p>
 
-                  <div className="menu-aside__divider" aria-hidden="true" />
-
-                  <ul className="social-list">
+                  <ul className="contact-links menu-aside__links">
                     {social.items.map((item) => {
                       const name = SOCIAL_LABELS[item.icon] ?? item.icon;
                       return (
                         <li key={item.icon}>
                           <a
-                            className="social-pill"
+                            className="text-link"
                             href={item.link}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -322,13 +269,13 @@ export default function SiteHeader({
                           >
                             <SocialIcon
                               icon={item.icon}
-                              className="social-pill__icon"
+                              className="text-link__icon"
                             />
                             <span>{name}</span>
                             <ArrowUpRight
-                              size={14}
+                              size={13}
                               aria-hidden="true"
-                              className="social-pill__arrow"
+                              className="text-link__arrow"
                             />
                           </a>
                         </li>
@@ -348,16 +295,9 @@ export default function SiteHeader({
                     onClick={(event) => handleNavigate(event, "contact")}
                   >
                     {cta}
-                    <span className="btn__icon" aria-hidden="true">
-                      <ArrowUpRight size={17} />
-                    </span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
-
-                  <p className="status-pill menu-aside__status">
-                    <span className="status-dot" aria-hidden="true" />
-                    {brand.availability}
-                  </p>
-                </m.aside>
+                </aside>
               </div>
             </div>
           </m.div>

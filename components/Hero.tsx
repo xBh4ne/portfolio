@@ -1,9 +1,7 @@
-import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
-import { CV_PATH, SOCIAL_LABELS, STACK_LABELS } from "@/lib/site";
+import { ArrowUpRight, Download } from "lucide-react";
+import { CV_PATH, SOCIAL_LABELS } from "@/lib/site";
 import type { Translations } from "@/locales";
 import { SocialIcon } from "./icons/BrandIcons";
-import { PixelStar } from "./icons/PixelMark";
-import Marquee from "./Marquee";
 import HeroPrismScene from "./PrismScene";
 
 function splitDescription(description: string) {
@@ -17,18 +15,9 @@ function splitDescription(description: string) {
 
 export default function Hero({ t }: { t: Translations }) {
   const { lead, accent } = splitDescription(t.hero.description);
-  const marqueeItems = [
-    t.hero.role,
-    ...t.techStack.stacks.map((stack) => STACK_LABELS[stack] ?? stack),
-  ];
 
   return (
     <section id="home" className="hero">
-      <div className="hero__backdrop" aria-hidden="true">
-        <div className="hero__glow" />
-        <div className="hero__grid-lines" />
-      </div>
-
       <div className="shell hero__inner">
         <div className="hero__layout">
           <div className="hero__content">
@@ -36,14 +25,11 @@ export default function Hero({ t }: { t: Translations }) {
               className="hero__topline intro-fade"
               style={{ "--delay": "30ms" } as React.CSSProperties}
             >
-              <span className="eyebrow">
-                <PixelStar className="eyebrow__star" />
-                {t.hero.overTitle}
-              </span>
-              <span className="status-pill">
+              <p className="hero__intro">{t.hero.overTitle}</p>
+              <p className="hero__availability">
                 <span className="status-dot" aria-hidden="true" />
                 {t.brand.availability}
-              </span>
+              </p>
             </div>
 
             <h1 className="hero__title">
@@ -51,10 +37,7 @@ export default function Hero({ t }: { t: Translations }) {
                 <span className="line-inner">{t.hero.title.partOne}</span>
               </span>
               <span className="hero__title-row hero__title-row--display line-mask">
-                <span className="line-inner">
-                  {t.hero.title.highlight}
-                  <PixelStar className="hero__title-star" />
-                </span>
+                <span className="line-inner">{t.hero.title.highlight}</span>
               </span>
               <span className="hero__title-row hero__title-row--sub line-mask">
                 <span className="line-inner">{t.hero.title.partTwo}</span>
@@ -64,7 +47,7 @@ export default function Hero({ t }: { t: Translations }) {
             <div className="hero__bottom">
               <p
                 className="hero__desc intro-rise"
-                style={{ "--delay": "270ms" } as React.CSSProperties}
+                style={{ "--delay": "140ms" } as React.CSSProperties}
               >
                 <span className="hero__desc-lead">{lead}</span>
                 {accent ? (
@@ -77,14 +60,12 @@ export default function Hero({ t }: { t: Translations }) {
 
               <div
                 className="hero__actions intro-rise"
-                style={{ "--delay": "330ms" } as React.CSSProperties}
+                style={{ "--delay": "210ms" } as React.CSSProperties}
               >
                 <div className="hero__buttons">
                   <a className="btn btn--primary" href="#contact">
                     {t.hero.buttons.primary}
-                    <span className="btn__icon" aria-hidden="true">
-                      <ArrowUpRight size={17} />
-                    </span>
+                    <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                   <a
                     className="btn btn--ghost"
@@ -105,7 +86,7 @@ export default function Hero({ t }: { t: Translations }) {
                     return (
                       <li key={item.icon}>
                         <a
-                          className="social-pill social-pill--sm"
+                          className="text-link"
                           href={item.link}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -113,13 +94,13 @@ export default function Hero({ t }: { t: Translations }) {
                         >
                           <SocialIcon
                             icon={item.icon}
-                            className="social-pill__icon"
+                            className="text-link__icon"
                           />
                           <span>{name}</span>
                           <ArrowUpRight
                             size={13}
                             aria-hidden="true"
-                            className="social-pill__arrow"
+                            className="text-link__arrow"
                           />
                         </a>
                       </li>
@@ -128,32 +109,11 @@ export default function Hero({ t }: { t: Translations }) {
                 </ul>
               </div>
             </div>
-
-            <div
-              className="hero__meta intro-fade"
-              style={{ "--delay": "390ms" } as React.CSSProperties}
-            >
-              <span className="hero__meta-item">
-                <MapPin size={13} aria-hidden="true" />
-                {t.brand.location}
-              </span>
-              <span className="hero__meta-sep" aria-hidden="true">
-                {"//"}
-              </span>
-              <span className="hero__meta-item">{t.brand.role}</span>
-              <a className="hero__scroll" href="#about">
-                <span className="hero__scroll-line" aria-hidden="true" />
-                {t.hero.scroll}
-                <ArrowDown size={13} aria-hidden="true" />
-              </a>
-            </div>
           </div>
 
           <HeroPrismScene className="hero__scene intro-fade" />
         </div>
       </div>
-
-      <Marquee items={marqueeItems} />
     </section>
   );
 }

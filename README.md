@@ -12,7 +12,7 @@
   </a>
 </p>
 
-Personal portfolio of **Jason Bini**, Junior Fullstack Web Developer based in Tolentino (MC), Italy. A dark editorial-tech single page with bilingual static routes, scroll-driven CSS motion, React interactions and a persistent motion switch.
+Personal portfolio of **Jason Bini**, Junior Fullstack Web Developer based in Tolentino (MC), Italy. A dark editorial portfolio with bilingual static routes, a custom crystal illustration, restrained motion and a persistent animation switch.
 
 **Live website:** [www.jasonbini.dev](https://www.jasonbini.dev)
 
@@ -20,28 +20,29 @@ Personal portfolio of **Jason Bini**, Junior Fullstack Web Developer based in To
 
 ## Highlights
 
-- **Dark editorial-tech design** — warm off-white type on near-black, amber accents, oversized Instrument Sans headlines, Instrument Serif italics, Geist Mono labels and Silkscreen pixel details.
+- **Editorial-tech design** — solid near-black surfaces, warm off-white type and a muted amber accent. Instrument Sans carries the whole hierarchy, including italic emphasis; Geist Mono is reserved for small metadata.
+- **Reviewed against no-slop-ui** — no glassmorphism, no decorative gradients, glows or gradient text, no pill buttons or oversized radii, no hover transforms or pointer parallax, no eyebrow-label template and no decorative marquee. Controls use 6–8px radii, framed work uses 12px radii.
 - **Bilingual static routes** — `/it` (default) and `/en`, fully rendered on the server with localized metadata, `hreflang`, canonical URLs, sitemap alternates and JSON-LD.
-- **Motion with an off switch** — Motion (formerly Framer Motion) for interactive islands, native CSS and scroll-driven animations for reveals, and a header toggle that turns every non-essential animation off (persisted in `localStorage`). `prefers-reduced-motion` is respected by default.
-- **Mobile-first performance** — Server Components by default, lazy-loaded Motion features, self-hosted subset fonts, AVIF/WebP responsive images and no smooth-scroll hijacking. Production build audited with Lighthouse: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** on mobile and desktop (local throttled audit, December 2026).
-- **Accessible interactions** — keyboard-accessible project carousel, focus-trapped full-screen menu, visible focus rings, skip link, native form validation, custom 404 page.
+- **Motion with an off switch** — Motion handles only interactive islands (menu fade and project carousel); scroll reveals and the hero illustration use CSS. A header toggle disables every non-essential animation and is persisted in `localStorage`. `prefers-reduced-motion` is respected by default.
+- **Mobile-first performance** — Server Components by default, lazy-loaded Motion features, two self-hosted font families, AVIF/WebP responsive images and no smooth-scroll hijacking. Production build audited with Lighthouse: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** on mobile and desktop (local throttled audit, December 2026).
+- **Accessible interactions** — keyboard-accessible project carousel, focus-trapped full-screen menu, visible focus rings, skip link, native form validation and a custom bilingual 404 page.
 - **SEO complete** — localized Open Graph/Twitter images, favicons, web manifest, `robots.txt`, localized sitemap and structured data (`Person`, `WebSite`, `ProfilePage`).
 
 ## Tech Stack
 
-| Technology                                                             | Purpose                                                               |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [Next.js 16](https://nextjs.org/) (App Router, Turbopack)              | Application framework                                                 |
-| [React 19](https://react.dev/) + React Compiler                        | UI and rendering                                                      |
-| [TypeScript](https://www.typescriptlang.org/)                          | Type safety                                                           |
-| [Tailwind CSS 4](https://tailwindcss.com/) + CSS variables             | Layout and styling                                                    |
-| [Motion 15](https://motion.dev/) (`LazyMotion` + `m`)                  | React and gesture animations                                          |
-| CSS scroll-driven animations + transitions                             | Zero-JS reveals and micro-interactions                                |
-| [Lucide React](https://lucide.dev/)                                    | UI icons                                                              |
-| [next/font](https://nextjs.org/docs/app/api-reference/components/font) | Self-hosted Instrument Sans, Instrument Serif, Geist Mono, Silkscreen |
-| [Biome](https://biomejs.dev/)                                          | Linting and formatting                                                |
-| [pnpm](https://pnpm.io/)                                               | Package management                                                    |
-| [Vercel](https://vercel.com/)                                          | Deployment and image optimization                                     |
+| Technology                                                             | Purpose                                                     |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [Next.js 16](https://nextjs.org/) (App Router, Turbopack)              | Application framework                                       |
+| [React 19](https://react.dev/) + React Compiler                        | UI and rendering                                            |
+| [TypeScript](https://www.typescriptlang.org/)                          | Type safety                                                 |
+| [Tailwind CSS 4](https://tailwindcss.com/) + CSS variables             | Layout and styling                                          |
+| [Motion 15](https://motion.dev/) (`LazyMotion` + `m`)                  | Menu and carousel transitions                               |
+| CSS scroll-driven animations                                           | Zero-JS scroll reveals                                      |
+| [Lucide React](https://lucide.dev/)                                    | Functional icons                                            |
+| [next/font](https://nextjs.org/docs/app/api-reference/components/font) | Self-hosted Instrument Sans (roman + italic) and Geist Mono |
+| [Biome](https://biomejs.dev/)                                          | Linting and formatting                                      |
+| [pnpm](https://pnpm.io/)                                               | Package management                                          |
+| [Vercel](https://vercel.com/)                                          | Deployment and image optimization                           |
 
 ## Project Structure
 
@@ -57,7 +58,7 @@ portfolio/
 │   ├── manifest.ts           # Web app manifest
 │   ├── robots.ts             # robots.txt
 │   └── sitemap.ts            # Localized sitemap with hreflang alternates
-├── components/               # Server sections + client islands
+├── components/               # Server sections + small client islands
 ├── lib/                      # Site constants, fonts, motion preference, helpers
 ├── locales/                  # it.json + en.json dictionaries and types
 ├── public/                   # CV, icons, OG images, schema portrait
@@ -95,8 +96,7 @@ Then open [http://localhost:3001/it](http://localhost:3001/it) (English: `/en`; 
 
 ## Content & Localization
 
-- All copy lives in `locales/it.json` and `locales/en.json`.
-- `locales/en.json` defines the `Translations` shape; the Italian file is checked against it at the type level via the shared dictionary getter.
+- All copy lives in `locales/it.json` and `locales/en.json`; `en.json` defines the `Translations` shape.
 - Routes are statically generated by `generateStaticParams` in `app/[lang]/layout.tsx`; `/` permanently redirects to `/it`.
 - The contact form opens the visitor's email client with a pre-filled message (`mailto:`); the direct email address remains visible as a fallback.
 
@@ -108,7 +108,7 @@ A tiny inline script sets `data-motion="on|off"` on `<html>` before first paint:
 2. otherwise the OS `prefers-reduced-motion` setting;
 3. otherwise animations on.
 
-The header **Motion / Animazioni** toggle updates the attribute, persists the choice and syncs every Motion island through `MotionConfig`. When off, CSS animations and transitions are disabled globally and interactive islands switch to instant transitions while content stays fully visible.
+The header **Animazioni / Motion** toggle updates the attribute, persists the choice and syncs Motion islands through `MotionConfig`. When off, CSS animations and transitions are disabled globally and interactive islands switch to instant transitions while content stays fully visible.
 
 ## Deployment
 

@@ -12,8 +12,6 @@ import imgSarnano from "@/app/assets/projects/sarnanocomix.webp";
 import { interpolate } from "@/lib/format";
 import { useMotionPreference } from "@/lib/motion-preference";
 import type { Translations } from "@/locales";
-import { PixelStar } from "./icons/PixelMark";
-import SectionLabel from "./SectionLabel";
 
 const PROJECT_IMAGES: StaticImageData[] = [
   imgNiccolo,
@@ -26,12 +24,12 @@ const PROJECT_IMAGES: StaticImageData[] = [
 const slideVariants = {
   enter: (direction: number) => ({
     opacity: 0,
-    x: direction > 0 ? 48 : -48,
+    x: direction > 0 ? 28 : -28,
   }),
   center: { opacity: 1, x: 0 },
   exit: (direction: number) => ({
     opacity: 0,
-    x: direction > 0 ? -48 : 48,
+    x: direction > 0 ? -28 : 28,
   }),
 };
 
@@ -60,7 +58,7 @@ export default function ProjectsShowcase({ t }: ProjectsShowcaseProps) {
     setIndex(next);
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       paginate(-1);
@@ -100,29 +98,12 @@ export default function ProjectsShowcase({ t }: ProjectsShowcaseProps) {
   }, [index, enabled]);
 
   const labels = t.projects.carousel;
-  const years = items.map((item) => item.year);
-  const yearRange = `${Math.min(...years)}—${Math.max(...years)}`;
 
   return (
-    <section id="projects" className="section section--line projects">
-      <span className="projects__vertical" aria-hidden="true">
-        {"// "}
-        {labels.vertical} — {yearRange}
-      </span>
-
+    <section id="projects" className="section projects">
       <div className="shell">
-        <SectionLabel
-          index={t.sections.projects.index}
-          label={t.sections.projects.label}
-        />
-
         <div className="section-head">
-          <h2 className="section-head__title reveal">
-            {t.projects.title}
-            <span className="projects__count" aria-hidden="true">
-              {String(count).padStart(2, "0")}
-            </span>
-          </h2>
+          <h2 className="section-head__title reveal">{t.projects.title}</h2>
           <p className="section-head__desc reveal">{t.projects.description}</p>
         </div>
 
@@ -144,10 +125,8 @@ export default function ProjectsShowcase({ t }: ProjectsShowcaseProps) {
               {items.map((item, itemIndex) => {
                 if (itemIndex !== index) return null;
                 const online = Boolean(item.url);
-                const current = itemIndex + 1;
-                const paddedCurrent = String(current).padStart(2, "0");
-                const paddedTotal = String(count).padStart(2, "0");
                 const titleId = `project-title-${itemIndex}`;
+
                 return (
                   <m.article
                     key={item.name}
@@ -158,7 +137,7 @@ export default function ProjectsShowcase({ t }: ProjectsShowcaseProps) {
                     exit="exit"
                     transition={
                       enabled
-                        ? { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+                        ? { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
                         : { duration: 0 }
                     }
                     className="project-card"
@@ -173,15 +152,11 @@ export default function ProjectsShowcase({ t }: ProjectsShowcaseProps) {
                         alt={`${item.name} — ${labels.previewAlt}`}
                         fill
                         placeholder="blur"
-                        sizes="(max-width: 900px) 92vw, (max-width: 1280px) 56vw, 720px"
+                        sizes="(max-width: 900px) 92vw, (max-width: 1280px) 58vw, 760px"
                         quality={82}
                         className="project-card__img"
                       />
-                      <span
-                        className="project-card__media-shade"
-                        aria-hidden="true"
-                      />
-                      <div className="project-card__media-top">
+                      <div className="project-card__meta">
                         <span className="project-card__year">{item.year}</span>
                         <span className="project-card__status">
                           <i
@@ -193,28 +168,9 @@ export default function ProjectsShowcase({ t }: ProjectsShowcaseProps) {
                             : t.projects.status.offline}
                         </span>
                       </div>
-                      <span className="project-card__stamp" aria-hidden="true">
-                        {"// "}
-                        {paddedCurrent} / {paddedTotal}
-                      </span>
                     </div>
 
                     <div className="project-card__body">
-                      <div className="project-card__meta">
-                        <span className="project-card__kicker">
-                          <PixelStar className="pixel-star" />
-                          {labels.kicker}
-                        </span>
-                        <span
-                          className="project-card__counter"
-                          aria-hidden="true"
-                        >
-                          {paddedCurrent}
-                          <i>/</i>
-                          {paddedTotal}
-                        </span>
-                      </div>
-
                       <h3 id={titleId} className="project-card__title">
                         {item.name}
                       </h3>
@@ -230,9 +186,7 @@ export default function ProjectsShowcase({ t }: ProjectsShowcaseProps) {
                             aria-label={`${t.projects.buttons.visit} ${item.name} — ${t.common.opensInNewTab}`}
                           >
                             {t.projects.buttons.visit}
-                            <span className="btn__icon" aria-hidden="true">
-                              <ArrowUpRight size={16} />
-                            </span>
+                            <ArrowUpRight size={16} aria-hidden="true" />
                           </a>
                         ) : (
                           <span
@@ -242,9 +196,6 @@ export default function ProjectsShowcase({ t }: ProjectsShowcaseProps) {
                             {t.projects.buttons.offline}
                           </span>
                         )}
-                        <span className="project-card__hint">
-                          {labels.hint}
-                        </span>
                       </div>
                     </div>
                   </m.article>

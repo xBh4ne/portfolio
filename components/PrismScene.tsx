@@ -1,9 +1,3 @@
-"use client";
-
-import { m, useMotionValue, useSpring, useTransform } from "motion/react";
-import { useEffect } from "react";
-import { useMotionPreference } from "@/lib/motion-preference";
-
 const GEM_FACETS = [
   "200,52 281.1,88.4 227.2,116.3|#908d87",
   "200,52 227.2,116.3 173.4,118.2|#b3b0a9",
@@ -40,24 +34,15 @@ const GEM_FACETS = [
 const OUTER_POINTS =
   "200,52 281.1,88.4 338.9,154.9 329.3,242 288.2,321.4 200,340 114.2,318.1 72.6,241.4 63,155.5 118.9,88.4";
 
-const PIXELS: Array<{
-  className: string;
-  style?: React.CSSProperties;
-}> = [
-  { className: "px px--ivory px--1" },
-  { className: "px px--gold px--2" },
-  { className: "px px--muted px--3" },
-  { className: "px px--ivory px--4" },
-  { className: "px px--muted px--5" },
-  { className: "px px--ivory px--6" },
-  { className: "px px--gold px--7" },
-  { className: "px px--muted px--8" },
-  { className: "px px--ivory px--9" },
-  { className: "px px--muted px--10" },
-  { className: "px px--ivory px--11" },
-  { className: "px px--gold px--12" },
-  { className: "px px--muted px--13" },
-  { className: "px px--ivory px--14" },
+const PIXELS = [
+  "px px--ivory px--1",
+  "px px--gold px--2",
+  "px px--muted px--3",
+  "px px--ivory px--4",
+  "px px--muted px--5",
+  "px px--ivory px--6",
+  "px px--gold px--7",
+  "px px--muted px--8",
 ];
 
 function WireCube({ className }: { className: string }) {
@@ -75,14 +60,6 @@ function WireCube({ className }: { className: string }) {
         strokeWidth="1.25"
         strokeLinejoin="round"
       />
-      <path
-        d="M50 8V52M50 52 50 96"
-        stroke="currentColor"
-        strokeWidth="0.75"
-        strokeDasharray="2 4"
-        opacity="0.45"
-      />
-      <rect x="47.5" y="48.5" width="5" height="5" fill="currentColor" />
     </svg>
   );
 }
@@ -99,14 +76,14 @@ function Gem() {
     >
       <defs>
         <linearGradient id="gemGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6d07b" />
-          <stop offset="0.55" stopColor="#e8b24c" />
-          <stop offset="1" stopColor="#a9711d" />
+          <stop offset="0" stopColor="#f0c66f" />
+          <stop offset="0.55" stopColor="#d9a441" />
+          <stop offset="1" stopColor="#9c6c1f" />
         </linearGradient>
         <linearGradient id="gemShade" x1="0.1" y1="0" x2="0.9" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.24" />
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.2" />
           <stop offset="0.4" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="1" stopColor="#000000" stopOpacity="0.34" />
+          <stop offset="1" stopColor="#000000" stopOpacity="0.3" />
         </linearGradient>
         <linearGradient id="gemEdge" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#fffdf7" />
@@ -116,7 +93,7 @@ function Gem() {
       </defs>
 
       <g
-        stroke="#0a0a0b"
+        stroke="#0b0b0c"
         strokeOpacity="0.6"
         strokeWidth="1"
         strokeLinejoin="round"
@@ -142,108 +119,32 @@ function Gem() {
         strokeWidth="1.15"
         strokeLinecap="round"
       />
-      <path
-        d="M173.4 118.2 200 200M127.2 147.1 200 200"
-        stroke="#ffffff"
-        strokeOpacity="0.32"
-        strokeWidth="1"
-        strokeLinecap="round"
-      />
-      <circle cx="200" cy="200" r="3.2" fill="#fffdf7" fillOpacity="0.85" />
     </svg>
   );
 }
 
 export default function PrismScene({ className = "" }: { className?: string }) {
-  const { enabled } = useMotionPreference();
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, {
-    stiffness: 54,
-    damping: 18,
-    mass: 0.8,
-  });
-  const smoothY = useSpring(pointerY, {
-    stiffness: 54,
-    damping: 18,
-    mass: 0.8,
-  });
-
-  const backX = useTransform(smoothX, [-1, 1], [16, -16]);
-  const backY = useTransform(smoothY, [-1, 1], [12, -12]);
-  const gemX = useTransform(smoothX, [-1, 1], [-11, 11]);
-  const gemY = useTransform(smoothY, [-1, 1], [-9, 9]);
-  const frontX = useTransform(smoothX, [-1, 1], [26, -26]);
-  const frontY = useTransform(smoothY, [-1, 1], [18, -18]);
-
-  useEffect(() => {
-    if (!enabled) {
-      pointerX.set(0);
-      pointerY.set(0);
-      return;
-    }
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      pointerX.set((event.clientX / window.innerWidth) * 2 - 1);
-      pointerY.set((event.clientY / window.innerHeight) * 2 - 1);
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
-  }, [enabled, pointerX, pointerY]);
-
   return (
-    <div
-      className={`prism-scene ${className}`}
-      aria-hidden="true"
-      data-motion-scene
-    >
-      <div className="prism-orbit prism-orbit--one" />
-      <div className="prism-orbit prism-orbit--two" />
-      <div className="prism-orbit prism-orbit--three" />
+    <div className={`prism-scene ${className}`} aria-hidden="true">
+      <div className="prism-orbit" />
 
-      <m.div
-        className="prism-layer prism-layer--back"
-        style={{ x: backX, y: backY }}
-      >
+      <div className="prism-layer prism-layer--back">
         <WireCube className="cube cube--a" />
         <WireCube className="cube cube--b" />
         <WireCube className="cube cube--c" />
-        <WireCube className="cube cube--d" />
-        <span className="cube-core cube-core--a" />
-        <span className="cube-core cube-core--b" />
-      </m.div>
+      </div>
 
-      <m.div
-        className="prism-layer prism-layer--gem"
-        style={{ x: gemX, y: gemY }}
-      >
+      <div className="prism-layer prism-layer--gem">
         <div className="gem-wrap">
           <Gem />
-          <span className="gem-gloss" />
         </div>
-      </m.div>
+      </div>
 
-      <m.div
-        className="prism-layer prism-layer--front"
-        style={{ x: frontX, y: frontY }}
-      >
+      <div className="prism-layer prism-layer--front">
         {PIXELS.map((pixel) => (
-          <span key={pixel.className} className={pixel.className} />
+          <span key={pixel} className={pixel} />
         ))}
-        <div className="pixel-cluster">
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-      </m.div>
-
-      <span className="prism-cross prism-cross--a">+</span>
-      <span className="prism-cross prism-cross--b">+</span>
+      </div>
     </div>
   );
 }

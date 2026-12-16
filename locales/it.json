@@ -9,21 +9,17 @@
   "common": {
     "skipToContent": "Vai al contenuto",
     "languageLabel": "Lingua",
-    "switchLanguage": "Passa alla versione inglese",
     "backToTop": "Torna su",
     "footerNavLabel": "Navigazione del footer",
     "opensInNewTab": "si apre in una nuova scheda",
     "motion": {
       "label": "Animazioni",
       "on": "ON",
-      "off": "OFF",
-      "enable": "Attiva animazioni",
-      "disable": "Disattiva animazioni"
+      "off": "OFF"
     }
   },
 
   "brand": {
-    "name": "Jason Bini",
     "role": "Full-stack Web Developer",
     "location": "Tolentino (MC), Italia",
     "availability": "Disponibile per progetti freelance"
@@ -48,14 +44,6 @@
     }
   },
 
-  "sections": {
-    "about": { "index": "01", "label": "Chi sono" },
-    "services": { "index": "02", "label": "Cosa faccio" },
-    "stack": { "index": "03", "label": "Tech stack" },
-    "projects": { "index": "04", "label": "Progetti" },
-    "contact": { "index": "05", "label": "Contattami" }
-  },
-
   "hero": {
     "overTitle": "Ciao, sono Jason",
     "title": {
@@ -63,7 +51,6 @@
       "highlight": "Fullstack",
       "partTwo": "Web Developer"
     },
-    "role": "Full-stack Web Developer",
     "description": "Creo esperienze digitali che fanno colpo, si caricano in un attimo e trasformano chi visita il tuo sito in un cliente. Codice solido, design ragionato e un unico obiettivo: far crescere il tuo business.",
     "buttons": {
       "primary": "Lavoriamo Insieme",
@@ -74,12 +61,18 @@
       { "title": "4+", "description": "Progetti Consegnati" },
       { "title": "95%", "description": "Clienti Soddisfatti" },
       { "title": "4", "description": "Clienti Totali" }
-    ],
-    "scroll": "Scorri per esplorare"
+    ]
   },
 
   "stats": {
     "ariaLabel": "Numeri in sintesi"
+  },
+
+  "about": {
+    "title": "Web Moderno. Approccio Umano.",
+    "subtitle": "Sono Jason Bini, un Junior Fullstack Web Developer che lavora dall'Italia.",
+    "description": "Mi occupo di applicazioni web moderne e performanti, con un'attenzione particolare alla user experience e all'identità di brand. Sul frontend lavoro con React, Next.js, TypeScript e Tailwind CSS, supportati da strumenti backend che tengono tutto in ordine dietro le quinte. Ho iniziato a fare sviluppo web perché mi affascinava l'idea che con internet puoi raccontare storie, creare connessioni e far crescere attività reali. Quella curiosità non se n'è mai andata, è diventata il mio lavoro. Oggi affronto ogni progetto come una sfida a sé, da risolvere con creatività e competenza tecnica. Continuo a studiare, a migliorarmi e a cercare progetti che abbiano un impatto vero sulla vita delle persone.",
+    "portraitAlt": "Ritratto in bianco e nero di Jason Bini"
   },
 
   "features": [
@@ -106,29 +99,13 @@
     "subtitle": "Quattro principi che guidano ogni progetto, dal primo wireframe al deploy."
   },
 
-  "about": {
-    "title": "Web Moderno. Approccio Umano.",
-    "subtitle": "Sono Jason Bini, un Junior Fullstack Web Developer che lavora dall'Italia.",
-    "description": "Mi occupo di applicazioni web moderne e performanti, con un'attenzione particolare alla user experience e all'identità di brand. Sul frontend lavoro con React, Next.js, TypeScript e Tailwind CSS, supportati da strumenti backend che tengono tutto in ordine dietro le quinte. Ho iniziato a fare sviluppo web perché mi affascinava l'idea che con internet puoi raccontare storie, creare connessioni e far crescere attività reali. Quella curiosità non se n'è mai andata, è diventata il mio lavoro. Oggi affronto ogni progetto come una sfida a sé, da risolvere con creatività e competenza tecnica. Continuo a studiare, a migliorarmi e a cercare progetti che abbiano un impatto vero sulla vita delle persone.",
-    "portraitAlt": "Ritratto in bianco e nero di Jason Bini"
-  },
-
   "techStack": {
     "title": "Tech Stack",
     "description": "Strumenti scelti uno per uno per costruire siti moderni e scalabili.",
     "categories": {
-      "frontend": {
-        "label": "Frontend",
-        "note": "Interfacce, animazioni e performance."
-      },
-      "backend": {
-        "label": "Backend",
-        "note": "Runtime e logica lato server."
-      },
-      "workflow": {
-        "label": "Design & Workflow",
-        "note": "Versioning, design e editor."
-      }
+      "frontend": { "label": "Frontend" },
+      "backend": { "label": "Backend" },
+      "workflow": { "label": "Design & Workflow" }
     },
     "stacks": [
       "html",
@@ -162,12 +139,7 @@
       "regionLabel": "Progetti selezionati",
       "previous": "Progetto precedente",
       "next": "Progetto successivo",
-      "goTo": "Vai al progetto {name}",
-      "slideLabel": "Progetto {current} di {total}: {name}",
       "announce": "Progetto {current} di {total}",
-      "vertical": "Progetti selezionati",
-      "hint": "Scorri o usa le frecce",
-      "kicker": "Progetto in evidenza",
       "previewAlt": "anteprima del sito"
     },
     "items": [

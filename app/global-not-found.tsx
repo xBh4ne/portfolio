@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import "./globals.css";
-import { PixelMark, PixelStar } from "@/components/icons/PixelMark";
+import { PixelMark } from "@/components/icons/PixelMark";
 import { fontVariables } from "@/lib/fonts";
 
 export const metadata: Metadata = {
@@ -14,7 +14,6 @@ export default function GlobalNotFound() {
     <html lang="it" className={fontVariables}>
       <body>
         <main className="not-found">
-          <div className="not-found__glow" aria-hidden="true" />
           <div className="shell not-found__inner">
             <a className="brand" href="/it" aria-label="Jason Bini — Home">
               <span className="brand__mark" aria-hidden="true">
@@ -23,13 +22,10 @@ export default function GlobalNotFound() {
               <span className="brand__name">Jason Bini</span>
             </a>
 
-            <p className="eyebrow not-found__eyebrow">
-              <PixelStar className="eyebrow__star" />
-              …/ ERROR 404 — NOT FOUND …
-            </p>
+            <p className="not-found__code">404</p>
 
             <h1 className="not-found__title">
-              Pagina <span className="serif-accent">non trovata.</span>
+              Pagina <span className="italic-accent">non trovata.</span>
             </h1>
 
             <p className="not-found__desc">
@@ -44,18 +40,12 @@ export default function GlobalNotFound() {
             <div className="not-found__actions">
               <a className="btn btn--primary" href="/it">
                 Torna alla home
-                <span className="btn__icon" aria-hidden="true">
-                  <ArrowUpRight size={17} />
-                </span>
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a className="btn btn--ghost" href="/en" lang="en">
                 Go to the English home
               </a>
             </div>
-
-            <span className="not-found__code" aria-hidden="true">
-              404
-            </span>
           </div>
         </main>
       </body>

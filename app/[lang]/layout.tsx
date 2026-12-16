@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import CursorGlow from "@/components/CursorGlow";
 import MotionProvider from "@/components/motion/MotionProvider";
 import ScrollProgress from "@/components/ScrollProgress";
 import { fontVariables } from "@/lib/fonts";
@@ -205,7 +204,6 @@ export default async function RootLayout({
         </a>
         <MotionProvider>
           <ScrollProgress />
-          <CursorGlow />
           {children}
         </MotionProvider>
         <script

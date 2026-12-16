@@ -3,8 +3,6 @@ import { CV_PATH, SOCIAL_LABELS } from "@/lib/site";
 import type { Translations } from "@/locales";
 import ContactForm from "./ContactForm";
 import { SocialIcon } from "./icons/BrandIcons";
-import { PixelStar } from "./icons/PixelMark";
-import SectionLabel from "./SectionLabel";
 
 function splitLastWord(title: string): [string, string] {
   const words = title.trim().split(/\s+/);
@@ -17,13 +15,8 @@ export default function Contact({ t }: { t: Translations }) {
   const [emailContact, phoneContact, locationContact] = t.contactMe.contacts;
 
   return (
-    <section id="contact" className="section section--line contact">
+    <section id="contact" className="section contact">
       <div className="shell">
-        <SectionLabel
-          index={t.sections.contact.index}
-          label={t.sections.contact.label}
-        />
-
         <div className="contact__grid">
           <div className="contact__info">
             <h2 className="contact__title">
@@ -31,64 +24,67 @@ export default function Contact({ t }: { t: Translations }) {
                 <span className="line-inner reveal">{titleFirst}</span>
               </span>
               <span className="line-mask">
-                <span className="line-inner serif-accent reveal">
+                <span className="line-inner italic-accent reveal">
                   {titleLast}
                 </span>
               </span>
             </h2>
 
-            <div className="contact-details reveal">
+            <dl className="contact-details reveal">
               {emailContact ? (
                 <div className="contact-detail">
-                  <span className="contact-detail__label">
+                  <dt className="contact-detail__label">
                     {emailContact.label}
-                  </span>
-                  <a
-                    className="contact-detail__value contact-detail__link"
-                    href={`mailto:${emailContact.info}`}
-                  >
-                    {emailContact.info}
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
+                  </dt>
+                  <dd className="contact-detail__value">
+                    <a
+                      className="contact-detail__link"
+                      href={`mailto:${emailContact.info}`}
+                    >
+                      {emailContact.info}
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  </dd>
                 </div>
               ) : null}
               {phoneContact ? (
                 <div className="contact-detail">
-                  <span className="contact-detail__label">
+                  <dt className="contact-detail__label">
                     {phoneContact.label}
-                  </span>
-                  <a
-                    className="contact-detail__value contact-detail__link"
-                    href={`tel:${phoneContact.info.replace(/[^\d+]/g, "")}`}
-                  >
-                    {phoneContact.info}
-                  </a>
+                  </dt>
+                  <dd className="contact-detail__value">
+                    <a
+                      className="contact-detail__link"
+                      href={`tel:${phoneContact.info.replace(/[^\d+]/g, "")}`}
+                    >
+                      {phoneContact.info}
+                    </a>
+                  </dd>
                 </div>
               ) : null}
               {locationContact ? (
                 <div className="contact-detail">
-                  <span className="contact-detail__label">
+                  <dt className="contact-detail__label">
                     {locationContact.label}
-                  </span>
-                  <span className="contact-detail__value">
+                  </dt>
+                  <dd className="contact-detail__value">
                     {locationContact.info}
-                  </span>
+                  </dd>
                 </div>
               ) : null}
-            </div>
+            </dl>
 
             <div className="contact__social reveal">
               <p className="contact__social-label">
-                <PixelStar className="pixel-star" />
                 {t.contactMe.social.label}
               </p>
-              <ul className="social-list">
+              <ul className="contact-links">
                 {t.contactMe.social.items.map((item) => {
                   const name = SOCIAL_LABELS[item.icon] ?? item.icon;
                   return (
                     <li key={item.icon}>
                       <a
-                        className="social-pill"
+                        className="text-link"
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -96,13 +92,13 @@ export default function Contact({ t }: { t: Translations }) {
                       >
                         <SocialIcon
                           icon={item.icon}
-                          className="social-pill__icon"
+                          className="text-link__icon"
                         />
                         <span>{name}</span>
                         <ArrowUpRight
-                          size={14}
+                          size={13}
                           aria-hidden="true"
-                          className="social-pill__arrow"
+                          className="text-link__arrow"
                         />
                       </a>
                     </li>
@@ -120,7 +116,7 @@ export default function Contact({ t }: { t: Translations }) {
                 {t.contactMe.downloadCv}
                 <Download size={16} aria-hidden="true" />
               </a>
-              <p className="status-pill contact__status">
+              <p className="contact__availability">
                 <span className="status-dot" aria-hidden="true" />
                 {t.brand.availability}
               </p>
@@ -129,11 +125,6 @@ export default function Contact({ t }: { t: Translations }) {
 
           <div className="contact__form-wrap reveal-soft">
             <div className="contact-form-card">
-              <p className="contact-form-card__eyebrow">
-                <PixelStar className="pixel-star" />
-                {"// "}
-                {emailContact?.label ?? "Email"}
-              </p>
               <ContactForm form={t.contactMe.form} />
             </div>
           </div>

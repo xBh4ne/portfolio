@@ -116,9 +116,7 @@ export default function ContactForm({ form }: { form: FormLabels }) {
 
       <button type="submit" className="btn btn--primary contact-form__submit">
         {form.submit.label}
-        <span className="btn__icon" aria-hidden="true">
-          <ArrowUpRight size={17} />
-        </span>
+        <ArrowUpRight size={16} aria-hidden="true" />
       </button>
 
       <p
