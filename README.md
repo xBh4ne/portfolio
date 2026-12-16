@@ -12,132 +12,111 @@
   </a>
 </p>
 
-My personal portfolio, where I showcase my projects, technical skills, and experience in software development and web design.
-
-Built with modern web technologies, the website reflects my approach to development, combining functionality, clean interfaces, and attention to detail.
+Personal portfolio of **Jason Bini**, Junior Fullstack Web Developer based in Tolentino (MC), Italy. A dark editorial-tech single page with bilingual static routes, scroll-driven CSS motion, React interactions and a persistent motion switch.
 
 **Live website:** [www.jasonbini.dev](https://www.jasonbini.dev)
 
 ---
 
-## About the Project
+## Highlights
 
-I'm Jason Bini, a Software Developer with a Bachelor's degree in **Computer Science for Digital Communication from the University of Camerino (UNICAM), Italy**.
-
-I built this portfolio to bring my work together in one place and share the projects I've worked on, the technologies I use, and the areas I'm interested in exploring.
-
-The website is also an opportunity to experiment with frontend development, animations, responsive layouts, and interface design while maintaining a clean and maintainable codebase.
-
-## Features
-
-- **Project showcase** to present selected work and development projects.
-- **Responsive layout** designed to work across desktop, tablet, and mobile devices.
-- **Interactive animations** powered by GSAP.
-- **Modern frontend stack** using Next.js, React, and TypeScript.
-- **Reusable components** for a consistent interface and easier maintenance.
-- **Localization resources** organized within a dedicated directory.
+- **Dark editorial-tech design** — warm off-white type on near-black, amber accents, oversized Instrument Sans headlines, Instrument Serif italics, Geist Mono labels and Silkscreen pixel details.
+- **Bilingual static routes** — `/it` (default) and `/en`, fully rendered on the server with localized metadata, `hreflang`, canonical URLs, sitemap alternates and JSON-LD.
+- **Motion with an off switch** — Motion (formerly Framer Motion) for interactive islands, native CSS and scroll-driven animations for reveals, and a header toggle that turns every non-essential animation off (persisted in `localStorage`). `prefers-reduced-motion` is respected by default.
+- **Mobile-first performance** — Server Components by default, lazy-loaded Motion features, self-hosted subset fonts, AVIF/WebP responsive images and no smooth-scroll hijacking. Production build audited with Lighthouse: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** on mobile and desktop (local throttled audit, December 2026).
+- **Accessible interactions** — keyboard-accessible project carousel, focus-trapped full-screen menu, visible focus rings, skip link, native form validation, custom 404 page.
+- **SEO complete** — localized Open Graph/Twitter images, favicons, web manifest, `robots.txt`, localized sitemap and structured data (`Person`, `WebSite`, `ProfilePage`).
 
 ## Tech Stack
 
-| Technology                                    | Purpose                        |
-| --------------------------------------------- | ------------------------------ |
-| [Next.js](https://nextjs.org/)                | Application framework          |
-| [React](https://react.dev/)                   | UI development                 |
-| [TypeScript](https://www.typescriptlang.org/) | Type safety                    |
-| [Tailwind CSS](https://tailwindcss.com/)      | Styling and responsive layouts |
-| [GSAP](https://gsap.com/)                     | Animations and transitions     |
-| [Lucide React](https://lucide.dev/)           | Icons                          |
-| [Biome](https://biomejs.dev/)                 | Linting and code formatting    |
-| [pnpm](https://pnpm.io/)                      | Package management             |
-
-## Getting Started
-
-To run the project locally, make sure you have [Node.js](https://nodejs.org/), [pnpm](https://pnpm.io/installation), and [Git](https://git-scm.com/) installed.
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/xBh4ne/portfolio.git
-cd portfolio
-```
-
-Install the dependencies:
-
-```bash
-pnpm install
-```
-
-Start the development server:
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
-
-Changes made to the source files are reflected automatically during development.
-
-## Available Scripts
-
-| Command       | Description                           |
-| ------------- | ------------------------------------- |
-| `pnpm dev`    | Starts the development server         |
-| `pnpm build`  | Builds the application for production |
-| `pnpm start`  | Runs the production build             |
-| `pnpm lint`   | Checks the code with Biome            |
-| `pnpm format` | Formats the source files with Biome   |
-
-To test the production build locally, run:
-
-```bash
-pnpm build
-pnpm start
-```
+| Technology                                                             | Purpose                                                               |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [Next.js 16](https://nextjs.org/) (App Router, Turbopack)              | Application framework                                                 |
+| [React 19](https://react.dev/) + React Compiler                        | UI and rendering                                                      |
+| [TypeScript](https://www.typescriptlang.org/)                          | Type safety                                                           |
+| [Tailwind CSS 4](https://tailwindcss.com/) + CSS variables             | Layout and styling                                                    |
+| [Motion 15](https://motion.dev/) (`LazyMotion` + `m`)                  | React and gesture animations                                          |
+| CSS scroll-driven animations + transitions                             | Zero-JS reveals and micro-interactions                                |
+| [Lucide React](https://lucide.dev/)                                    | UI icons                                                              |
+| [next/font](https://nextjs.org/docs/app/api-reference/components/font) | Self-hosted Instrument Sans, Instrument Serif, Geist Mono, Silkscreen |
+| [Biome](https://biomejs.dev/)                                          | Linting and formatting                                                |
+| [pnpm](https://pnpm.io/)                                               | Package management                                                    |
+| [Vercel](https://vercel.com/)                                          | Deployment and image optimization                                     |
 
 ## Project Structure
 
-The main directories and configuration files are organized as follows:
-
 ```text
 portfolio/
-├── app/          # Application routes and UI
-├── context/      # Shared application context
-├── locales/      # Localization resources
-├── public/       # Static assets
+├── app/
+│   ├── [lang]/
+│   │   ├── layout.tsx        # Root layout, localized metadata and JSON-LD
+│   │   └── page.tsx          # Localized single-page composition
+│   ├── assets/               # Optimized source images (portrait + projects)
+│   ├── global-not-found.tsx  # Custom bilingual 404
+│   ├── globals.css           # Design tokens, motion system and layout styles
+│   ├── manifest.ts           # Web app manifest
+│   ├── robots.ts             # robots.txt
+│   └── sitemap.ts            # Localized sitemap with hreflang alternates
+├── components/               # Server sections + client islands
+├── lib/                      # Site constants, fonts, motion preference, helpers
+├── locales/                  # it.json + en.json dictionaries and types
+├── public/                   # CV, icons, OG images, schema portrait
 ├── next.config.ts
-├── package.json
-├── pnpm-lock.yaml
 ├── biome.json
-└── README.md
+└── package.json
 ```
 
-## Design and Development
+## Getting Started
 
-When working on this project, I focus on a few principles:
+Requirements: Node.js 20.9+, pnpm and Git.
 
-- **Simplicity:** keeping the code readable and avoiding unnecessary complexity.
-- **Usability:** making interfaces intuitive and easy to navigate.
-- **Consistency:** maintaining a coherent visual language across the website.
-- **Maintainability:** using reusable components and modern development tools.
-- **Experimentation:** exploring new techniques and improving the implementation over time.
+```bash
+pnpm install
+pnpm dev
+```
+
+Open [http://localhost:3000/it](http://localhost:3000/it). If port 3000 is busy:
+
+```bash
+pnpm dev --port 3001
+```
+
+Then open [http://localhost:3001/it](http://localhost:3001/it) (English: `/en`; `/` redirects to `/it`).
+
+## Scripts
+
+| Command       | Description                              |
+| ------------- | ---------------------------------------- |
+| `pnpm dev`    | Start the development server (Turbopack) |
+| `pnpm build`  | Create a production build                |
+| `pnpm start`  | Serve the production build               |
+| `pnpm lint`   | Run Biome checks                         |
+| `pnpm format` | Format source files with Biome           |
+
+## Content & Localization
+
+- All copy lives in `locales/it.json` and `locales/en.json`.
+- `locales/en.json` defines the `Translations` shape; the Italian file is checked against it at the type level via the shared dictionary getter.
+- Routes are statically generated by `generateStaticParams` in `app/[lang]/layout.tsx`; `/` permanently redirects to `/it`.
+- The contact form opens the visitor's email client with a pre-filled message (`mailto:`); the direct email address remains visible as a fallback.
+
+## Motion Preference
+
+A tiny inline script sets `data-motion="on|off"` on `<html>` before first paint:
+
+1. saved preference in `localStorage["jb-motion"]`, if present;
+2. otherwise the OS `prefers-reduced-motion` setting;
+3. otherwise animations on.
+
+The header **Motion / Animazioni** toggle updates the attribute, persists the choice and syncs every Motion island through `MotionConfig`. When off, CSS animations and transitions are disabled globally and interactive islands switch to instant transitions while content stays fully visible.
 
 ## Deployment
 
-The portfolio is built with Next.js and can be deployed to platforms that support the framework, including [Vercel](https://vercel.com/).
+The project is ready for Vercel: import the repository, keep the default Next.js build settings and connect the domain. No environment variables are required.
 
-To deploy the project, import the repository into your chosen platform, configure the build settings and any required environment variables, and connect your domain.
-
-You can visit the live website at [www.jasonbini.dev](https://www.jasonbini.dev).
-
-## About Me
-
-I hold a Bachelor's degree in **Computer Science for Digital Communication from the University of Camerino (UNICAM)**.
-
-My interests include software engineering, backend development, full-stack applications, and frontend architecture. I also develop websites, paying particular attention to visual design, usability, and responsive behaviour.
-
-I'm always looking for opportunities to learn, experiment with new technologies, and build software that combines solid engineering with a well-considered user experience.
+- Production branch: `main`
+- Local pre-redesign backups: branch `backup/pre-redesign-2026-12-16`, tag `pre-redesign-backup-2026-12-16`
+- Redesign work: branch `redesign/editorial-tech`
 
 ## Contact
 
@@ -145,9 +124,3 @@ I'm always looking for opportunities to learn, experiment with new technologies,
 - **GitHub:** [@xBh4ne](https://github.com/xBh4ne)
 - **LinkedIn:** [linkedin.com/in/jasonbini](https://linkedin.com/in/jasonbini)
 - **Email:** [jasonbini@tuta.io](mailto:jasonbini@tuta.io)
-
----
-
-<p align="center">
-  <i>Designed with care. Built with purpose.</i>
-</p>

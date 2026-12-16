@@ -1,21 +1,6 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="#ffffff"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M 16 21 L 17 21" />
-  <path d="M 17 21 A2 2 0 0 0 19 19" />
-  <path d="M 17 3 L 16 3" />
-  <path d="M 19 10 L 19 5" />
-  <path d="M 19 14 C 19 12.9 19.9 12 21 12" />
-  <path d="M 19 19 L 19 14" />
-  <path d="M 19 5 A2 2 0 0 0 17 3" />
-  <path d="M21 12 A2 2 0 0 1 19 10" />
-  <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Jason Bini"><title>Jason Bini</title>
+    <rect x="2.24" y="2.24" width="59.52" height="59.52" rx="12.8" fill="#0a0a0b"/>
+    <rect x="3.008" y="3.008" width="57.984" height="57.984" rx="12.16" fill="none" stroke="#f4f0e8" stroke-opacity="0.16" stroke-width="0.768"/>
+    <rect x="13.58" y="18.70" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="17.74" y="18.70" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="21.89" y="18.70" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="26.05" y="18.70" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="21.89" y="22.85" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="21.89" y="27.01" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="21.89" y="31.17" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="9.42" y="35.33" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="21.89" y="35.33" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="9.42" y="39.48" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="21.89" y="39.48" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="13.58" y="43.64" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="17.74" y="43.64" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="34.37" y="18.70" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="38.52" y="18.70" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="42.68" y="18.70" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="46.84" y="18.70" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="34.37" y="22.85" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="51.00" y="22.85" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="34.37" y="27.01" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="51.00" y="27.01" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="34.37" y="31.17" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="38.52" y="31.17" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="42.68" y="31.17" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="46.84" y="31.17" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="34.37" y="35.33" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="51.00" y="35.33" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="34.37" y="39.48" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="51.00" y="39.48" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="34.37" y="43.64" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="38.52" y="43.64" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="42.68" y="43.64" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/><rect x="46.84" y="43.64" width="3.58" height="3.58" rx="0.29" fill="#f4f0e8"/>
+    <rect x="54.2208" y="13.319680000000002" width="2.58048" height="2.58048" fill="#e8b24c"/>
+  </svg>

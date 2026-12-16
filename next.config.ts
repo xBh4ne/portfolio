@@ -1,24 +1,25 @@
 import type { NextConfig } from "next";
 
-module.exports = {
-	allowedDevOrigins: ["192.168.1.*"],
-};
-
 const nextConfig: NextConfig = {
-	images: {
-		remotePatterns: [
-			{
-				protocol: "https",
-				hostname: "skillicons.dev",
-			},
-			{
-				protocol: "https",
-				hostname: "lipsum.app",
-			},
-		],
-	},
-
-	reactCompiler: true,
+  reactCompiler: true,
+  poweredByHeader: false,
+  devIndicators: false,
+  experimental: {
+    globalNotFound: true,
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 82, 84],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/",
+        destination: "/it",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

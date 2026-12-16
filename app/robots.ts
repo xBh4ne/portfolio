@@ -1,17 +1,15 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
-	const baseUrl = "https://www.jasonbini.dev";
-
-	return {
-		rules: [
-			{
-				userAgent: "*",
-				allow: "/",
-				// disallow: [],
-			},
-		],
-		sitemap: `${baseUrl}/sitemap.xml`,
-		host: baseUrl,
-	};
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+      },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
+  };
 }

@@ -1,0 +1,1 @@
+export const MOTION_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("jb-motion");var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;var on=s==="on"?true:s==="off"?false:!r;document.documentElement.dataset.motion=on?"on":"off";}catch(e){document.documentElement.dataset.motion="on";}})();`;
