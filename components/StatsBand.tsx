@@ -1,4 +1,5 @@
 import type { Translations } from "@/locales";
+import CountUp from "./CountUp";
 
 export default function StatsBand({ t }: { t: Translations }) {
   return (
@@ -8,7 +9,9 @@ export default function StatsBand({ t }: { t: Translations }) {
           {t.hero.heroSideChips.map((chip) => (
             <div className="stat" key={chip.description}>
               <dt className="stat__label">{chip.description}</dt>
-              <dd className="stat__value">{chip.title}</dd>
+              <dd className="stat__value">
+                <CountUp value={chip.title} />
+              </dd>
             </div>
           ))}
         </dl>

@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { useMotionPreference } from "@/lib/motion-preference";
+
 const GEM_FACETS = [
   "200,52 281.1,88.4 227.2,116.3|#908d87",
   "200,52 227.2,116.3 173.4,118.2|#b3b0a9",
@@ -90,6 +95,14 @@ function Gem() {
           <stop offset="0.5" stopColor="#f4f0e8" stopOpacity="0.7" />
           <stop offset="1" stopColor="#f4f0e8" stopOpacity="0.18" />
         </linearGradient>
+        <linearGradient id="gemSheen" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.34" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id="gemClip">
+          <polygon points={OUTER_POINTS} />
+        </clipPath>
       </defs>
 
       <g
@@ -119,28 +132,118 @@ function Gem() {
         strokeWidth="1.15"
         strokeLinecap="round"
       />
+
+      <g clipPath="url(#gemClip)">
+        <g transform="skewX(-20)">
+          <rect
+            className="gem-sweep"
+            x="140"
+            y="-20"
+            width="72"
+            height="440"
+            fill="url(#gemSheen)"
+          />
+        </g>
+      </g>
     </svg>
   );
 }
 
 export default function PrismScene({ className = "" }: { className?: string }) {
-  return (
-    <div className={`prism-scene ${className}`} aria-hidden="true">
-      <div className="prism-orbit" />
+  const { enabled } = useMotionPreference();
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const backRef = useRef<HTMLDivElement>(null);
+  const gemRef = useRef<HTMLDivElement>(null);
+  const frontRef = useRef<HTMLDivElement>(null);
 
-      <div className="prism-layer prism-layer--back">
+  useEffect(() => {
+    const layers = [
+      { element: backRef.current, depth: -14 },
+      { element: gemRef.current, depth: 10 },
+      { element: frontRef.current, depth: 22 },
+    ].filter(
+      (layer): layer is { element: HTMLDivElement; depth: number } =>
+        layer.element !== null,
+    );
+
+    if (!enabled) {
+      for (const layer of layers) layer.element.style.transform = "";
+      return;
+    }
+
+    let frame = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    const render = () => {
+      currentX += (targetX - currentX) * 0.09;
+      currentY += (targetY - currentY) * 0.09;
+      for (const layer of layers) {
+        layer.element.style.transform = `translate3d(${(currentX * layer.depth).toFixed(2)}px, ${(currentY * layer.depth).toFixed(2)}px, 0)`;
+      }
+      if (
+        Math.abs(targetX - currentX) > 0.002 ||
+        Math.abs(targetY - currentY) > 0.002
+      ) {
+        frame = requestAnimationFrame(render);
+      } else {
+        frame = 0;
+      }
+    };
+
+    const schedule = () => {
+      if (frame === 0) frame = requestAnimationFrame(render);
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      targetX = (event.clientX / window.innerWidth) * 2 - 1;
+      targetY = (event.clientY / window.innerHeight) * 2 - 1;
+      schedule();
+    };
+
+    const onLeave = () => {
+      targetX = 0;
+      targetY = 0;
+      schedule();
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      for (const layer of layers) layer.element.style.transform = "";
+    };
+  }, [enabled]);
+
+  return (
+    <div
+      ref={sceneRef}
+      className={`prism-scene ${className}`}
+      aria-hidden="true"
+    >
+      <div className="prism-orbit">
+        <span className="prism-satellite" />
+      </div>
+
+      <div ref={backRef} className="prism-layer prism-layer--back">
         <WireCube className="cube cube--a" />
         <WireCube className="cube cube--b" />
         <WireCube className="cube cube--c" />
       </div>
 
-      <div className="prism-layer prism-layer--gem">
+      <div ref={gemRef} className="prism-layer prism-layer--gem">
         <div className="gem-wrap">
           <Gem />
         </div>
       </div>
 
-      <div className="prism-layer prism-layer--front">
+      <div ref={frontRef} className="prism-layer prism-layer--front">
         {PIXELS.map((pixel) => (
           <span key={pixel} className={pixel} />
         ))}

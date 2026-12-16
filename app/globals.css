@@ -230,12 +230,12 @@ main section:focus {
 }
 
 html[data-motion="on"] .intro-rise {
-  animation: intro-rise 0.55s var(--ease) both;
+  animation: intro-rise 0.65s var(--ease) both;
   animation-delay: var(--delay, 0ms);
 }
 
 html[data-motion="on"] .intro-fade {
-  animation: intro-fade 0.4s ease both;
+  animation: intro-fade 0.45s ease both;
   animation-delay: var(--delay, 0ms);
 }
 
@@ -253,7 +253,7 @@ html[data-motion="on"] .intro-fade {
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 20px, 0);
+    transform: translate3d(0, 24px, 0);
   }
   to {
     opacity: 1;
@@ -264,7 +264,7 @@ html[data-motion="on"] .intro-fade {
 @keyframes reveal-soft {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -276,13 +276,13 @@ html[data-motion="on"] .intro-fade {
   html[data-motion="on"] .reveal {
     animation: reveal-up linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 92%;
+    animation-range: entry 0% entry 88%;
   }
 
   html[data-motion="on"] .reveal-soft {
     animation: reveal-soft linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 95%;
+    animation-range: entry 0% entry 92%;
   }
 }
 
@@ -362,6 +362,11 @@ html[data-motion="off"] .scroll-progress {
 
 .btn svg {
   flex: none;
+  transition: transform 0.25s var(--ease);
+}
+
+.btn:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .btn--sm {
@@ -395,6 +400,10 @@ html[data-motion="off"] .scroll-progress {
   color: var(--accent);
 }
 
+.btn--ghost:hover svg {
+  transform: translateY(2px);
+}
+
 .btn--disabled {
   border-color: var(--line);
   background: transparent;
@@ -425,11 +434,14 @@ html[data-motion="off"] .scroll-progress {
 
 .text-link__arrow {
   color: var(--subtle);
-  transition: color var(--transition);
+  transition:
+    color var(--transition),
+    transform 0.25s var(--ease);
 }
 
 .text-link:hover .text-link__arrow {
   color: var(--accent);
+  transform: translate(2px, -2px);
 }
 
 .contact-links {
@@ -772,7 +784,9 @@ html[data-motion="off"] .scroll-progress {
   align-self: center;
   margin-left: auto;
   color: var(--subtle);
-  transition: color var(--transition);
+  transition:
+    color var(--transition),
+    transform 0.25s var(--ease);
 }
 
 .menu-link:hover,
@@ -785,6 +799,31 @@ html[data-motion="off"] .scroll-progress {
 .menu-link:focus-visible .menu-link__index,
 .menu-link:focus-visible .menu-link__arrow {
   color: var(--accent);
+}
+
+.menu-link:hover .menu-link__arrow,
+.menu-link:focus-visible .menu-link__arrow {
+  transform: translate(3px, -3px);
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-motion="on"] .menu-nav__item {
+  animation: menu-item-in 0.5s var(--ease) both;
+  animation-delay: calc(60ms + var(--i, 0) * 45ms);
+}
+
+html[data-motion="on"] .menu-aside {
+  animation: menu-item-in 0.55s var(--ease) 240ms both;
 }
 
 .menu-aside {
@@ -968,8 +1007,53 @@ html[data-motion="off"] .scroll-progress {
   gap: 0.25rem 1.1rem;
 }
 
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 32px;
+  margin-top: 1.7rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  transition: color var(--transition);
+}
+
+.hero__scroll:hover {
+  color: var(--ink);
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 46px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+
+.hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateX(-100%);
+}
+
+html[data-motion="on"] .hero__scroll-line::after {
+  animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 .hero__scene {
-  --delay: 160ms;
+  --delay: 240ms;
   justify-self: end;
   width: 100%;
   max-width: 470px;
@@ -1010,6 +1094,23 @@ html[data-motion="off"] .scroll-progress {
   z-index: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
+  animation: orbit-spin 46s linear infinite;
+}
+
+.prism-satellite {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: var(--accent);
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .gem-wrap {
@@ -1018,7 +1119,7 @@ html[data-motion="off"] .scroll-progress {
   right: 0;
   width: 68%;
   aspect-ratio: 1;
-  animation: gem-float 8s ease-in-out infinite alternate;
+  animation: gem-float 6.5s ease-in-out infinite alternate;
 }
 
 .gem {
@@ -1030,10 +1131,33 @@ html[data-motion="off"] .scroll-progress {
 
 @keyframes gem-float {
   from {
-    transform: translate3d(0, -7px, 0);
+    transform: translate3d(0, -8px, 0) rotate(-1.5deg);
   }
   to {
-    transform: translate3d(0, 7px, 0);
+    transform: translate3d(0, 8px, 0) rotate(1.5deg);
+  }
+}
+
+.gem-sweep {
+  opacity: 0;
+}
+
+html[data-motion="on"] .gem-sweep {
+  animation: gem-sweep 6s ease-in-out 1.4s infinite;
+}
+
+@keyframes gem-sweep {
+  0%,
+  52% {
+    opacity: 0;
+    transform: translateX(-150px);
+  }
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(560px);
   }
 }
 
@@ -1041,7 +1165,7 @@ html[data-motion="off"] .scroll-progress {
   position: absolute;
   overflow: visible;
   color: rgba(244, 240, 232, 0.54);
-  animation: cube-float 10s ease-in-out infinite alternate;
+  animation: cube-float 8.5s ease-in-out infinite alternate;
 }
 
 .cube--a {
@@ -1056,7 +1180,7 @@ html[data-motion="off"] .scroll-progress {
   width: 19%;
   opacity: 0.72;
   animation-delay: -3.5s;
-  animation-duration: 11s;
+  animation-duration: 9.5s;
 }
 
 .cube--c {
@@ -1065,22 +1189,22 @@ html[data-motion="off"] .scroll-progress {
   width: 23%;
   opacity: 0.82;
   animation-delay: -5s;
-  animation-duration: 10s;
+  animation-duration: 9s;
 }
 
 @keyframes cube-float {
   from {
-    transform: translate3d(0, -6px, 0);
+    transform: translate3d(0, -8px, 0) rotate(-2.5deg);
   }
   to {
-    transform: translate3d(0, 6px, 0);
+    transform: translate3d(4px, 8px, 0) rotate(2.5deg);
   }
 }
 
 .px {
   position: absolute;
   display: block;
-  animation: pixel-float 7s ease-in-out infinite alternate;
+  animation: pixel-float 5.5s ease-in-out infinite alternate;
 }
 
 .px--ivory {
@@ -1291,6 +1415,13 @@ html[data-motion="off"] .scroll-progress {
   object-fit: cover;
   object-position: 50% 22%;
   filter: grayscale(1) contrast(1.06) brightness(0.94);
+  transition: filter 0.6s ease;
+}
+
+@media (hover: hover) {
+  .portrait__frame:hover .portrait__img {
+    filter: grayscale(0.15) contrast(1.03) brightness(0.97);
+  }
 }
 
 .portrait__caption {
@@ -1460,6 +1591,13 @@ html[data-motion="off"] .scroll-progress {
 .project-card__img {
   object-fit: cover;
   object-position: top center;
+  transition: transform 0.8s var(--ease);
+}
+
+@media (hover: hover) {
+  .project-card:hover .project-card__img {
+    transform: scale(1.025);
+  }
 }
 
 .project-card__meta {
@@ -1829,13 +1967,31 @@ html[data-motion="off"] .scroll-progress {
 }
 
 .footer__nav a {
+  position: relative;
   font-size: 0.85rem;
   color: var(--muted);
   transition: color var(--transition);
 }
 
+.footer__nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.25s var(--ease);
+}
+
 .footer__nav a:hover {
   color: var(--ink);
+}
+
+.footer__nav a:hover::after {
+  transform: scaleX(1);
 }
 
 .footer__socials {
@@ -2018,7 +2174,7 @@ html[data-motion="off"] .scroll-progress {
   }
 
   .hero__scene {
-    --delay: 220ms;
+    --delay: 300ms;
     justify-self: center;
     max-width: 340px;
     aspect-ratio: 520 / 500;

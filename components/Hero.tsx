@@ -23,7 +23,7 @@ export default function Hero({ t }: { t: Translations }) {
           <div className="hero__content">
             <div
               className="hero__topline intro-fade"
-              style={{ "--delay": "30ms" } as React.CSSProperties}
+              style={{ "--delay": "20ms" } as React.CSSProperties}
             >
               <p className="hero__intro">{t.hero.overTitle}</p>
               <p className="hero__availability">
@@ -47,7 +47,7 @@ export default function Hero({ t }: { t: Translations }) {
             <div className="hero__bottom">
               <p
                 className="hero__desc intro-rise"
-                style={{ "--delay": "140ms" } as React.CSSProperties}
+                style={{ "--delay": "110ms" } as React.CSSProperties}
               >
                 <span className="hero__desc-lead">{lead}</span>
                 {accent ? (
@@ -60,7 +60,7 @@ export default function Hero({ t }: { t: Translations }) {
 
               <div
                 className="hero__actions intro-rise"
-                style={{ "--delay": "210ms" } as React.CSSProperties}
+                style={{ "--delay": "200ms" } as React.CSSProperties}
               >
                 <div className="hero__buttons">
                   <a className="btn btn--primary" href="#contact">
@@ -109,6 +109,15 @@ export default function Hero({ t }: { t: Translations }) {
                 </ul>
               </div>
             </div>
+
+            <a
+              className="hero__scroll intro-fade"
+              href="#about"
+              style={{ "--delay": "300ms" } as React.CSSProperties}
+            >
+              <span>{t.hero.scroll}</span>
+              <span className="hero__scroll-line" aria-hidden="true" />
+            </a>
           </div>
 
           <HeroPrismScene className="hero__scene intro-fade" />

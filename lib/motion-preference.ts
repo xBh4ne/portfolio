@@ -2,7 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
-export const MOTION_STORAGE_KEY = "jb-motion";
+export const MOTION_STORAGE_KEY = "jb-motion-v2";
 const MOTION_EVENT = "jb:motionchange";
 
 function readPreference(): boolean {

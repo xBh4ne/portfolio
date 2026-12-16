@@ -21,9 +21,9 @@ Personal portfolio of **Jason Bini**, Junior Fullstack Web Developer based in To
 ## Highlights
 
 - **Editorial-tech design** — solid near-black surfaces, warm off-white type and a muted amber accent. Instrument Sans carries the whole hierarchy, including italic emphasis; Geist Mono is reserved for small metadata.
-- **Reviewed against no-slop-ui** — no glassmorphism, no decorative gradients, glows or gradient text, no pill buttons or oversized radii, no hover transforms or pointer parallax, no eyebrow-label template and no decorative marquee. Controls use 6–8px radii, framed work uses 12px radii.
+- **Reviewed against no-slop-ui** — no glassmorphism, no decorative gradients, glows or gradient text, no pill buttons or oversized radii, no eyebrow-label template and no decorative marquee. Controls use 6–8px radii, framed work uses 12px radii.
 - **Bilingual static routes** — `/it` (default) and `/en`, fully rendered on the server with localized metadata, `hreflang`, canonical URLs, sitemap alternates and JSON-LD.
-- **Motion with an off switch** — Motion handles only interactive islands (menu fade and project carousel); scroll reveals and the hero illustration use CSS. A header toggle disables every non-essential animation and is persisted in `localStorage`. `prefers-reduced-motion` is respected by default.
+- **Motion with an off switch** — Motion handles interactive islands (menu overlay and project carousel); CSS drives scroll reveals, staggered menu items, the hero illustration float/sweep and the scroll cue; a small pointer-reactive layer makes the hero illustration respond to the mouse and the stats count up when they enter view. A header toggle disables every non-essential animation and persists in `localStorage`. `prefers-reduced-motion` is respected by default.
 - **Mobile-first performance** — Server Components by default, lazy-loaded Motion features, two self-hosted font families, AVIF/WebP responsive images and no smooth-scroll hijacking. Production build audited with Lighthouse: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** on mobile and desktop (local throttled audit, December 2026).
 - **Accessible interactions** — keyboard-accessible project carousel, focus-trapped full-screen menu, visible focus rings, skip link, native form validation and a custom bilingual 404 page.
 - **SEO complete** — localized Open Graph/Twitter images, favicons, web manifest, `robots.txt`, localized sitemap and structured data (`Person`, `WebSite`, `ProfilePage`).
@@ -104,7 +104,7 @@ Then open [http://localhost:3001/it](http://localhost:3001/it) (English: `/en`; 
 
 A tiny inline script sets `data-motion="on|off"` on `<html>` before first paint:
 
-1. saved preference in `localStorage["jb-motion"]`, if present;
+1. saved preference in `localStorage["jb-motion-v2"]`, if present;
 2. otherwise the OS `prefers-reduced-motion` setting;
 3. otherwise animations on.
 

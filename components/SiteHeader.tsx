@@ -223,8 +223,12 @@ export default function SiteHeader({
               <div className="shell menu-overlay__grid">
                 <nav className="menu-nav" aria-label={navbar.menu.dialogLabel}>
                   <ul className="menu-nav__list">
-                    {navbar.menu.voices.map((voice) => (
-                      <li key={voice.id} className="menu-nav__item">
+                    {navbar.menu.voices.map((voice, index) => (
+                      <li
+                        key={voice.id}
+                        className="menu-nav__item"
+                        style={{ "--i": index } as React.CSSProperties}
+                      >
                         <a
                           className="menu-link"
                           href={`#${voice.id}`}
