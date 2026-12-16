@@ -35,9 +35,11 @@ export default function About({ t }: { t: Translations }) {
           </div>
 
           <div className="about__visual reveal-soft">
-            <div className="portrait-orbit" aria-hidden="true" />
+            <div className="portrait-orbit" aria-hidden="true">
+              <span className="portrait-orbit__dot" />
+            </div>
             <figure className="portrait">
-              <div className="portrait__frame">
+              <div className="portrait__frame reveal-clip">
                 <Image
                   src={portrait}
                   alt={t.about.portraitAlt}

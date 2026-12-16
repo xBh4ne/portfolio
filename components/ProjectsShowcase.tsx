@@ -12,6 +12,7 @@ import imgSarnano from "@/app/assets/projects/sarnanocomix.webp";
 import { interpolate } from "@/lib/format";
 import { useMotionPreference } from "@/lib/motion-preference";
 import type { Translations } from "@/locales";
+import Magnetic from "./Magnetic";
 
 const PROJECT_IMAGES: StaticImageData[] = [
   imgNiccolo,
@@ -178,16 +179,18 @@ export default function ProjectsShowcase({ t }: ProjectsShowcaseProps) {
 
                       <div className="project-card__footer">
                         {item.url ? (
-                          <a
-                            className="btn btn--primary btn--sm"
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${t.projects.buttons.visit} ${item.name} — ${t.common.opensInNewTab}`}
-                          >
-                            {t.projects.buttons.visit}
-                            <ArrowUpRight size={16} aria-hidden="true" />
-                          </a>
+                          <Magnetic strength={5}>
+                            <a
+                              className="btn btn--primary btn--sm"
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${t.projects.buttons.visit} ${item.name} — ${t.common.opensInNewTab}`}
+                            >
+                              {t.projects.buttons.visit}
+                              <ArrowUpRight size={16} aria-hidden="true" />
+                            </a>
+                          </Magnetic>
                         ) : (
                           <span
                             className="btn btn--disabled btn--sm"

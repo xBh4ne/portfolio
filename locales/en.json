@@ -69,6 +69,18 @@
     "ariaLabel": "Key numbers"
   },
 
+  "ticker": {
+    "items": [
+      "Thoughtful design",
+      "Clean code",
+      "Performance",
+      "Mobile first",
+      "SEO",
+      "Visual identity",
+      "Web experiences"
+    ]
+  },
+
   "about": {
     "title": "Modern Web. Human Touch.",
     "subtitle": "I'm Jason Bini, a Junior Fullstack Web Developer based in Italy.",

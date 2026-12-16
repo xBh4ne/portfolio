@@ -1,7 +1,10 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import { CV_PATH, SOCIAL_LABELS } from "@/lib/site";
 import type { Translations } from "@/locales";
+import HeroCanvas from "./HeroCanvas";
 import { SocialIcon } from "./icons/BrandIcons";
+import KineticTitle from "./KineticTitle";
+import Magnetic from "./Magnetic";
 import HeroPrismScene from "./PrismScene";
 
 function splitDescription(description: string) {
@@ -18,6 +21,7 @@ export default function Hero({ t }: { t: Translations }) {
 
   return (
     <section id="home" className="hero">
+      <HeroCanvas />
       <div className="shell hero__inner">
         <div className="hero__layout">
           <div className="hero__content">
@@ -32,17 +36,11 @@ export default function Hero({ t }: { t: Translations }) {
               </p>
             </div>
 
-            <h1 className="hero__title">
-              <span className="hero__title-row hero__title-row--kicker line-mask">
-                <span className="line-inner">{t.hero.title.partOne}</span>
-              </span>
-              <span className="hero__title-row hero__title-row--display line-mask">
-                <span className="line-inner">{t.hero.title.highlight}</span>
-              </span>
-              <span className="hero__title-row hero__title-row--sub line-mask">
-                <span className="line-inner">{t.hero.title.partTwo}</span>
-              </span>
-            </h1>
+            <KineticTitle
+              partOne={t.hero.title.partOne}
+              highlight={t.hero.title.highlight}
+              partTwo={t.hero.title.partTwo}
+            />
 
             <div className="hero__bottom">
               <p
@@ -63,18 +61,22 @@ export default function Hero({ t }: { t: Translations }) {
                 style={{ "--delay": "200ms" } as React.CSSProperties}
               >
                 <div className="hero__buttons">
-                  <a className="btn btn--primary" href="#contact">
-                    {t.hero.buttons.primary}
-                    <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>
-                  <a
-                    className="btn btn--ghost"
-                    href={CV_PATH}
-                    download="Jason-Bini-CV"
-                  >
-                    {t.hero.buttons.secondary}
-                    <Download size={16} aria-hidden="true" />
-                  </a>
+                  <Magnetic>
+                    <a className="btn btn--primary" href="#contact">
+                      {t.hero.buttons.primary}
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                    </a>
+                  </Magnetic>
+                  <Magnetic strength={6}>
+                    <a
+                      className="btn btn--ghost"
+                      href={CV_PATH}
+                      download="Jason-Bini-CV"
+                    >
+                      {t.hero.buttons.secondary}
+                      <Download size={16} aria-hidden="true" />
+                    </a>
+                  </Magnetic>
                 </div>
 
                 <ul

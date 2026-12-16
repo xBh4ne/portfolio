@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import CustomCursor from "@/components/CustomCursor";
 import MotionProvider from "@/components/motion/MotionProvider";
+import PixelBurst from "@/components/PixelBurst";
 import ScrollProgress from "@/components/ScrollProgress";
 import { fontVariables } from "@/lib/fonts";
 import { MOTION_INIT_SCRIPT } from "@/lib/motion-script";
@@ -204,6 +206,8 @@ export default async function RootLayout({
         </a>
         <MotionProvider>
           <ScrollProgress />
+          <CustomCursor />
+          <PixelBurst />
           {children}
         </MotionProvider>
         <script

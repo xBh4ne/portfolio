@@ -69,6 +69,18 @@
     "ariaLabel": "Numeri in sintesi"
   },
 
+  "ticker": {
+    "items": [
+      "Design su misura",
+      "Codice pulito",
+      "Performance",
+      "Mobile first",
+      "SEO",
+      "Identità visiva",
+      "Esperienze web"
+    ]
+  },
+
   "about": {
     "title": "Web Moderno. Approccio Umano.",
     "subtitle": "Sono Jason Bini, un Junior Fullstack Web Developer che lavora dall'Italia.",
