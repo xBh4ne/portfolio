@@ -2,10 +2,10 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { CV_PATH, SOCIAL_LABELS } from "@/lib/site";
 import type { Translations } from "@/locales";
 import HeroCanvas from "./HeroCanvas";
+import HeroOrb from "./HeroOrb";
 import { SocialIcon } from "./icons/BrandIcons";
 import KineticTitle from "./KineticTitle";
 import Magnetic from "./Magnetic";
-import HeroPrismScene from "./PrismScene";
 
 function splitDescription(description: string) {
   const splitAt = description.lastIndexOf(". ");
@@ -109,7 +109,7 @@ export default function Hero({ t }: { t: Translations }) {
             </a>
           </div>
 
-          <HeroPrismScene className="hero__scene scene-in" />
+          <HeroOrb className="hero__scene scene-in" />
         </div>
       </div>
     </section>
