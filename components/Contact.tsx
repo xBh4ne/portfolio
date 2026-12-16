@@ -21,16 +21,16 @@ export default function Contact({ t }: { t: Translations }) {
           <div className="contact__info">
             <h2 className="contact__title">
               <span className="line-mask">
-                <span className="line-inner reveal">{titleFirst}</span>
+                <span className="line-inner reveal-left">{titleFirst}</span>
               </span>
               <span className="line-mask">
-                <span className="line-inner italic-accent reveal">
+                <span className="line-inner italic-accent reveal-right">
                   {titleLast}
                 </span>
               </span>
             </h2>
 
-            <dl className="contact-details reveal">
+            <dl className="contact-details reveal-up">
               {emailContact ? (
                 <div className="contact-detail">
                   <dt className="contact-detail__label">
@@ -74,7 +74,7 @@ export default function Contact({ t }: { t: Translations }) {
               ) : null}
             </dl>
 
-            <div className="contact__social reveal">
+            <div className="contact__social reveal-left">
               <p className="contact__social-label">
                 {t.contactMe.social.label}
               </p>
@@ -107,7 +107,7 @@ export default function Contact({ t }: { t: Translations }) {
               </ul>
             </div>
 
-            <div className="contact__actions reveal">
+            <div className="contact__actions reveal-right">
               <a
                 className="btn btn--ghost"
                 href={CV_PATH}
@@ -123,7 +123,7 @@ export default function Contact({ t }: { t: Translations }) {
             </div>
           </div>
 
-          <div className="contact__form-wrap reveal-soft">
+          <div className="contact__form-wrap reveal-scale">
             <div className="contact-form-card">
               <ContactForm form={t.contactMe.form} />
             </div>

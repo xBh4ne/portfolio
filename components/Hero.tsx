@@ -25,12 +25,9 @@ export default function Hero({ t }: { t: Translations }) {
       <div className="shell hero__inner">
         <div className="hero__layout">
           <div className="hero__content">
-            <div
-              className="hero__topline intro-fade"
-              style={{ "--delay": "20ms" } as React.CSSProperties}
-            >
-              <p className="hero__intro">{t.hero.overTitle}</p>
-              <p className="hero__availability">
+            <div className="hero__topline">
+              <p className="hero__intro enter-left">{t.hero.overTitle}</p>
+              <p className="hero__availability enter-right">
                 <span className="status-dot" aria-hidden="true" />
                 {t.brand.availability}
               </p>
@@ -43,10 +40,7 @@ export default function Hero({ t }: { t: Translations }) {
             />
 
             <div className="hero__bottom">
-              <p
-                className="hero__desc intro-rise"
-                style={{ "--delay": "110ms" } as React.CSSProperties}
-              >
+              <p className="hero__desc enter-blur">
                 <span className="hero__desc-lead">{lead}</span>
                 {accent ? (
                   <>
@@ -56,10 +50,7 @@ export default function Hero({ t }: { t: Translations }) {
                 ) : null}
               </p>
 
-              <div
-                className="hero__actions intro-rise"
-                style={{ "--delay": "200ms" } as React.CSSProperties}
-              >
+              <div className="hero__actions enter-right">
                 <div className="hero__buttons">
                   <Magnetic>
                     <a className="btn btn--primary" href="#contact">
@@ -112,17 +103,13 @@ export default function Hero({ t }: { t: Translations }) {
               </div>
             </div>
 
-            <a
-              className="hero__scroll intro-fade"
-              href="#about"
-              style={{ "--delay": "300ms" } as React.CSSProperties}
-            >
+            <a className="hero__scroll enter-up" href="#about">
               <span>{t.hero.scroll}</span>
               <span className="hero__scroll-line" aria-hidden="true" />
             </a>
           </div>
 
-          <HeroPrismScene className="hero__scene intro-fade" />
+          <HeroPrismScene className="hero__scene scene-in" />
         </div>
       </div>
     </section>

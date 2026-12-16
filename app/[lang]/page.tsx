@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Hero from "@/components/Hero";
-import ProjectsShowcase from "@/components/ProjectsShowcase";
+import ProjectsGrid from "@/components/ProjectsGrid";
 import SectionRail from "@/components/SectionRail";
 import Services from "@/components/Services";
 import SiteFooter from "@/components/SiteFooter";
@@ -44,7 +44,7 @@ export default async function HomePage({
         <Services t={t} />
         <TechStack t={t} />
         <Ticker items={[...t.ticker.items].reverse()} reverse />
-        <ProjectsShowcase t={t} />
+        <ProjectsGrid t={t} />
         <Contact t={t} />
       </main>
       <SiteFooter t={t} />

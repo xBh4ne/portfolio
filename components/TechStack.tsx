@@ -31,11 +31,15 @@ export default function TechStack({ t }: { t: Translations }) {
     <section id="stack" className="section stack">
       <div className="shell">
         <div className="section-head">
-          <h2 className="section-head__title reveal">{t.techStack.title}</h2>
-          <p className="section-head__desc reveal">{t.techStack.description}</p>
+          <h2 className="section-head__title reveal-right">
+            {t.techStack.title}
+          </h2>
+          <p className="section-head__desc reveal-left">
+            {t.techStack.description}
+          </p>
         </div>
 
-        <div className="stack-console reveal-soft">
+        <div className="stack-console reveal-scale">
           <aside className="stack-inspector" aria-live="polite">
             <div className="stack-inspector__inner" key={selected}>
               <div className="stack-inspector__top">

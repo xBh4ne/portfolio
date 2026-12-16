@@ -163,13 +163,8 @@
       "online": "Online",
       "offline": "Offline"
     },
-    "carousel": {
-      "regionLabel": "Progetti selezionati",
-      "previous": "Progetto precedente",
-      "next": "Progetto successivo",
-      "announce": "Progetto {current} di {total}",
-      "previewAlt": "anteprima del sito"
-    },
+    "previewAlt": "anteprima del sito",
+    "latestLabel": "Ultimo progetto",
     "items": [
       {
         "name": "Niccolò",

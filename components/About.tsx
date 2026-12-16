@@ -19,22 +19,22 @@ export default function About({ t }: { t: Translations }) {
           <div className="about__copy">
             <h2 className="about__title">
               <span className="line-mask">
-                <span className="line-inner reveal">{titleFirst}</span>
+                <span className="line-inner reveal-left">{titleFirst}</span>
               </span>
               {titleSecond ? (
                 <span className="line-mask">
-                  <span className="line-inner italic-accent reveal">
+                  <span className="line-inner italic-accent reveal-right">
                     {titleSecond}
                   </span>
                 </span>
               ) : null}
             </h2>
 
-            <p className="about__subtitle reveal">{t.about.subtitle}</p>
-            <p className="about__desc reveal">{t.about.description}</p>
+            <p className="about__subtitle reveal-blur">{t.about.subtitle}</p>
+            <p className="about__desc reveal-up">{t.about.description}</p>
           </div>
 
-          <div className="about__visual reveal-soft">
+          <div className="about__visual reveal-scale">
             <div className="portrait-orbit" aria-hidden="true">
               <span className="portrait-orbit__dot" />
             </div>

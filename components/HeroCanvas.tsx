@@ -31,10 +31,10 @@ export default function HeroCanvas() {
     const reduced = !enabled;
 
     const resize = () => {
-      const rect = canvas.parentElement?.getBoundingClientRect();
-      if (!rect) return;
-      width = rect.width;
-      height = rect.height;
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      width = parent.clientWidth;
+      height = parent.clientHeight;
       const dpr = Math.min(
         window.devicePixelRatio || 1,
         width < 768 ? 1.25 : 1.6,

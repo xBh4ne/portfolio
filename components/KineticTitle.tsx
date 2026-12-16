@@ -22,12 +22,15 @@ function renderWords(
 ) {
   const words = line.text.split(" ");
   let charIndex = startIndex;
+  let lineIndex = 0;
 
   return words.map((word, wordIndex) => {
     const wordStart = charIndex;
     const chars = Array.from(word).map((char) => {
       const index = charIndex;
+      const localIndex = lineIndex;
       charIndex += 1;
+      lineIndex += 1;
       const isPointer = line.mode === "pointer";
       return (
         <span
@@ -36,9 +39,14 @@ function renderWords(
           className={
             line.mode === "wave" ? "char char--wave" : "char char--pointer"
           }
-          style={{ "--char": index } as React.CSSProperties}
+          style={
+            {
+              "--char": index,
+              "--char-line": localIndex,
+            } as React.CSSProperties
+          }
         >
-          {char}
+          <span className="char__in">{char}</span>
         </span>
       );
     });

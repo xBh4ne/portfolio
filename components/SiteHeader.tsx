@@ -134,8 +134,7 @@ export default function SiteHeader({
   return (
     <>
       <header
-        className={`site-header ${scrolled ? "site-header--scrolled" : ""} intro-fade`}
-        style={{ "--delay": "40ms" } as React.CSSProperties}
+        className={`site-header header-enter ${scrolled ? "site-header--scrolled" : ""}`}
       >
         <div className="shell">
           <div className="header-bar">
