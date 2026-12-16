@@ -20,29 +20,29 @@ Personal portfolio of **Jason Bini**, Junior Fullstack Web Developer based in To
 
 ## Highlights
 
-- **Editorial-tech design** — solid near-black surfaces, warm off-white type and a muted amber accent. Instrument Sans carries the whole hierarchy, including italic emphasis; Geist Mono is reserved for small metadata.
+- **Editorial-tech design** — solid near-black surfaces, warm off-white type and a muted amber accent. Instrument Sans carries the reading hierarchy and italic emphasis, Geist Mono is reserved for small metadata, and Silkscreen (pixel) appears only on the most prominent display text: hero headline, stats figures and footer wordmark.
 - **Reviewed against no-slop-ui** — no glassmorphism, no decorative gradients, glows or gradient text, no pill buttons or oversized radii, no eyebrow-label template and no decorative marquee. Controls use 6–8px radii, framed work uses 12px radii.
 - **Bilingual static routes** — `/it` (default) and `/en`, fully rendered on the server with localized metadata, `hreflang`, canonical URLs, sitemap alternates and JSON-LD.
-- **Motion with an off switch** — a kinetic hero title (letters react to the pointer on desktop and wave on touch), a pixel-constellation canvas behind the hero, a pointer-reactive crystal illustration with orbiting marker and light sweep, full-bleed kinetic tickers, scroll-linked reveals, orbit rotation and portrait clip reveal, staggered menu entrance, magnetic CTAs, custom cursor, pixel burst on click, project image reveal/zoom, count-up stats and a fixed section rail with active section tracking. A header toggle disables every non-essential animation (CSS and JS alike) and persists in `localStorage`. `prefers-reduced-motion` is respected by default.
-- **Mobile-first performance** — Server Components by default, lazy-loaded Motion features, two self-hosted font families, AVIF/WebP responsive images and no smooth-scroll hijacking. Production build audited with Lighthouse: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** on mobile and desktop (local throttled audit, December 2026).
+- **Motion with an off switch** — a kinetic hero title (letters react to the pointer on desktop and wave on touch), a pixel-constellation canvas behind the hero, a pointer-reactive crystal illustration with orbiting marker and light sweep, full-bleed kinetic tickers, scroll-linked reveals, orbit rotation and portrait clip reveal, a footer wordmark that rises and fades in from below, staggered menu entrance, magnetic CTAs, custom cursor, pixel burst on click, project image reveal/zoom, an interactive tech-stack console with per-technology detail panel and icons, count-up stats and a fixed section rail with active section tracking. A header toggle disables every non-essential animation (CSS and JS alike) and persists in `localStorage`. `prefers-reduced-motion` is respected by default.
+- **Mobile-first performance** — Server Components by default, lazy-loaded Motion features, three self-hosted font families (Silkscreen only on display text), AVIF/WebP responsive images and no smooth-scroll hijacking. Production build audited with Lighthouse: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** on mobile and desktop (local throttled audit, December 2026).
 - **Accessible interactions** — keyboard-accessible project carousel, focus-trapped full-screen menu, visible focus rings, skip link, native form validation and a custom bilingual 404 page.
 - **SEO complete** — localized Open Graph/Twitter images, favicons, web manifest, `robots.txt`, localized sitemap and structured data (`Person`, `WebSite`, `ProfilePage`).
 
 ## Tech Stack
 
-| Technology                                                             | Purpose                                                     |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| [Next.js 16](https://nextjs.org/) (App Router, Turbopack)              | Application framework                                       |
-| [React 19](https://react.dev/) + React Compiler                        | UI and rendering                                            |
-| [TypeScript](https://www.typescriptlang.org/)                          | Type safety                                                 |
-| [Tailwind CSS 4](https://tailwindcss.com/) + CSS variables             | Layout and styling                                          |
-| [Motion 15](https://motion.dev/) (`LazyMotion` + `m`)                  | Menu and carousel transitions                               |
-| CSS scroll-driven animations                                           | Zero-JS scroll reveals                                      |
-| [Lucide React](https://lucide.dev/)                                    | Functional icons                                            |
-| [next/font](https://nextjs.org/docs/app/api-reference/components/font) | Self-hosted Instrument Sans (roman + italic) and Geist Mono |
-| [Biome](https://biomejs.dev/)                                          | Linting and formatting                                      |
-| [pnpm](https://pnpm.io/)                                               | Package management                                          |
-| [Vercel](https://vercel.com/)                                          | Deployment and image optimization                           |
+| Technology                                                             | Purpose                                                                                |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [Next.js 16](https://nextjs.org/) (App Router, Turbopack)              | Application framework                                                                  |
+| [React 19](https://react.dev/) + React Compiler                        | UI and rendering                                                                       |
+| [TypeScript](https://www.typescriptlang.org/)                          | Type safety                                                                            |
+| [Tailwind CSS 4](https://tailwindcss.com/) + CSS variables             | Layout and styling                                                                     |
+| [Motion 15](https://motion.dev/) (`LazyMotion` + `m`)                  | Menu and carousel transitions                                                          |
+| CSS scroll-driven animations                                           | Zero-JS scroll reveals                                                                 |
+| [Lucide React](https://lucide.dev/)                                    | Functional icons                                                                       |
+| [next/font](https://nextjs.org/docs/app/api-reference/components/font) | Self-hosted Instrument Sans (roman + italic), Geist Mono and Silkscreen (display only) |
+| [Biome](https://biomejs.dev/)                                          | Linting and formatting                                                                 |
+| [pnpm](https://pnpm.io/)                                               | Package management                                                                     |
+| [Vercel](https://vercel.com/)                                          | Deployment and image optimization                                                      |
 
 ## Project Structure
 

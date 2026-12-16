@@ -120,6 +120,21 @@
       "backend": { "label": "Backend" },
       "workflow": { "label": "Design & Workflow" }
     },
+    "items": {
+      "html": "Semantic, accessible structure for every page.",
+      "css": "Responsive layouts, motion and attention to visual detail.",
+      "javascript": "Client-side interactivity and logic.",
+      "typescript": "Static typing for safer, more maintainable code.",
+      "tailwind": "Consistent design systems and fast UI development.",
+      "react": "Reusable component interfaces and state management.",
+      "nextjs": "Full-stack React framework with hybrid rendering and SEO.",
+      "astro": "Fast content-first sites with interactive islands.",
+      "nodejs": "JavaScript runtime for APIs and server-side logic.",
+      "git": "Version control and project history.",
+      "github": "Collaboration, code review and continuous deployment.",
+      "figma": "Collaborative design, prototypes and handoff.",
+      "vscode": "Daily development environment, extensions and debugging."
+    },
     "stacks": [
       "html",
       "css",

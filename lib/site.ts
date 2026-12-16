@@ -9,7 +9,26 @@ export const OG_IMAGES = {
   en: "/og/en.png",
 } as const;
 
-export const STACK_LABELS: Record<string, string> = {
+export const STACK_KEYS = [
+  "html",
+  "css",
+  "javascript",
+  "typescript",
+  "tailwind",
+  "react",
+  "nextjs",
+  "astro",
+  "nodejs",
+  "git",
+  "github",
+  "figma",
+  "vscode",
+] as const;
+
+export type StackKey = (typeof STACK_KEYS)[number];
+export type StackGroup = "frontend" | "backend" | "workflow";
+
+export const STACK_LABELS: Record<StackKey, string> = {
   html: "HTML",
   css: "CSS",
   javascript: "JavaScript",
@@ -25,10 +44,7 @@ export const STACK_LABELS: Record<string, string> = {
   vscode: "VS Code",
 };
 
-export const STACK_GROUPS: Record<
-  "frontend" | "backend" | "workflow",
-  string[]
-> = {
+export const STACK_GROUPS: Record<StackGroup, readonly StackKey[]> = {
   frontend: [
     "html",
     "css",
