@@ -1,6 +1,5 @@
 import {
   ACESFilmicToneMapping,
-  BoxGeometry,
   DirectionalLight,
   DynamicDrawUsage,
   Euler,
@@ -21,44 +20,39 @@ import {
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import {
-  buildDust,
-  buildRibbonCubes,
+  buildFloaters,
   CAMERA_BASE_Z,
   CAMERA_FOV,
-  type DustSpec,
-  RIBBON_CUBE_SIZE,
-  RIBBON_HEIGHT,
-  type RibbonCube,
-  type RibbonPalette,
-  ribbonPoint,
-  ribbonSpine,
-  ribbonTwist,
-  type Vec3Out,
-} from "./hero-ribbon";
+  type CubePalette,
+  type FloaterSpec,
+  ORBIT_RADIUS,
+  ORBIT_TILE_SIZE,
+  SYMBOL_SHAPES,
+  type SymbolShape,
+} from "./hero-code";
 
 export type HeroSceneHandle = {
   dispose: () => void;
   pulse: (normX: number, normY: number) => void;
 };
 
-type CubeRuntime = {
-  spec: RibbonCube;
-  mesh: InstancedMesh;
-  index: number;
+type GlyphRuntime = {
+  spec: SymbolShape;
+  group: Group;
   disp: number;
   vel: number;
 };
 
-type DustRuntime = {
-  spec: DustSpec;
+type FloaterRuntime = {
+  spec: FloaterSpec;
   mesh: InstancedMesh;
   index: number;
 };
 
 const PIXEL_RATIO_MOBILE = 1.5;
 const PIXEL_RATIO_DESKTOP = 1.75;
-const GOLDEN_SPIN = 0.18;
-const PULSE_SPREAD = 0.55;
+const BASE_YAW = 0.34;
+const BASE_PITCH = -0.04;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
@@ -95,13 +89,13 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   );
   camera.position.set(0, 0, CAMERA_BASE_Z);
 
-  scene.add(new HemisphereLight(0xfff3df, 0x1a1714, 0.6));
+  scene.add(new HemisphereLight(0xfff3df, 0x1a1714, 0.62));
 
-  const keyLight = new DirectionalLight(0xfff1d6, 2.6);
+  const keyLight = new DirectionalLight(0xfff1d6, 2.7);
   keyLight.position.set(-3.4, 5.2, 4.8);
   scene.add(keyLight);
 
-  const rimLight = new DirectionalLight(0xffc36b, 2.1);
+  const rimLight = new DirectionalLight(0xffc36b, 2.3);
   rimLight.position.set(4.2, -1.5, -3.2);
   scene.add(rimLight);
 
@@ -109,112 +103,153 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   fillLight.position.set(3.6, 3.2, 4.4);
   scene.add(fillLight);
 
-  const frontLight = new DirectionalLight(0xffffff, 0.75);
+  const frontLight = new DirectionalLight(0xffffff, 0.8);
   frontLight.position.set(0, 1.2, 5.5);
   scene.add(frontLight);
 
-  const cubeGeometry = new RoundedBoxGeometry(1, 1, 1, 1, 0.16);
-  const dustGeometry = new BoxGeometry(1, 1, 1);
-
-  const materials: Record<RibbonPalette, MeshStandardMaterial> = {
+  const materials: Record<CubePalette, MeshStandardMaterial> = {
     ivory: new MeshStandardMaterial({
       color: 0xebe5d9,
-      roughness: 0.5,
+      roughness: 0.46,
       metalness: 0.04,
     }),
     gold: new MeshStandardMaterial({
       color: 0xd9a441,
-      roughness: 0.28,
-      metalness: 0.58,
+      roughness: 0.26,
+      metalness: 0.62,
     }),
     charcoal: new MeshStandardMaterial({
-      color: 0x37342f,
-      roughness: 0.55,
-      metalness: 0.2,
+      color: 0x514c44,
+      roughness: 0.56,
+      metalness: 0.18,
     }),
+  };
+
+  const geometries = new Set<RoundedBoxGeometry>();
+  const geometryCache = new Map<string, RoundedBoxGeometry>();
+  const getBoxGeometry = (
+    width: number,
+    height: number,
+    depth: number,
+    radius: number,
+  ) => {
+    const key = [width, height, depth, radius]
+      .map((value) => value.toFixed(3))
+      .join("|");
+    let geometry = geometryCache.get(key);
+    if (!geometry) {
+      geometry = new RoundedBoxGeometry(
+        width,
+        height,
+        depth,
+        3,
+        Math.min(radius, Math.min(width, height, depth) * 0.46),
+      );
+      geometryCache.set(key, geometry);
+      geometries.add(geometry);
+    }
+    return geometry;
   };
 
   const sculpture = new Group();
-  sculpture.rotation.set(-0.05, 0.35, 0);
+  sculpture.rotation.set(BASE_PITCH, BASE_YAW, 0);
   scene.add(sculpture);
 
-  const cubeSpecs = buildRibbonCubes();
-  const counts: Record<RibbonPalette, number> = {
-    ivory: 0,
-    gold: 0,
-    charcoal: 0,
-  };
-  for (const spec of cubeSpecs) counts[spec.palette] += 1;
+  const glyphs: GlyphRuntime[] = SYMBOL_SHAPES.map((spec) => {
+    const group = new Group();
+    group.position.set(spec.x, spec.y, spec.z);
+    group.rotation.z = spec.rotZ;
+    sculpture.add(group);
 
-  const ribbonMeshes: Record<RibbonPalette, InstancedMesh> = {
-    ivory: new InstancedMesh(cubeGeometry, materials.ivory, counts.ivory),
-    gold: new InstancedMesh(cubeGeometry, materials.gold, counts.gold),
-    charcoal: new InstancedMesh(
-      cubeGeometry,
-      materials.charcoal,
-      counts.charcoal,
-    ),
-  };
-  for (const palette of Object.keys(ribbonMeshes) as RibbonPalette[]) {
-    const mesh = ribbonMeshes[palette];
-    mesh.instanceMatrix.setUsage(DynamicDrawUsage);
-    mesh.frustumCulled = false;
-    sculpture.add(mesh);
-  }
+    for (const stroke of spec.strokes) {
+      const dx = stroke.x2 - stroke.x1;
+      const dy = stroke.y2 - stroke.y1;
+      const length = Math.hypot(dx, dy);
+      const geometry = getBoxGeometry(
+        length,
+        stroke.thickness,
+        stroke.depth,
+        stroke.thickness * 0.44,
+      );
+      const mesh = new Mesh(geometry, materials[stroke.palette]);
+      mesh.position.set(
+        (stroke.x1 + stroke.x2) / 2,
+        (stroke.y1 + stroke.y2) / 2,
+        stroke.z,
+      );
+      mesh.rotation.z = Math.atan2(dy, dx);
+      group.add(mesh);
+    }
 
-  const cursors: Record<RibbonPalette, number> = {
-    ivory: 0,
-    gold: 0,
-    charcoal: 0,
-  };
-  const cubes: CubeRuntime[] = cubeSpecs.map((spec) => {
-    const index = cursors[spec.palette];
-    cursors[spec.palette] += 1;
-    return {
-      spec,
-      mesh: ribbonMeshes[spec.palette],
-      index,
-      disp: 0,
-      vel: 0,
-    };
+    for (const joint of spec.joints) {
+      const geometry = getBoxGeometry(
+        joint.size,
+        joint.size,
+        joint.depth,
+        joint.size * 0.34,
+      );
+      const mesh = new Mesh(geometry, materials[joint.palette]);
+      mesh.position.set(joint.x, joint.y, joint.z);
+      group.add(mesh);
+    }
+
+    return { spec, group, disp: 0, vel: 0 };
   });
 
-  const dustSpecs = buildDust();
-  const dustPalette = (palette: RibbonPalette): RibbonPalette =>
-    palette === "charcoal" ? "ivory" : palette;
-  const dustCounts: Record<"ivory" | "gold", number> = { ivory: 0, gold: 0 };
-  for (const spec of dustSpecs)
-    dustCounts[dustPalette(spec.palette) as "ivory" | "gold"] += 1;
-
-  const dustMeshes: Record<"ivory" | "gold", InstancedMesh> = {
-    ivory: new InstancedMesh(dustGeometry, materials.ivory, dustCounts.ivory),
-    gold: new InstancedMesh(dustGeometry, materials.gold, dustCounts.gold),
+  const floaterGeometry = new RoundedBoxGeometry(1, 1, 1, 1, 0.16);
+  geometries.add(floaterGeometry);
+  const floaterSpecs = buildFloaters();
+  const floaterCounts: Record<CubePalette, number> = {
+    ivory: 0,
+    gold: 0,
+    charcoal: 0,
   };
-  for (const key of ["ivory", "gold"] as const) {
-    const mesh = dustMeshes[key];
+  for (const spec of floaterSpecs) floaterCounts[spec.palette] += 1;
+
+  const floaterMeshes: Record<CubePalette, InstancedMesh> = {
+    ivory: new InstancedMesh(
+      floaterGeometry,
+      materials.ivory,
+      floaterCounts.ivory,
+    ),
+    gold: new InstancedMesh(
+      floaterGeometry,
+      materials.gold,
+      floaterCounts.gold,
+    ),
+    charcoal: new InstancedMesh(
+      floaterGeometry,
+      materials.charcoal,
+      floaterCounts.charcoal,
+    ),
+  };
+  for (const palette of Object.keys(floaterMeshes) as CubePalette[]) {
+    const mesh = floaterMeshes[palette];
     mesh.instanceMatrix.setUsage(DynamicDrawUsage);
     mesh.frustumCulled = false;
     scene.add(mesh);
   }
 
-  const dustCursors = { ivory: 0, gold: 0 };
-  const dust: DustRuntime[] = dustSpecs.map((spec) => {
-    const key = dustPalette(spec.palette) as "ivory" | "gold";
-    const index = dustCursors[key];
-    dustCursors[key] += 1;
-    return { spec, mesh: dustMeshes[key], index };
+  const floaterCursors: Record<CubePalette, number> = {
+    ivory: 0,
+    gold: 0,
+    charcoal: 0,
+  };
+  const floaters: FloaterRuntime[] = floaterSpecs.map((spec) => {
+    const index = floaterCursors[spec.palette];
+    floaterCursors[spec.palette] += 1;
+    return { spec, mesh: floaterMeshes[spec.palette], index };
   });
 
   const orbitTilt = new Group();
   orbitTilt.rotation.set(1.06, 0, 0.4);
   sculpture.add(orbitTilt);
 
-  const ORBIT_RADIUS = 2.02;
   const ringGeometry = new TorusGeometry(ORBIT_RADIUS, 0.006, 6, 160);
   const ringMaterial = new MeshBasicMaterial({
     color: 0xf2eee6,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.5,
     depthTest: false,
     depthWrite: false,
   });
@@ -223,16 +258,13 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   ring.renderOrder = 10;
   orbitTilt.add(ring);
 
-  const satellite = new Mesh(cubeGeometry, materials.gold);
-  satellite.scale.setScalar(RIBBON_CUBE_SIZE * 0.96);
+  const satellite = new Mesh(floaterGeometry, materials.gold);
+  satellite.scale.setScalar(ORBIT_TILE_SIZE);
   orbitTilt.add(satellite);
 
   const dummy = new Object3D();
   const quaternion = new Quaternion();
   const euler = new Euler();
-  const outward = new Vector3();
-  const spine: Vec3Out = { x: 0, y: 0, z: 0 };
-  const point: Vec3Out = { x: 0, y: 0, z: 0 };
   const satellitePosition = new Vector3();
 
   const state = {
@@ -250,8 +282,7 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     targetPointerYaw: 0,
     targetPointerPitch: 0,
     burst: 0,
-    spin: 0.35,
-    spinKick: 0,
+    rollKick: 0,
   };
 
   const timer = new Timer();
@@ -261,87 +292,69 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   let disposed = false;
   let visible = true;
 
-  function renderRibbon(time: number, delta: number) {
+  function renderGlyphs(time: number, delta: number) {
     const damping = 6.2;
-    const stiffness = 46;
+    const stiffness = 38;
 
-    for (const cube of cubes) {
-      cube.vel += (-stiffness * cube.disp - damping * cube.vel) * delta;
-      cube.disp += cube.vel * delta;
-      if (cube.disp > 0.58) {
-        cube.disp = 0.58;
-        cube.vel *= -0.3;
-      } else if (cube.disp < -0.32) {
-        cube.disp = -0.32;
-        cube.vel *= -0.3;
+    for (const glyph of glyphs) {
+      glyph.vel += (-stiffness * glyph.disp - damping * glyph.vel) * delta;
+      glyph.disp += glyph.vel * delta;
+      if (glyph.disp > 0.34) {
+        glyph.disp = 0.34;
+        glyph.vel *= -0.3;
+      } else if (glyph.disp < -0.2) {
+        glyph.disp = -0.2;
+        glyph.vel *= -0.3;
       }
 
-      const { u, v, size, phase, omega } = cube.spec;
-      ribbonSpine(u, time, spine);
-      ribbonPoint(u, v, time, spine, point);
+      const { spec, group } = glyph;
+      const floatY =
+        Math.sin(time * spec.floatSpeed + spec.phase) * spec.floatAmp;
+      const floatZ =
+        Math.cos(time * spec.floatSpeed * 0.83 + spec.phase) *
+        spec.floatAmp *
+        0.9;
+      const pulseScale = 1 + Math.min(0.07, Math.abs(glyph.vel) * 0.008);
 
-      outward.set(point.x - spine.x, 0, point.z - spine.z);
-      if (outward.lengthSq() < 1e-6) {
-        outward.set(point.x, 0, point.z);
-      }
-      outward.normalize();
-
-      const breath = Math.sin(time * 1.1 * omega + phase) * 0.016;
-      const offset = cube.disp + breath;
-      const twist = ribbonTwist(u, time);
-
-      dummy.position.set(
-        point.x + outward.x * offset,
-        point.y + Math.sin(time * 0.9 + phase) * 0.018,
-        point.z + outward.z * offset,
+      group.position.set(
+        spec.x,
+        spec.y + floatY,
+        spec.z + glyph.disp * 0.85 + floatZ,
       );
-
-      euler.set(
-        Math.sin(phase + time * 0.42) * 0.26,
-        twist * 0.92 + phase * 0.18,
-        Math.cos(phase * 1.35 + time * 0.34) * 0.2,
+      group.rotation.set(
+        Math.sin(time * 0.33 + spec.phase) * 0.035,
+        Math.sin(time * 0.3 + spec.phase) * 0.05,
+        spec.rotZ + Math.sin(time * 0.42 + spec.phase) * 0.018,
       );
-      quaternion.setFromEuler(euler);
-      dummy.quaternion.copy(quaternion);
-
-      const scale =
-        RIBBON_CUBE_SIZE *
-        size *
-        (1 + Math.min(0.18, Math.abs(cube.vel) * 0.012));
-      dummy.scale.setScalar(scale);
-      dummy.updateMatrix();
-      cube.mesh.setMatrixAt(cube.index, dummy.matrix);
+      group.scale.setScalar(pulseScale);
     }
-
-    ribbonMeshes.ivory.instanceMatrix.needsUpdate = true;
-    ribbonMeshes.gold.instanceMatrix.needsUpdate = true;
-    ribbonMeshes.charcoal.instanceMatrix.needsUpdate = true;
   }
 
-  function renderDust(time: number) {
-    for (const particle of dust) {
-      const { spec } = particle;
+  function renderFloaters(time: number) {
+    for (const floater of floaters) {
+      const { spec } = floater;
       const angle = spec.angle + time * spec.speed;
       const radius =
         spec.radius +
-        Math.sin(time * 0.62 + spec.phase) * 0.11 +
-        state.burst * 0.4;
+        Math.sin(time * 0.62 + spec.phase) * 0.1 +
+        state.burst * 0.35;
 
       dummy.position.set(
         Math.cos(angle) * radius,
-        spec.y + Math.sin(time * 0.82 + spec.phase) * 0.16,
-        Math.sin(angle) * radius * 0.82,
+        spec.y + Math.sin(time * 0.8 + spec.phase) * 0.14 + state.burst * 0.04,
+        Math.sin(angle) * radius * spec.flatten,
       );
       euler.set(time * spec.spin, angle, time * spec.spin * 0.7);
       quaternion.setFromEuler(euler);
       dummy.quaternion.copy(quaternion);
       dummy.scale.setScalar(spec.size * (1 + state.burst * 0.28));
       dummy.updateMatrix();
-      particle.mesh.setMatrixAt(particle.index, dummy.matrix);
+      floater.mesh.setMatrixAt(floater.index, dummy.matrix);
     }
 
-    dustMeshes.ivory.instanceMatrix.needsUpdate = true;
-    dustMeshes.gold.instanceMatrix.needsUpdate = true;
+    floaterMeshes.ivory.instanceMatrix.needsUpdate = true;
+    floaterMeshes.gold.instanceMatrix.needsUpdate = true;
+    floaterMeshes.charcoal.instanceMatrix.needsUpdate = true;
   }
 
   function renderOrbit(time: number) {
@@ -356,20 +369,18 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   }
 
   function applyRotations(time: number, delta: number) {
-    state.spin += (GOLDEN_SPIN + state.spinKick) * delta;
-    state.spinKick *= Math.exp(-delta * 1.8);
-
     if (!state.dragging) {
       state.dragYaw += state.dragVelY * delta;
       state.dragPitch = clamp(
         state.dragPitch + state.dragVelX * delta,
-        -0.58,
-        0.58,
+        -0.52,
+        0.52,
       );
       const decay = Math.exp(-delta * 2.3);
       state.dragVelY *= decay;
       state.dragVelX *= decay;
     }
+    state.rollKick *= Math.exp(-delta * 2.4);
 
     const ease = 1 - Math.exp(-delta * 4.4);
     state.pointerYaw += (state.targetPointerYaw - state.pointerYaw) * ease;
@@ -377,9 +388,15 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       (state.targetPointerPitch - state.pointerPitch) * ease;
 
     sculpture.rotation.set(
-      -0.05 + state.dragPitch + state.pointerPitch,
-      state.spin + state.dragYaw + state.pointerYaw,
-      Math.sin(time * 0.27) * 0.035 + state.dragPitch * 0.12,
+      BASE_PITCH +
+        state.dragPitch +
+        state.pointerPitch +
+        Math.cos(time * 0.3) * 0.035,
+      BASE_YAW +
+        state.dragYaw +
+        state.pointerYaw +
+        Math.sin(time * 0.36) * 0.11,
+      Math.sin(time * 0.24) * 0.018 + state.dragPitch * 0.1 + state.rollKick,
     );
   }
 
@@ -391,8 +408,8 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     state.burst *= Math.exp(-delta * 2.8);
 
     applyRotations(time, delta);
-    renderRibbon(time, delta);
-    renderDust(time);
+    renderGlyphs(time, delta);
+    renderFloaters(time);
     renderOrbit(time);
 
     renderer.render(scene, camera);
@@ -411,19 +428,19 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   }
 
   function pulse(normX: number, normY: number) {
-    const clickY = (0.5 - normY) * RIBBON_HEIGHT * 0.95;
+    const clickX = (normX - 0.5) * 4.8;
+    const clickY = (0.5 - normY) * 3.2;
+    const sigma = 1.15;
 
-    for (const cube of cubes) {
-      const cubeY = cube.spec.u * RIBBON_HEIGHT;
-      const distance = cubeY - clickY;
-      const weight = Math.exp(
-        -(distance * distance) / (2 * PULSE_SPREAD * PULSE_SPREAD),
-      );
-      cube.vel += 8.4 * weight + 1.4 * weight * cube.spec.size;
+    for (const glyph of glyphs) {
+      const dx = glyph.spec.x - clickX;
+      const dy = glyph.spec.y - clickY;
+      const weight = Math.exp(-(dx * dx + dy * dy) / (2 * sigma * sigma));
+      glyph.vel += 7.6 * weight + 0.6;
     }
 
     state.burst = 1;
-    state.spinKick += (normX - 0.5) * 0.9;
+    state.rollKick += (normX - 0.5) * 0.32;
   }
 
   function resize() {
@@ -435,20 +452,18 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     const halfTan = Math.tan((CAMERA_FOV * Math.PI) / 360);
     const baseAspect = baseW / baseH;
     const baseZ = Math.max(
-      compact ? 7.5 : CAMERA_BASE_Z,
+      compact ? 7.8 : CAMERA_BASE_Z,
       3.6 / (2 * halfTan * baseAspect),
     );
     const pxPerUnit = baseH / (2 * baseZ * halfTan);
 
-    // The canvas extends past the layout column so the full orbit, satellite
-    // and dust never get clipped at any rotation angle or viewport width.
     const bleedX = Math.max(
       compact ? 30 : 48,
-      Math.ceil(2.55 * pxPerUnit - baseW / 2 + 10),
+      Math.ceil(2.7 * pxPerUnit - baseW / 2 + 10),
     );
     const bleedY = Math.max(
       compact ? 20 : 36,
-      Math.ceil(2.35 * pxPerUnit - baseH / 2 + 10),
+      Math.ceil(2.5 * pxPerUnit - baseH / 2 + 10),
     );
     const width = baseW + bleedX * 2;
     const height = baseH + bleedY * 2;
@@ -485,8 +500,8 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       -1,
       1,
     );
-    state.targetPointerYaw = relX * 0.38;
-    state.targetPointerPitch = relY * 0.16;
+    state.targetPointerYaw = relX * 0.28;
+    state.targetPointerPitch = relY * 0.13;
   }
 
   function onPointerDown(event: PointerEvent) {
@@ -509,9 +524,9 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     state.lastY = event.clientY;
     state.moved += Math.abs(deltaX) + Math.abs(deltaY);
 
-    state.dragYaw += deltaX * 0.0085;
-    state.dragPitch = clamp(state.dragPitch + deltaY * 0.005, -0.58, 0.58);
-    state.dragVelY = clamp(deltaX * 0.45, -5, 5);
+    state.dragYaw += deltaX * 0.0075;
+    state.dragPitch = clamp(state.dragPitch + deltaY * 0.0045, -0.52, 0.52);
+    state.dragVelY = clamp(deltaX * 0.4, -5, 5);
     state.dragVelX = clamp(deltaY * 0.25, -2.4, 2.4);
   }
 
@@ -597,18 +612,8 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       timer.dispose();
 
-      for (const mesh of [
-        ribbonMeshes.ivory,
-        ribbonMeshes.gold,
-        ribbonMeshes.charcoal,
-        dustMeshes.ivory,
-        dustMeshes.gold,
-      ]) {
-        mesh.dispose();
-      }
-
-      cubeGeometry.dispose();
-      dustGeometry.dispose();
+      for (const mesh of Object.values(floaterMeshes)) mesh.dispose();
+      for (const geometry of geometries) geometry.dispose();
       ringGeometry.dispose();
       ringMaterial.dispose();
       materials.ivory.dispose();
