@@ -116,10 +116,6 @@ export default function Contact({ t }: { t: Translations }) {
                 {t.contactMe.downloadCv}
                 <Download size={16} aria-hidden="true" />
               </a>
-              <p className="contact__availability">
-                <span className="status-dot" aria-hidden="true" />
-                {t.brand.availability}
-              </p>
             </div>
           </div>
 

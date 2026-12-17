@@ -5,7 +5,7 @@ import { PixelMark } from "@/components/icons/PixelMark";
 import { fontVariables } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: "404 — Pagina non trovata | Jason Bini",
+  title: "Pagina non trovata (404) | Jason Bini",
   description: "La pagina che cerchi non esiste o è stata spostata.",
 };
 
@@ -15,7 +15,7 @@ export default function GlobalNotFound() {
       <body>
         <main className="not-found">
           <div className="shell not-found__inner">
-            <a className="brand" href="/it" aria-label="Jason Bini — Home">
+            <a className="brand" href="/it" aria-label="Jason Bini, home">
               <span className="brand__mark" aria-hidden="true">
                 <PixelMark className="brand__pixel" />
               </span>

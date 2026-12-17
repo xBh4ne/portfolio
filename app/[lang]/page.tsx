@@ -9,7 +9,6 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import StatsBand from "@/components/StatsBand";
 import TechStack from "@/components/TechStack";
-import Ticker from "@/components/Ticker";
 import { getDictionary, isLang } from "@/locales";
 
 export default async function HomePage({
@@ -40,10 +39,8 @@ export default async function HomePage({
         <Hero t={t} />
         <StatsBand t={t} />
         <About t={t} />
-        <Ticker items={t.ticker.items} />
         <Services t={t} />
         <TechStack t={t} />
-        <Ticker items={[...t.ticker.items].reverse()} reverse />
         <ProjectsGrid t={t} />
         <Contact t={t} />
       </main>

@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Jason Bini — Full-stack Web Developer",
+    name: "Jason Bini, Full-stack Web Developer",
     short_name: "Jason Bini",
     description:
-      "Portfolio di Jason Bini, Junior Fullstack Web Developer. Progetti, stack e contatti.",
+      "Portfolio di Jason Bini, sviluppatore web fullstack junior. Progetti, tecnologie e contatti.",
     start_url: "/it",
     display: "standalone",
-    background_color: "#0a0a0b",
-    theme_color: "#0a0a0b",
+    background_color: "#0b0b0c",
+    theme_color: "#0b0b0c",
     lang: "it",
     icons: [
       {

@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Jason Bini | Junior Fullstack Web Developer",
-    "description": "Portfolio di Jason Bini, Junior Fullstack Web Developer con base in Italia. Specializzato in React, Next.js, TypeScript e design web moderno. Disponibile per progetti freelance.",
-    "ogAlt": "Jason Bini — Junior Fullstack Web Developer",
+    "description": "Sono Jason Bini, sviluppatore web fullstack junior in Italia. Lavoro con React, Next.js, TypeScript e Tailwind CSS. Nel portfolio trovi progetti, strumenti e contatti.",
+    "ogAlt": "Jason Bini, Junior Fullstack Web Developer",
     "locale": "it_IT"
   },
 
@@ -10,7 +10,7 @@
     "skipToContent": "Vai al contenuto",
     "languageLabel": "Lingua",
     "backToTop": "Torna su",
-    "footerNavLabel": "Navigazione del footer",
+    "footerNavLabel": "Link del footer",
     "opensInNewTab": "si apre in una nuova scheda",
     "motion": {
       "label": "Animazioni",
@@ -21,8 +21,7 @@
 
   "brand": {
     "role": "Full-stack Web Developer",
-    "location": "Tolentino (MC), Italia",
-    "availability": "Disponibile per progetti freelance"
+    "location": "Tolentino (MC), Italia"
   },
 
   "navbar": {
@@ -51,17 +50,17 @@
       "highlight": "Fullstack",
       "partTwo": "Web Developer"
     },
-    "description": "Creo esperienze digitali che fanno colpo, si caricano in un attimo e trasformano chi visita il tuo sito in un cliente. Codice solido, design ragionato e un unico obiettivo: far crescere il tuo business.",
+    "description": "Sviluppo siti e applicazioni web veloci e curati nell'interfaccia. Lavoro con React, Next.js e TypeScript, dal frontend agli strumenti backend. Il resto lo fanno codice solido e design ragionato.",
     "buttons": {
       "primary": "Lavoriamo insieme",
       "secondary": "Scarica il CV"
     },
     "scroll": "Scorri per esplorare",
     "heroSideChips": [
-      { "title": "1+", "description": "Anni di Esperienza" },
-      { "title": "4+", "description": "Progetti Consegnati" },
-      { "title": "95%", "description": "Clienti Soddisfatti" },
-      { "title": "4", "description": "Clienti Totali" }
+      { "title": "1+", "description": "Anni di esperienza" },
+      { "title": "4+", "description": "Progetti consegnati" },
+      { "title": "95%", "description": "Clienti soddisfatti" },
+      { "title": "4", "description": "Clienti totali" }
     ]
   },
 
@@ -69,74 +68,62 @@
     "ariaLabel": "Numeri in sintesi"
   },
 
-  "ticker": {
-    "items": [
-      "Design su misura",
-      "Codice pulito",
-      "Performance",
-      "Mobile first",
-      "SEO",
-      "Identità visiva",
-      "Esperienze web"
-    ]
-  },
-
   "about": {
     "title": "Web moderno. Approccio umano.",
-    "subtitle": "Sono Jason Bini, un Junior Fullstack Web Developer che lavora dall'Italia.",
+    "subtitle": "Sono Jason Bini, sviluppatore web fullstack junior. Lavoro dall'Italia.",
     "description": [
-      "Mi occupo di applicazioni web moderne e performanti, con un'attenzione particolare alla user experience e all'identità di brand. Sul frontend lavoro con React, Next.js, TypeScript e Tailwind CSS, supportati da strumenti backend che tengono tutto in ordine dietro le quinte.",
-      "Ho iniziato a fare sviluppo web perché mi affascinava l'idea che con internet puoi raccontare storie, creare connessioni e far crescere attività reali. Quella curiosità non se n'è mai andata, è diventata il mio lavoro. Oggi affronto ogni progetto come una sfida a sé, da risolvere con creatività e competenza tecnica. Continuo a studiare, a migliorarmi e a cercare progetti che abbiano un impatto vero sulla vita delle persone."
+      "Mi occupo di applicazioni web moderne e performanti, con attenzione all'esperienza utente e all'identità di brand. Sul frontend lavoro con React, Next.js, TypeScript e Tailwind CSS; dietro le quinte uso strumenti backend che tengono tutto in ordine.",
+      "Ho iniziato perché mi affascinava l'idea di usare internet per raccontare storie, creare connessioni e far crescere attività reali. Quella curiosità è diventata il mio lavoro. Oggi tratto ogni progetto come un caso a sé, da risolvere con creatività e competenze tecniche. Continuo a studiare e cerco lavori che abbiano un impatto vero sulla vita delle persone."
     ],
     "portraitAlt": "Ritratto in bianco e nero di Jason Bini"
   },
 
   "features": [
     {
-      "title": "Design su misura per l'utente",
-      "description": "Niente è lasciato al caso. Progetto interfacce che risultano naturali da usare, eliminano le complessità e portano l'utente dritto al punto."
+      "title": "Interfacce facili da usare",
+      "description": "Parto da come le persone leggono e navigano. Ogni scelta di layout e tipografia serve a portarle dove vogliono arrivare, senza passaggi inutili."
     },
     {
       "title": "Identità visiva e strategia",
-      "description": "Un brand non è solo un logo. Costruisco identità visive che parlano di te e danno alle persone un motivo concreto per sceglierti."
+      "description": "Un logo da solo non basta. Costruisco un'identità coerente (colori, caratteri, ritmo) che rende riconoscibile il tuo brand e dà alle persone un motivo per sceglierti."
     },
     {
-      "title": "Codice pulito e responsive",
-      "description": "Veloce, ordinato e pensato prima per il mobile. Il tuo sito funzionerà alla perfezione su qualsiasi schermo, senza eccezioni."
+      "title": "Codice pulito, prima il mobile",
+      "description": "Scrivo codice ordinato e leggero, pensato prima per lo schermo del telefono. Il sito poi funziona bene su tablet, desktop e schermi grandi."
     },
     {
-      "title": "Sviluppo che porta risultati",
-      "description": "Un sito bello non basta se non converte. Costruisco esperienze pensate per trasformare chi naviga in chi compra."
+      "title": "Siti che portano contatti",
+      "description": "Un sito bello ma fermo non serve a nessuno. Strutturo pagine e contenuti per guidare chi arriva verso l'azione che conta: scriverti, chiedere un preventivo, comprare."
     }
   ],
 
   "services": {
     "title": "Come lavoro",
-    "subtitle": "Quattro principi che guidano ogni progetto, dal primo wireframe al deploy."
+    "subtitle": "Quattro principi che uso in ogni progetto, dal primo wireframe alla pubblicazione."
   },
 
   "techStack": {
     "title": "Tech Stack",
-    "description": "Strumenti scelti uno per uno per costruire siti moderni e scalabili.",
+    "description": "Gli strumenti con cui lavoro ogni giorno per costruire siti moderni e pronti a crescere.",
     "categories": {
       "frontend": { "label": "Frontend" },
       "backend": { "label": "Backend" },
       "workflow": { "label": "Design & Workflow" }
     },
     "items": {
-      "html": "Struttura semantica e accessibile per ogni pagina.",
-      "css": "Layout responsive, animazioni e cura del dettaglio visivo.",
-      "javascript": "Interattività e logica lato client.",
-      "typescript": "Tipizzazione statica per codice più sicuro e manutenibile.",
-      "tailwind": "Sistemi di design coerenti e sviluppo UI rapido.",
-      "react": "Interfacce a componenti riutilizzabili e gestione dello stato.",
-      "nextjs": "Framework React full-stack con rendering ibrido e SEO.",
-      "astro": "Siti content-first veloci, con isole interattive.",
-      "nodejs": "Runtime JavaScript per API e logica lato server.",
-      "git": "Controllo di versione e storia del progetto.",
-      "github": "Collaborazione, review e deploy continuo.",
-      "figma": "Design collaborativo, prototipi e handoff.",
-      "vscode": "Ambiente di sviluppo quotidiano, estensioni e debugging."
+      "html": "La base di ogni pagina: struttura chiara, tag semantici e accessibilità.",
+      "css": "Layout responsive, animazioni e attenzione ai dettagli visivi.",
+      "javascript": "Interattività e logica che girano nel browser.",
+      "typescript": "Tipi statici che evitano errori e rendono il codice più facile da modificare.",
+      "tailwind": "Stili coerenti e veloci da gestire, costruiti direttamente nei componenti.",
+      "react": "Componenti riutilizzabili e stato dell'interfaccia sotto controllo.",
+      "nextjs": "Il framework React che uso per siti veloci, con rendering ibrido e buona SEO.",
+      "astro": "Siti veloci e orientati ai contenuti, con isole interattive dove servono.",
+      "nodejs": "API e logica lato server, sempre in JavaScript.",
+      "git": "Versioni, cronologia e un modo sicuro per tornare indietro quando serve.",
+      "github": "Repository, review del codice e pubblicazione continua.",
+      "figma": "Prototipi e file condivisi per progettare l'interfaccia prima di scrivere codice.",
+      "vscode": "L'editor di tutti i giorni: estensioni, debug e scorciatoie."
     },
     "stacks": [
       "html",
@@ -157,7 +144,7 @@
 
   "projects": {
     "title": "Progetti",
-    "description": "Una selezione di progetti veri, progettati e sviluppati da zero.",
+    "description": "Alcuni progetti reali, seguiti dalla prima bozza alla pubblicazione.",
     "buttons": {
       "visit": "Visita",
       "offline": "Offline"
@@ -171,35 +158,35 @@
     "items": [
       {
         "name": "Niccolò",
-        "description": "Un sito portfolio responsive per lo sviluppatore di videogiochi Niccolò, realizzato con Next.js e Tailwind CSS. Include un carosello dei progetti, badge delle piattaforme e una sezione “Chi sono” basata su Markdown, con attenzione a prestazioni, interfaccia pulita e metadati SEO.",
+        "description": "Sito portfolio responsive per lo sviluppatore di videogiochi Niccolò, realizzato con Next.js e Tailwind CSS. Ha un carosello dei progetti, badge delle piattaforme e una sezione “Chi sono” scritta in Markdown. Ho lavorato su prestazioni, chiarezza dell'interfaccia e metadati SEO.",
         "year": 2026,
         "image": "/images/projects/niccolo.png",
         "url": "https://niccololucozzi.space"
       },
       {
         "name": "Ostudio",
-        "description": "Un sito essenziale ed elegante per uno studio di architettura con sede a Venezia. Pensato per riflettere il loro stile e valorizzare i progetti con la cura che meritano.",
+        "description": "Sito per uno studio di architettura di Venezia. Poche pagine, molto spazio alle immagini, per lasciare parlare i progetti e rispecchiare lo stile dello studio.",
         "year": 2024,
         "image": "/images/projects/ostudio.png",
         "url": "https://www.ostudio.it"
       },
       {
         "name": "Sarnano Comix",
-        "description": "Il sito di un festival locale dedicato al fumetto e alla cultura pop a Sarnano. Programma completo, ospiti, info pratiche: tutto quello che serve per organizzare la visita.",
+        "description": "Sito del festival di fumetto e cultura pop di Sarnano. Programma, ospiti e informazioni pratiche, tutto in un posto solo per organizzare la visita.",
         "year": 2023,
         "image": "/images/projects/sarnanocomix.png",
         "url": "https://www.sarnanocomix.it"
       },
       {
         "name": "Hoverbox",
-        "description": "Una landing page diretta per un piccolo servizio di web design in due, con siti a prezzo fisso per chi cerca qualità senza troppi giri.",
+        "description": "Landing page per un piccolo servizio di web design gestito in due. Siti a prezzo fisso, spiegati senza giri di parole.",
         "year": 2022,
         "image": "/images/projects/hoverbox.png",
         "url": ""
       },
       {
         "name": "Recap",
-        "description": "Un progetto nato a scuola durante le ore di informatica, basato sull'idea di creare capsule del tempo digitali: archiviare i propri ricordi online invece di seppellirli sotto terra.",
+        "description": "Progetto nato a scuola, durante le ore di informatica. L'idea: capsule del tempo digitali per archiviare i propri ricordi online invece di seppellirli.",
         "year": 2020,
         "image": "/images/projects/recap.png",
         "url": ""
@@ -223,9 +210,9 @@
       ]
     },
     "form": {
-      "name": { "label": "Nome e Cognome", "placeholder": "Mario Rossi" },
+      "name": { "label": "Nome e cognome", "placeholder": "Mario Rossi" },
       "email": {
-        "label": "Indirizzo Email",
+        "label": "Email",
         "placeholder": "mario@esempio.com"
       },
       "subject": {
@@ -234,15 +221,15 @@
       },
       "message": {
         "label": "Messaggio",
-        "placeholder": "Raccontami del progetto, le tempistiche e gli obiettivi"
+        "placeholder": "Raccontami del progetto, delle tempistiche e degli obiettivi"
       },
       "submit": {
         "label": "Invia messaggio",
         "email": "jasonbini@tuta.io"
       },
-      "note": "Il form apre il tuo client di posta con il messaggio già compilato.",
-      "opening": "Apro il tuo client di posta…",
-      "direct": "Oppure scrivi direttamente a"
+      "note": "Il form apre il tuo programma di posta con il messaggio già scritto. Non invia nulla da solo.",
+      "opening": "Apro il tuo programma di posta…",
+      "direct": "Oppure scrivimi a"
     }
   },
 

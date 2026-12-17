@@ -2,7 +2,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { CV_PATH, SOCIAL_LABELS } from "@/lib/site";
 import type { Translations } from "@/locales";
 import HeroCanvas from "./HeroCanvas";
-import HeroOrb from "./HeroOrb";
+import HeroScene3D from "./HeroScene3D";
 import { SocialIcon } from "./icons/BrandIcons";
 import KineticTitle from "./KineticTitle";
 import Magnetic from "./Magnetic";
@@ -27,10 +27,6 @@ export default function Hero({ t }: { t: Translations }) {
           <div className="hero__content">
             <div className="hero__topline">
               <p className="hero__intro enter-left">{t.hero.overTitle}</p>
-              <p className="hero__availability enter-right">
-                <span className="status-dot" aria-hidden="true" />
-                {t.brand.availability}
-              </p>
             </div>
 
             <KineticTitle
@@ -109,7 +105,7 @@ export default function Hero({ t }: { t: Translations }) {
             </a>
           </div>
 
-          <HeroOrb className="hero__scene scene-in" />
+          <HeroScene3D className="hero__scene scene-in" />
         </div>
       </div>
     </section>
