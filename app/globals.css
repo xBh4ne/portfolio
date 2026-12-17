@@ -209,30 +209,6 @@ main section:focus {
   padding-block: clamp(4.25rem, 8vw, 7.5rem);
 }
 
-.scroll-float {
-  margin: 0;
-}
-
-.scroll-float--mask {
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-  overflow: hidden;
-}
-
-.scroll-float--open {
-  overflow-x: clip;
-  overflow-y: visible;
-}
-
-.scroll-float__text {
-  display: inline-block;
-  font: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-  text-align: left;
-}
-
 .blur-text {
   will-change: auto;
 }

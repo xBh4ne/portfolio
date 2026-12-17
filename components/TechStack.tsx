@@ -36,8 +36,6 @@ export default function TechStack({ t }: { t: Translations }) {
           <AnimatedHeading
             className="section-head__title"
             text={t.techStack.title}
-            effect="float"
-            order="center"
           />
           <AnimatedText
             className="section-head__desc"

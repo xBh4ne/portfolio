@@ -1,93 +1,71 @@
 "use client";
 
-import { type ComponentType, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useMotionPreference } from "@/lib/motion-preference";
-import type { ScrollFloatProps } from "./ScrollFloat";
 
 type AnimatedHeadingProps = {
   text: string;
   className?: string;
-  effect?: ScrollFloatProps["effect"];
-  splitBy?: ScrollFloatProps["splitBy"];
-  order?: ScrollFloatProps["order"];
-  stagger?: number;
-  smoothing?: number;
-  fromColor?: string;
 };
 
 export default function AnimatedHeading({
   text,
   className = "",
-  effect = "float",
-  splitBy = "chars",
-  order = "start",
-  stagger = 0.035,
-  smoothing = 0.4,
-  fromColor = "#d9a441",
 }: AnimatedHeadingProps) {
   const { enabled } = useMotionPreference();
-  const fallbackRef = useRef<HTMLHeadingElement>(null);
-  const [Component, setComponent] =
-    useState<ComponentType<ScrollFloatProps> | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    const heading = headingRef.current;
+    if (!heading) return;
+
     if (!enabled) {
-      setComponent(null);
+      for (const animation of heading.getAnimations()) animation.cancel();
       return;
     }
 
-    let cancelled = false;
-    const load = () => {
-      void import("./ScrollFloat").then((module) => {
-        if (!cancelled) setComponent(() => module.default);
-      });
+    let played = false;
+    const play = () => {
+      if (played) return;
+      played = true;
+      if (typeof heading.animate !== "function") return;
+      heading.animate(
+        [
+          { opacity: 0.25, transform: "translate3d(0, 14px, 0)" },
+          { opacity: 1, transform: "none" },
+        ],
+        {
+          duration: 600,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        },
+      );
     };
 
-    const node = fallbackRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      load();
-      return () => {
-        cancelled = true;
-      };
+    const rect = heading.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      play();
+      return;
     }
+
+    if (typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           observer.disconnect();
-          load();
+          play();
         }
       },
-      { rootMargin: "500px 0px" },
+      { rootMargin: "0px 0px 18% 0px", threshold: 0.05 },
     );
-    observer.observe(node);
+    observer.observe(heading);
 
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, [enabled]);
 
-  if (!enabled || !Component) {
-    return (
-      <h2 ref={fallbackRef} className={className}>
-        {text}
-      </h2>
-    );
-  }
-
   return (
-    <Component
-      containerClassName={className}
-      textClassName="scroll-float__text"
-      effect={effect}
-      splitBy={splitBy}
-      order={order}
-      stagger={stagger}
-      smoothing={smoothing}
-      fromColor={fromColor}
-    >
+    <h2 ref={headingRef} className={className}>
       {text}
-    </Component>
+    </h2>
   );
 }

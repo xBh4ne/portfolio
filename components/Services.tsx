@@ -10,7 +10,6 @@ export default function Services({ t }: { t: Translations }) {
           <AnimatedHeading
             className="section-head__title"
             text={`${t.services.title}.`}
-            effect="float"
           />
           <AnimatedText
             className="section-head__desc"
