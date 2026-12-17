@@ -35,7 +35,7 @@ function smoothstep(value: number) {
   return clamped * clamped * (3 - 2 * clamped);
 }
 
-export default function HeroCanvas() {
+export default function BackgroundDots() {
   const { enabled } = useMotionPreference();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -50,7 +50,6 @@ export default function HeroCanvas() {
     let height = 0;
     let dots: Dot[] = [];
     let pointer: Pointer | null = null;
-    let visible = true;
     let lastTime = 0;
 
     const draw = () => {
@@ -148,7 +147,7 @@ export default function HeroCanvas() {
     };
 
     const start = () => {
-      if (frame || !enabled || !visible || document.hidden) return;
+      if (frame || !enabled || document.hidden) return;
       lastTime = 0;
       frame = requestAnimationFrame(loop);
     };
@@ -209,10 +208,8 @@ export default function HeroCanvas() {
     };
 
     const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      width = parent.clientWidth;
-      height = parent.clientHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
       const dpr = Math.min(
         window.devicePixelRatio || 1,
         width < 768 ? 1.25 : 1.5,
@@ -249,16 +246,29 @@ export default function HeroCanvas() {
       clearPointer();
     };
 
-    const onScroll = () => {
-      if (!pointer) return;
-      clearPointer();
+    const resetDots = () => {
+      for (const dot of dots) {
+        dot.x = dot.baseX;
+        dot.y = dot.baseY;
+        dot.influence = 0;
+      }
     };
 
     const onVisibility = () => {
-      if (document.hidden) stop();
-      else start();
       if (document.hidden) {
-        clearPointer();
+        pointer = null;
+        stop();
+        resetDots();
+        draw();
+      } else if (enabled) {
+        start();
+      }
+    };
+
+    const onResize = () => {
+      resize();
+      if (!pointer) {
+        resetDots();
         draw();
       }
     };
@@ -273,41 +283,24 @@ export default function HeroCanvas() {
         passive: true,
       });
       window.addEventListener("blur", onLeave);
-      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onResize);
     }
 
-    const resizeObserver = new ResizeObserver(() => {
-      resize();
-      if (!enabled) draw();
-    });
-    if (canvas.parentElement) resizeObserver.observe(canvas.parentElement);
-
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        visible = entries[0]?.isIntersecting ?? true;
-        if (visible) start();
-        else stop();
-      },
-      { threshold: 0.02 },
-    );
-    intersectionObserver.observe(canvas);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       stop();
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", updatePointer);
       window.removeEventListener("pointerleave", onLeave);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onLeave);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, [enabled]);
 
   return (
-    <div className="hero__canvas" aria-hidden="true">
+    <div className="bg-dots" aria-hidden="true">
       <canvas ref={canvasRef} />
     </div>
   );

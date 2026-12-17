@@ -1,7 +1,6 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import { CV_PATH, SOCIAL_LABELS } from "@/lib/site";
 import type { Translations } from "@/locales";
-import HeroCanvas from "./HeroCanvas";
 import HeroScene3D from "./HeroScene3D";
 import { SocialIcon } from "./icons/BrandIcons";
 import KineticTitle from "./KineticTitle";
@@ -21,7 +20,6 @@ export default function Hero({ t }: { t: Translations }) {
 
   return (
     <section id="home" className="hero">
-      <HeroCanvas />
       <div className="shell hero__inner">
         <div className="hero__layout">
           <div className="hero__content">
