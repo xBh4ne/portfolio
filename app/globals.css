@@ -1782,8 +1782,6 @@ html[data-motion="on"] .hero__scroll-line::after {
 
 .stack-inspector__art {
   margin-top: clamp(1.5rem, 2.6vw, 2.2rem);
-  padding-top: clamp(1.25rem, 2.2vw, 1.8rem);
-  border-top: 1px solid var(--line);
 }
 
 .stack-inspector__image {
