@@ -432,8 +432,24 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     if (baseW < 2 || baseH < 2) return;
 
     const compact = baseW < 520;
-    const bleedX = compact ? 28 : 78;
-    const bleedY = compact ? 20 : 42;
+    const halfTan = Math.tan((CAMERA_FOV * Math.PI) / 360);
+    const baseAspect = baseW / baseH;
+    const baseZ = Math.max(
+      compact ? 7.5 : CAMERA_BASE_Z,
+      3.6 / (2 * halfTan * baseAspect),
+    );
+    const pxPerUnit = baseH / (2 * baseZ * halfTan);
+
+    // The canvas extends past the layout column so the full orbit, satellite
+    // and dust never get clipped at any rotation angle or viewport width.
+    const bleedX = Math.max(
+      compact ? 30 : 48,
+      Math.ceil(2.55 * pxPerUnit - baseW / 2 + 10),
+    );
+    const bleedY = Math.max(
+      compact ? 20 : 36,
+      Math.ceil(2.35 * pxPerUnit - baseH / 2 + 10),
+    );
     const width = baseW + bleedX * 2;
     const height = baseH + bleedY * 2;
 
@@ -448,12 +464,6 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     canvas.style.height = `${height}px`;
 
     camera.aspect = width / height;
-    const halfTan = Math.tan((CAMERA_FOV * Math.PI) / 360);
-    const baseAspect = baseW / baseH;
-    const baseZ = Math.max(
-      compact ? 7.5 : CAMERA_BASE_Z,
-      3.6 / (2 * halfTan * baseAspect),
-    );
     camera.position.set(0, 0, baseZ * (height / baseH));
     camera.updateProjectionMatrix();
 

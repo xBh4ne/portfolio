@@ -1,10 +1,43 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { SOCIAL_LABELS } from "@/lib/site";
 import type { Translations } from "@/locales";
 import { SocialIcon } from "./icons/BrandIcons";
 import { PixelMark } from "./icons/PixelMark";
 
+const FOOTER_NAV_IDS = new Set(["about", "services", "projects", "contact"]);
+
+function AnimatedWordmark({ text }: { text: string }) {
+  const words = text.split(" ");
+  let letterIndex = 0;
+
+  return words.map((word) => {
+    const wordStart = letterIndex;
+
+    return (
+      <span className="footer__word" key={`${word}-${wordStart}`}>
+        {Array.from(word).map((char) => {
+          const index = letterIndex;
+          letterIndex += 1;
+          return (
+            <span
+              className="footer__letter"
+              key={`${char}-${index}`}
+              style={{ "--i": index } as React.CSSProperties}
+            >
+              {char}
+            </span>
+          );
+        })}
+      </span>
+    );
+  });
+}
+
 export default function SiteFooter({ t }: { t: Translations }) {
+  const footerVoices = t.navbar.menu.voices.filter((voice) =>
+    FOOTER_NAV_IDS.has(voice.id),
+  );
+
   return (
     <footer id="site-footer" className="site-footer">
       <div className="shell">
@@ -18,7 +51,7 @@ export default function SiteFooter({ t }: { t: Translations }) {
 
           <nav className="footer__nav" aria-label={t.common.footerNavLabel}>
             <ul>
-              {t.navbar.menu.voices.map((voice) => (
+              {footerVoices.map((voice) => (
                 <li key={voice.id}>
                   <a href={`#${voice.id}`}>{voice.label}</a>
                 </li>
@@ -38,8 +71,6 @@ export default function SiteFooter({ t }: { t: Translations }) {
                     aria-label={`${name} — ${t.common.opensInNewTab}`}
                   >
                     <SocialIcon icon={item.icon} />
-                    <span>{name}</span>
-                    <ArrowUpRight size={12} aria-hidden="true" />
                   </a>
                 </li>
               );
@@ -48,15 +79,11 @@ export default function SiteFooter({ t }: { t: Translations }) {
         </div>
 
         <div className="footer__wordmark" aria-hidden="true">
-          {t.footer.wordmark}
+          <AnimatedWordmark text={t.footer.wordmark} />
         </div>
 
         <div className="footer__bottom">
           <p>{t.footer.copyright}</p>
-          <p className="footer__meta">
-            <span>{t.brand.role}</span>
-            <span>{t.brand.location}</span>
-          </p>
           <a className="footer__top-link" href="#home">
             {t.common.backToTop}
             <ArrowUp size={14} aria-hidden="true" />
