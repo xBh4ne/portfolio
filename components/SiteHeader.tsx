@@ -225,7 +225,7 @@ export default function SiteHeader({
               </div>
             </div>
 
-            <div className="menu-overlay__scroll">
+            <div className="menu-overlay__scroll" data-lenis-prevent>
               <div className="shell menu-overlay__grid">
                 <nav className="menu-nav" aria-label={navbar.menu.dialogLabel}>
                   <ul className="menu-nav__list">

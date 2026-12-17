@@ -1,13 +1,21 @@
 import { ArrowUp } from "lucide-react";
+import Link from "next/link";
 import { SOCIAL_LABELS } from "@/lib/site";
-import type { Translations } from "@/locales";
+import type { Lang, Translations } from "@/locales";
 import AnimatedWordmark from "./AnimatedWordmark";
+import CookiePreferencesButton from "./CookiePreferencesButton";
 import { SocialIcon } from "./icons/BrandIcons";
 import { PixelMark } from "./icons/PixelMark";
 
 const FOOTER_NAV_IDS = new Set(["about", "services", "projects", "contact"]);
 
-export default function SiteFooter({ t }: { t: Translations }) {
+export default function SiteFooter({
+  lang,
+  t,
+}: {
+  lang: Lang;
+  t: Translations;
+}) {
   const footerVoices = t.navbar.menu.voices.filter((voice) =>
     FOOTER_NAV_IDS.has(voice.id),
   );
@@ -56,6 +64,24 @@ export default function SiteFooter({ t }: { t: Translations }) {
 
         <div className="footer__bottom reveal-up">
           <p>{t.footer.copyright}</p>
+          <nav className="footer__legal" aria-label={t.footer.legalNavLabel}>
+            <ul>
+              <li>
+                <Link href={`/${lang}/privacy`}>{t.footer.privacy}</Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/cookies`}>{t.footer.cookies}</Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/accessibility`}>
+                  {t.footer.accessibility}
+                </Link>
+              </li>
+              <li>
+                <CookiePreferencesButton label={t.footer.cookiePreferences} />
+              </li>
+            </ul>
+          </nav>
           <a className="footer__top-link" href="#home">
             {t.common.backToTop}
             <ArrowUp size={14} aria-hidden="true" />

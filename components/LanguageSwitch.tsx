@@ -9,17 +9,19 @@ const LOCALE_NAMES: Record<Lang, string> = {
 export default function LanguageSwitch({
   lang,
   label,
+  path = "",
   className = "",
 }: {
   lang: Lang;
   label: string;
+  path?: string;
   className?: string;
 }) {
   const next: Lang = lang === "it" ? "en" : "it";
 
   return (
     <Link
-      href={`/${next}`}
+      href={`/${next}${path}`}
       hrefLang={next}
       lang={lang}
       className={`lang-switch ${className}`}

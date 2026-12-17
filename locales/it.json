@@ -15,7 +15,9 @@
       "label": "Animazioni",
       "on": "ON",
       "off": "OFF"
-    }
+    },
+    "backToPortfolio": "Torna al portfolio",
+    "lastUpdated": "Ultimo aggiornamento"
   },
   "brand": {
     "role": "Fullstack Developer",
@@ -299,6 +301,22 @@
   },
   "footer": {
     "copyright": "© 2026 Jason Bini",
-    "wordmark": "Jason Bini"
+    "wordmark": "Jason Bini",
+    "privacy": "Privacy",
+    "cookies": "Cookie",
+    "accessibility": "Accessibilità",
+    "cookiePreferences": "Preferenze cookie",
+    "legalNavLabel": "Link legali"
+  },
+  "cookies": {
+    "banner": {
+      "label": "Informativa cookie",
+      "title": "Cookie e privacy",
+      "text": "Questo sito non usa cookie di profilazione né strumenti di tracciamento. Salviamo solo nel browser la tua preferenza Animazioni ON/OFF e la scelta fatta su questo avviso. Nessun dato viene condiviso con terze parti per marketing.",
+      "accept": "Accetta",
+      "reject": "Rifiuta",
+      "policy": "Cookie policy",
+      "privacy": "Privacy"
+    }
   }
 }

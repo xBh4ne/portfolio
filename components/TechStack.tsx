@@ -44,7 +44,7 @@ export default function TechStack({ t }: { t: Translations }) {
         </div>
 
         <div className="stack-console reveal-scale">
-          <aside className="stack-inspector" aria-live="polite">
+          <div className="stack-inspector" aria-live="polite">
             <div className="stack-inspector__inner" key={selected}>
               <div className="stack-inspector__top">
                 <span className="stack-inspector__index">
@@ -80,7 +80,7 @@ export default function TechStack({ t }: { t: Translations }) {
                 />
               </div>
             </div>
-          </aside>
+          </div>
 
           <div className="stack-map">
             {GROUP_ORDER.map((group) => (

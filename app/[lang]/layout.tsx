@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import BackgroundDots from "@/components/BackgroundDots";
+import CookieBanner from "@/components/CookieBanner";
 import CustomCursor from "@/components/CustomCursor";
 import MotionProvider from "@/components/motion/MotionProvider";
 import PixelBurst from "@/components/PixelBurst";
@@ -229,6 +230,7 @@ export default async function RootLayout({
           <ScrollProgress />
           <CustomCursor />
           <PixelBurst />
+          <CookieBanner lang={lang} labels={t.cookies.banner} />
           {children}
         </MotionProvider>
         <script

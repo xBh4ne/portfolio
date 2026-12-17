@@ -44,7 +44,7 @@ export default async function HomePage({
         <ProjectsGrid t={t} />
         <Contact t={t} />
       </main>
-      <SiteFooter t={t} />
+      <SiteFooter lang={lang} t={t} />
     </>
   );
 }

@@ -136,3 +136,10 @@ The hero laptop is a ready-made CC0 model, ["Laptop" by tevy](https://tevy.dev/m
 ## Tech stack visuals
 
 The reference images in `public/images/stack/` are locally generated code/UI screenshots (WebP) used to illustrate each technology in the Tech Stack inspector.
+
+## Compliance and accessibility
+
+- Bilingual legal pages: `/it|en/privacy`, `/it|en/cookies`, `/it|en/accessibility`.
+- Cookie notice for the two technical localStorage keys only (no profiling or tracking cookies), with a footer "Cookie preferences" control to reopen it.
+- `/` negotiates language from `Accept-Language` (Italian for Italian browsers/region, English otherwise) via `proxy.ts`.
+- Security headers are configured in `next.config.ts`; WCAG 2.2 AA checks were run with axe-core across home and legal pages.
