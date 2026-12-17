@@ -52,13 +52,14 @@ export default function TechStack({ t }: { t: Translations }) {
                 </span>
               </div>
 
-              <span className="stack-inspector__icon" aria-hidden="true">
-                <TechIcon name={selected} />
-              </span>
-
-              <h3 className="stack-inspector__name">
-                {STACK_LABELS[selected]}
-              </h3>
+              <div className="stack-inspector__heading">
+                <span className="stack-inspector__icon" aria-hidden="true">
+                  <TechIcon name={selected} />
+                </span>
+                <h3 className="stack-inspector__name">
+                  {STACK_LABELS[selected]}
+                </h3>
+              </div>
               <p className="stack-inspector__desc">
                 {t.techStack.items[selected]}
               </p>

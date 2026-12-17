@@ -32,12 +32,17 @@ export default function MotionToggle({
         <i />
       </span>
       {showLabel ? (
-        <span className="motion-toggle__text">
-          {labels.label}{" "}
-          <span className="motion-toggle__state">
+        <>
+          <span className="motion-toggle__text">
+            {labels.label}{" "}
+            <span className="motion-toggle__state">
+              {enabled ? labels.on : labels.off}
+            </span>
+          </span>
+          <span className="motion-toggle__short" aria-hidden="true">
             {enabled ? labels.on : labels.off}
           </span>
-        </span>
+        </>
       ) : null}
     </button>
   );

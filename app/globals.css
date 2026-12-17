@@ -82,6 +82,10 @@ ol {
   margin: 0;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 ul,
 ol {
   padding: 0;
@@ -105,6 +109,14 @@ a {
 button {
   font: inherit;
   color: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -148,7 +160,7 @@ main section:focus {
   z-index: 300;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 0.9rem;
   border-radius: var(--radius-sm);
   background: var(--accent);
@@ -197,6 +209,7 @@ main section:focus {
   font-weight: 560;
   line-height: 0.96;
   letter-spacing: -0.055em;
+  text-wrap: balance;
   color: var(--ink);
 }
 
@@ -588,7 +601,12 @@ html[data-motion="off"] .scroll-progress {
   transition:
     background-color var(--transition),
     color var(--transition),
-    border-color var(--transition);
+    border-color var(--transition),
+    transform 140ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.96);
 }
 
 .btn svg {
@@ -601,7 +619,7 @@ html[data-motion="off"] .scroll-progress {
 }
 
 .btn--sm {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 0.95rem;
   font-size: 0.86rem;
 }
@@ -708,7 +726,7 @@ html[data-motion="off"] .scroll-progress {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  height: 38px;
+  height: 40px;
   padding: 2px;
   border: 1px solid var(--control-border);
   border-radius: var(--radius-md);
@@ -722,12 +740,17 @@ html[data-motion="off"] .scroll-progress {
   padding: 0 0.55rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--muted);
   transition:
     background-color var(--transition),
-    color var(--transition);
+    color var(--transition),
+    transform 140ms var(--ease);
+}
+
+.lang-switch__item:active {
+  transform: scale(0.96);
 }
 
 .lang-switch__item:hover {
@@ -748,7 +771,7 @@ html[data-motion="off"] .scroll-progress {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  height: 38px;
+  height: 40px;
   padding: 0 0.65rem;
   border: 1px solid var(--control-border);
   border-radius: var(--radius-md);
@@ -757,7 +780,12 @@ html[data-motion="off"] .scroll-progress {
   cursor: pointer;
   transition:
     border-color var(--transition),
-    background-color var(--transition);
+    background-color var(--transition),
+    transform 140ms var(--ease);
+}
+
+.motion-toggle:active {
+  transform: scale(0.96);
 }
 
 .motion-toggle:hover {
@@ -809,11 +837,23 @@ html[data-motion="off"] .scroll-progress {
 .motion-toggle__state {
   margin-left: 0.2rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--accent);
 }
 
 .motion-toggle.is-off .motion-toggle__state {
+  color: var(--subtle);
+}
+
+.motion-toggle__short {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.motion-toggle.is-off .motion-toggle__short {
   color: var(--subtle);
 }
 
@@ -910,7 +950,12 @@ html[data-motion="off"] .scroll-progress {
   transition:
     background-color var(--transition),
     color var(--transition),
-    border-color var(--transition);
+    border-color var(--transition),
+    transform 140ms var(--ease);
+}
+
+.menu-trigger:active {
+  transform: scale(0.96);
 }
 
 .menu-trigger:hover {
@@ -1118,6 +1163,9 @@ html[data-motion="on"] .menu-aside {
 
 .hero {
   position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
   overflow: clip;
 }
 
@@ -1138,6 +1186,7 @@ html[data-motion="on"] .menu-aside {
 .hero__inner {
   position: relative;
   z-index: 1;
+  width: 100%;
   padding-top: clamp(7.5rem, 15vh, 10rem);
   padding-bottom: clamp(3rem, 7vh, 5.5rem);
 }
@@ -1299,13 +1348,16 @@ html[data-motion="on"] .char--wave {
 .hero__actions {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
+  justify-self: end;
+  width: fit-content;
   gap: 1rem;
 }
 
 .hero__buttons {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.6rem;
 }
 
@@ -1595,10 +1647,14 @@ html[data-motion="on"] .hero__scroll-line::after {
 }
 
 .about__desc {
-  max-width: 59ch;
+  max-width: 49ch;
   font-size: clamp(0.96rem, 1.03vw, 1.02rem);
   line-height: 1.76;
   color: var(--muted);
+}
+
+.about__desc + .about__desc {
+  margin-top: 1.05rem;
 }
 
 .about__visual {
@@ -1678,6 +1734,8 @@ html[data-motion="on"] .hero__scroll-line::after {
   height: 100%;
   object-fit: cover;
   object-position: 50% 22%;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
   filter: grayscale(1) contrast(1.06) brightness(0.94);
   transition: filter 0.6s ease;
 }
@@ -1728,6 +1786,7 @@ html[data-motion="on"] .hero__scroll-line::after {
   padding-top: 0.3rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
   transition: color var(--transition);
 }
@@ -1793,13 +1852,13 @@ html[data-motion="on"] .hero__scroll-line::after {
 
 .stack-inspector__inner {
   width: 100%;
-  animation: inspector-in 0.4s var(--ease) both;
+  animation: inspector-in 0.22s var(--ease) both;
 }
 
 @keyframes inspector-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -1815,6 +1874,7 @@ html[data-motion="on"] .hero__scroll-line::after {
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
   font-family: var(--font-mono);
   font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
@@ -1831,25 +1891,30 @@ html[data-motion="on"] .hero__scroll-line::after {
   color: var(--muted);
 }
 
+.stack-inspector__heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 1.6vw, 1.25rem);
+  margin-bottom: 0.85rem;
+}
+
 .stack-inspector__icon {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 1.5rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  color: var(--ink);
+  flex: none;
+  width: 52px;
+  height: 52px;
+  color: var(--accent);
 }
 
 .stack-inspector__icon svg {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
 }
 
 .stack-inspector__name {
-  margin-bottom: 0.75rem;
+  min-width: 0;
+  margin-bottom: 0;
   font-size: clamp(2.2rem, 3.8vw, 3.5rem);
   font-weight: 560;
   line-height: 0.95;
@@ -2051,6 +2116,8 @@ html[data-motion="on"] .hero__scroll-line::after {
 .project-tile__img {
   object-fit: cover;
   object-position: top center;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
   transition: transform 0.8s var(--ease);
 }
 
@@ -2136,6 +2203,7 @@ html[data-motion="on"] .project-tile__img {
   flex: none;
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
@@ -2144,6 +2212,7 @@ html[data-motion="on"] .project-tile__img {
   font-weight: 550;
   line-height: 1;
   letter-spacing: -0.045em;
+  text-wrap: balance;
   color: var(--ink);
 }
 
@@ -2153,6 +2222,7 @@ html[data-motion="on"] .project-tile__img {
 }
 
 .project-tile__desc {
+  max-width: 50ch;
   font-size: 0.95rem;
   line-height: 1.68;
   color: var(--muted);
@@ -2320,7 +2390,7 @@ html[data-motion="on"] .project-tile__img {
   border-radius: var(--radius-md);
   background: var(--bg);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.4;
   color: var(--ink);
   outline: none;
@@ -2509,7 +2579,7 @@ html[data-motion="on"] .project-tile__img {
   text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
-  color: #6b665d;
+  color: #7b766c;
 }
 
 .footer__bottom {
@@ -2522,7 +2592,7 @@ html[data-motion="on"] .project-tile__img {
   padding-top: 1.15rem;
   border-top: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -2762,7 +2832,7 @@ html[data-motion="off"] .pixel-burst-layer {
 
 .section-rail__index {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--subtle);
   transition: color 0.2s ease;
 }
@@ -2876,7 +2946,12 @@ html[data-motion="off"] .pixel-burst-layer {
     white-space: nowrap;
   }
 
+  .header__motion .motion-toggle__short {
+    display: inline;
+  }
+
   .header__motion {
+    gap: 0.4rem;
     padding-inline: 0.65rem;
   }
 
@@ -3006,6 +3081,47 @@ html[data-motion="off"] .pixel-burst-layer {
     gap: 1.35rem;
   }
 
+  .hero__actions {
+    align-items: flex-start;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .hero__buttons {
+    justify-content: flex-start;
+  }
+
+  .brand,
+  .text-link,
+  .hero__scroll,
+  .menu-aside__email {
+    min-height: 44px;
+  }
+
+  .menu-aside__email {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .contact-detail__link {
+    min-height: 44px;
+  }
+
+  .footer__nav a,
+  .footer__top-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer__nav a::after {
+    bottom: 11px;
+  }
+
+  .footer__socials a {
+    min-height: 44px;
+  }
+
   .hero__scene {
     max-width: 300px;
   }
@@ -3044,8 +3160,8 @@ html[data-motion="off"] .pixel-burst-layer {
 
   .header-bar,
   .menu-overlay__topbar {
-    min-height: 54px;
-    padding: 0.35rem 0.3rem 0.35rem 0.55rem;
+    min-height: 60px;
+    padding: 0.4rem 0.35rem 0.4rem 0.55rem;
   }
 
   .header-actions {
@@ -3061,23 +3177,27 @@ html[data-motion="off"] .pixel-burst-layer {
   }
 
   .lang-switch {
-    height: 36px;
+    height: 46px;
+    padding: 0;
   }
 
   .lang-switch__item {
+    min-width: 36px;
+    height: 44px;
     padding-inline: 0.45rem;
-    font-size: 0.66rem;
+    border-radius: calc(var(--radius-md) - 1px);
+    font-size: 0.75rem;
   }
 
   .header__motion,
   .menu-aside .motion-toggle {
-    height: 36px;
+    height: 44px;
     padding-inline: 0.6rem;
   }
 
   .site-header .menu-trigger {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border-color: var(--control-border);
     background: transparent;
@@ -3095,7 +3215,7 @@ html[data-motion="off"] .pixel-burst-layer {
   }
 
   .menu-trigger--close {
-    height: 38px;
+    height: 44px;
     padding: 0 0.75rem;
     font-size: 0.82rem;
   }
@@ -3221,5 +3341,84 @@ html[data-motion="off"] .pixel-burst-layer {
 
   .hero__title-row--sub .line-inner {
     font-size: clamp(2rem, 4.2vw, 3.8rem);
+  }
+}
+
+/* ==========================================================================
+   Coarse pointers: no sticky hover states, press feedback stays
+   ========================================================================== */
+
+@media (hover: none) {
+  .btn--primary:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .btn--ghost:hover {
+    border-color: var(--control-border);
+    background: transparent;
+  }
+
+  .btn--ghost:hover svg,
+  .btn:hover svg {
+    transform: none;
+  }
+
+  .site-header .menu-trigger:hover,
+  .menu-trigger:hover {
+    border-color: transparent;
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .menu-trigger--close:hover {
+    border-color: var(--control-border);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .motion-toggle:hover {
+    border-color: var(--control-border);
+    background: transparent;
+  }
+
+  .lang-switch__item:hover {
+    color: var(--muted);
+  }
+
+  .lang-switch__item.is-active:hover {
+    color: var(--bg);
+  }
+
+  .stack-tile:hover {
+    border-color: var(--line);
+    background: transparent;
+    transform: none;
+  }
+
+  .stack-tile.is-active:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    transform: none;
+  }
+
+  .project-tile:hover {
+    border-color: var(--line-strong);
+  }
+
+  .brand:hover .brand__mark {
+    background: var(--ink);
+  }
+
+  .footer__nav a:hover {
+    color: var(--muted);
+  }
+
+  .footer__nav a:hover::after {
+    transform: scaleX(0);
+  }
+
+  .ticker:hover .ticker__track {
+    animation-play-state: running;
   }
 }

@@ -31,7 +31,11 @@ export default function About({ t }: { t: Translations }) {
             </h2>
 
             <p className="about__subtitle reveal-blur">{t.about.subtitle}</p>
-            <p className="about__desc reveal-up">{t.about.description}</p>
+            {t.about.description.map((paragraph) => (
+              <p className="about__desc reveal-up" key={paragraph.slice(0, 32)}>
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           <div className="about__visual reveal-scale">

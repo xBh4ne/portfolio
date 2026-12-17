@@ -53,7 +53,7 @@
     },
     "description": "Creo esperienze digitali che fanno colpo, si caricano in un attimo e trasformano chi visita il tuo sito in un cliente. Codice solido, design ragionato e un unico obiettivo: far crescere il tuo business.",
     "buttons": {
-      "primary": "Lavoriamo Insieme",
+      "primary": "Lavoriamo insieme",
       "secondary": "Scarica il CV"
     },
     "scroll": "Scorri per esplorare",
@@ -82,27 +82,30 @@
   },
 
   "about": {
-    "title": "Web Moderno. Approccio Umano.",
+    "title": "Web moderno. Approccio umano.",
     "subtitle": "Sono Jason Bini, un Junior Fullstack Web Developer che lavora dall'Italia.",
-    "description": "Mi occupo di applicazioni web moderne e performanti, con un'attenzione particolare alla user experience e all'identità di brand. Sul frontend lavoro con React, Next.js, TypeScript e Tailwind CSS, supportati da strumenti backend che tengono tutto in ordine dietro le quinte. Ho iniziato a fare sviluppo web perché mi affascinava l'idea che con internet puoi raccontare storie, creare connessioni e far crescere attività reali. Quella curiosità non se n'è mai andata, è diventata il mio lavoro. Oggi affronto ogni progetto come una sfida a sé, da risolvere con creatività e competenza tecnica. Continuo a studiare, a migliorarmi e a cercare progetti che abbiano un impatto vero sulla vita delle persone.",
+    "description": [
+      "Mi occupo di applicazioni web moderne e performanti, con un'attenzione particolare alla user experience e all'identità di brand. Sul frontend lavoro con React, Next.js, TypeScript e Tailwind CSS, supportati da strumenti backend che tengono tutto in ordine dietro le quinte.",
+      "Ho iniziato a fare sviluppo web perché mi affascinava l'idea che con internet puoi raccontare storie, creare connessioni e far crescere attività reali. Quella curiosità non se n'è mai andata, è diventata il mio lavoro. Oggi affronto ogni progetto come una sfida a sé, da risolvere con creatività e competenza tecnica. Continuo a studiare, a migliorarmi e a cercare progetti che abbiano un impatto vero sulla vita delle persone."
+    ],
     "portraitAlt": "Ritratto in bianco e nero di Jason Bini"
   },
 
   "features": [
     {
-      "title": "Design su Misura per l'Utente",
+      "title": "Design su misura per l'utente",
       "description": "Niente è lasciato al caso. Progetto interfacce che risultano naturali da usare, eliminano le complessità e portano l'utente dritto al punto."
     },
     {
-      "title": "Identità Visiva e Strategia",
+      "title": "Identità visiva e strategia",
       "description": "Un brand non è solo un logo. Costruisco identità visive che parlano di te e danno alle persone un motivo concreto per sceglierti."
     },
     {
-      "title": "Codice Pulito e Responsive",
+      "title": "Codice pulito e responsive",
       "description": "Veloce, ordinato e pensato prima per il mobile. Il tuo sito funzionerà alla perfezione su qualsiasi schermo, senza eccezioni."
     },
     {
-      "title": "Sviluppo che Porta Risultati",
+      "title": "Sviluppo che porta risultati",
       "description": "Un sito bello non basta se non converte. Costruisco esperienze pensate per trasformare chi naviga in chi compra."
     }
   ],
@@ -168,7 +171,7 @@
     "items": [
       {
         "name": "Niccolò",
-        "description": "Un sito web portfolio responsive per lo sviluppatore di videogiochi Niccolò, realizzato con Next.js e Tailwind CSS, che presenta un carosello dei progetti, badge delle piattaforme e una sezione ”Chi sono“ basata su Markdown, con particolare attenzione alle prestazioni, a un'interfaccia utente pulita e a metadati ottimizzati per la SEO.",
+        "description": "Un sito portfolio responsive per lo sviluppatore di videogiochi Niccolò, realizzato con Next.js e Tailwind CSS. Include un carosello dei progetti, badge delle piattaforme e una sezione “Chi sono” basata su Markdown, con attenzione a prestazioni, interfaccia pulita e metadati SEO.",
         "year": 2026,
         "image": "/images/projects/niccolo.png",
         "url": "https://niccololucozzi.space"
@@ -205,7 +208,7 @@
   },
 
   "contactMe": {
-    "title": "Costruiamo Qualcosa Insieme",
+    "title": "Costruiamo qualcosa insieme",
     "downloadCv": "Scarica il CV",
     "contacts": [
       { "label": "Email", "info": "jasonbini@tuta.io" },
@@ -213,7 +216,7 @@
       { "label": "Dove mi trovo", "info": "Tolentino (MC), Italia" }
     ],
     "social": {
-      "label": "Trovami Online",
+      "label": "Trovami online",
       "items": [
         { "link": "https://github.com/xBh4ne", "icon": "github" },
         { "link": "https://www.linkedin.com/in/jasonbini/", "icon": "linkedin" }
@@ -234,7 +237,7 @@
         "placeholder": "Raccontami del progetto, le tempistiche e gli obiettivi"
       },
       "submit": {
-        "label": "Invia Messaggio",
+        "label": "Invia messaggio",
         "email": "jasonbini@tuta.io"
       },
       "note": "Il form apre il tuo client di posta con il messaggio già compilato.",

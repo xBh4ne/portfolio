@@ -2,7 +2,7 @@
   "meta": {
     "title": "Jason Bini | Junior Fullstack Web Developer",
     "description": "Portfolio of Jason Bini, a Junior Fullstack Web Developer based in Italy. Specializing in React, Next.js, TypeScript and modern web design. Available for freelance projects.",
-    "ogAlt": "Jason Bini — Junior Fullstack Web Developer",
+    "ogAlt": "Jason Bini, Junior Fullstack Web Developer",
     "locale": "en_US"
   },
 
@@ -51,9 +51,9 @@
       "highlight": "Fullstack",
       "partTwo": "Web Developer"
     },
-    "description": "I design and build digital experiences that look sharp, load fast, and turn visitors into clients. Clean code, intentional design, and a relentless focus on what actually matters: your results.",
+    "description": "I create digital experiences that stand out, load in no time and turn visitors into clients. Solid code, clear design and one goal: growing your business.",
     "buttons": {
-      "primary": "Let's Work Together",
+      "primary": "Let's work together",
       "secondary": "Download CV"
     },
     "scroll": "Scroll to explore",
@@ -82,28 +82,31 @@
   },
 
   "about": {
-    "title": "Modern Web. Human Touch.",
+    "title": "Modern web. Human touch.",
     "subtitle": "I'm Jason Bini, a Junior Fullstack Web Developer based in Italy.",
-    "description": "I build modern, high-performance web applications with a strong focus on user experience and brand identity. My stack is centered around React, Next.js, TypeScript and Tailwind CSS on the frontend, paired with backend tools that keep everything running smoothly under the hood. I got into web development because I was fascinated by the internet's power to tell stories, connect people and grow businesses. That fascination never left, it evolved into a professional skill set. Today I bring that same energy to every project I take on, treating each one as a unique problem to solve both creatively and technically. I'm constantly learning, constantly refining my craft and always looking for opportunities to build products that create a real impact for real people.",
+    "description": [
+      "I build modern, fast web applications with a close eye on user experience and brand identity. On the frontend I work with React, Next.js, TypeScript and Tailwind CSS, with backend tools that keep everything in order behind the scenes.",
+      "I got into web development because I was fascinated by the internet's power to tell stories, connect people and grow businesses. That curiosity never left; it became my job. Today I treat every project as its own problem, solved with creativity and technical skill. I keep studying, improving and looking for projects that have a real impact on people's lives."
+    ],
     "portraitAlt": "Black and white portrait of Jason Bini"
   },
 
   "features": [
     {
-      "title": "User-Centered Design",
-      "description": "Every pixel has a purpose. I design interfaces that feel natural, reduce friction, and guide users exactly where they need to go."
+      "title": "User-centered design",
+      "description": "Nothing is left to chance. I design interfaces that feel natural, cut out unnecessary steps and take users straight to the point."
     },
     {
-      "title": "Brand Identity & Strategy",
-      "description": "Your brand is more than a logo. I craft visual identities that communicate your values and make people choose you over the competition."
+      "title": "Brand identity & strategy",
+      "description": "A brand is more than a logo. I build visual identities that say who you are and give people a concrete reason to choose you."
     },
     {
-      "title": "Responsive & Modern Code",
-      "description": "Fast, clean, and mobile-first by default. Your product will look and perform flawlessly on every screen, every device, every time."
+      "title": "Clean, responsive code",
+      "description": "Fast, tidy and designed for mobile first. Your site will work properly on any screen, no exceptions."
     },
     {
-      "title": "Results-Driven Development",
-      "description": "Good design should pay for itself. I build experiences engineered to convert attention into action and visitors into revenue."
+      "title": "Development that drives results",
+      "description": "A good-looking site isn't enough if it doesn't convert. I build experiences designed to turn visitors into buyers."
     }
   ],
 
@@ -114,7 +117,7 @@
 
   "techStack": {
     "title": "Tech Stack",
-    "description": "A carefully chosen toolkit built for modern, scalable web development.",
+    "description": "The tools I use to build modern, scalable websites.",
     "categories": {
       "frontend": { "label": "Frontend" },
       "backend": { "label": "Backend" },
@@ -154,7 +157,7 @@
 
   "projects": {
     "title": "Projects",
-    "description": "A selection of real-world projects I designed and built from the ground up.",
+    "description": "A selection of real projects, designed and built from scratch.",
     "buttons": {
       "visit": "Visit",
       "offline": "Offline"
@@ -168,35 +171,35 @@
     "items": [
       {
         "name": "Niccolò",
-        "description": "A responsive portfolio website for game developer Niccolò, built with Next.js and Tailwind CSS, featuring a project carousel, platform badges, and a markdown-driven “About Me” section, with a strong focus on performance, clean UI, and SEO-ready metadata.",
+        "description": "A responsive portfolio website for game developer Niccolò, built with Next.js and Tailwind CSS. It includes a project carousel, platform badges and a Markdown-based “About Me” section, with a focus on performance, clean UI and SEO-ready metadata.",
         "year": 2026,
         "image": "/images/projects/niccolo.png",
         "url": "https://niccololucozzi.space"
       },
       {
         "name": "Ostudio",
-        "description": "A refined, minimal website for a Venice-based architecture studio, designed to reflect their aesthetic and present their work with the elegance it deserves.",
+        "description": "A minimal, elegant website for an architecture studio in Venice, built to reflect their style and show their projects with the care they deserve.",
         "year": 2024,
         "image": "/images/projects/ostudio.png",
         "url": "https://www.ostudio.it"
       },
       {
         "name": "Sarnano Comix",
-        "description": "A vibrant event website for a local comic and pop-culture festival in Sarnano, covering the full programme, guest lineup and everything visitors need to plan their experience.",
+        "description": "The website for a local comic and pop-culture festival in Sarnano. Full programme, guests and practical info: everything you need to plan a visit.",
         "year": 2023,
         "image": "/images/projects/sarnanocomix.png",
         "url": "https://www.sarnanocomix.it"
       },
       {
         "name": "Hoverbox",
-        "description": "A focused landing page for a two-person web design service offering straightforward, fixed-price websites for clients who want quality without the complexity.",
+        "description": "A direct landing page for a two-person web design service, offering fixed-price websites for clients who want quality without the fuss.",
         "year": 2022,
         "image": "/images/projects/hoverbox.png",
         "url": ""
       },
       {
         "name": "Recap",
-        "description": "A high-school computer science project built around the concept of digital time capsules, a platform to archive personal memories online instead of burying them in the ground.",
+        "description": "A school computer science project built around digital time capsules: archiving your memories online instead of burying them in the ground.",
         "year": 2020,
         "image": "/images/projects/recap.png",
         "url": ""
@@ -205,7 +208,7 @@
   },
 
   "contactMe": {
-    "title": "Let's Build Something Together",
+    "title": "Let's build something together",
     "downloadCv": "Download CV",
     "contacts": [
       { "label": "Email", "info": "jasonbini@tuta.io" },
@@ -213,15 +216,15 @@
       { "label": "Location", "info": "Tolentino (MC), Italy" }
     ],
     "social": {
-      "label": "Find Me Online",
+      "label": "Find me online",
       "items": [
         { "link": "https://github.com/xBh4ne", "icon": "github" },
         { "link": "https://www.linkedin.com/in/jasonbini/", "icon": "linkedin" }
       ]
     },
     "form": {
-      "name": { "label": "Full Name", "placeholder": "John Doe" },
-      "email": { "label": "Email Address", "placeholder": "john@example.com" },
+      "name": { "label": "Full name", "placeholder": "John Doe" },
+      "email": { "label": "Email address", "placeholder": "john@example.com" },
       "subject": {
         "label": "Subject",
         "placeholder": "I have a project in mind"
@@ -231,7 +234,7 @@
         "placeholder": "Tell me about your project, timeline and goals"
       },
       "submit": {
-        "label": "Send Message",
+        "label": "Send message",
         "email": "jasonbini@tuta.io"
       },
       "note": "This form opens your email app with your message ready to send.",
