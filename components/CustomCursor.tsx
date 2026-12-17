@@ -5,17 +5,14 @@ import { useMotionPreference } from "@/lib/motion-preference";
 
 export default function CustomCursor() {
   const { enabled } = useMotionPreference();
-  const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!dot || !ring) return;
+    if (!ring) return;
 
     if (!enabled) {
       document.documentElement.classList.remove("has-custom-cursor");
-      dot.style.opacity = "0";
       ring.style.opacity = "0";
       return;
     }
@@ -25,20 +22,15 @@ export default function CustomCursor() {
 
     let targetX = window.innerWidth * 0.5;
     let targetY = window.innerHeight * 0.5;
-    let dotX = targetX;
-    let dotY = targetY;
     let ringX = targetX;
     let ringY = targetY;
     let frame = 0;
     let shown = false;
 
     const render = () => {
-      dotX += (targetX - dotX) * 0.42;
-      dotY += (targetY - dotY) * 0.42;
       ringX += (targetX - ringX) * 0.14;
       ringY += (targetY - ringY) * 0.14;
 
-      dot.style.transform = `translate3d(${dotX.toFixed(2)}px, ${dotY.toFixed(2)}px, 0)`;
       ring.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0)`;
 
       if (shown) {
@@ -58,18 +50,14 @@ export default function CustomCursor() {
     const show = () => {
       if (shown) return;
       shown = true;
-      dotX = targetX;
-      dotY = targetY;
       ringX = targetX;
       ringY = targetY;
-      dot.style.opacity = "1";
       ring.style.opacity = "1";
       schedule();
     };
 
     const hide = () => {
       shown = false;
-      dot.style.opacity = "0";
       ring.style.opacity = "0";
     };
 
@@ -86,7 +74,6 @@ export default function CustomCursor() {
       );
       ring.classList.toggle("is-text", isText);
       ring.classList.toggle("is-hover", !isText && isInteractive);
-      dot.classList.toggle("is-text", isText);
     };
 
     const onMove = (event: PointerEvent) => {
@@ -134,17 +121,10 @@ export default function CustomCursor() {
       window.removeEventListener("pointerup", onUp);
       root.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", hide);
-      dot.style.opacity = "0";
       ring.style.opacity = "0";
       ring.classList.remove("is-hover", "is-text", "is-down");
-      dot.classList.remove("is-text");
     };
   }, [enabled]);
 
-  return (
-    <>
-      <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
-      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
-    </>
-  );
+  return <div ref={ringRef} className="cursor-ring" aria-hidden="true" />;
 }
