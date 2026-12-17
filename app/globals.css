@@ -51,6 +51,27 @@ html[data-motion="on"] {
   scroll-behavior: smooth;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -186,7 +207,34 @@ main section:focus {
   position: relative;
   overflow: clip;
   padding-block: clamp(4.25rem, 8vw, 7.5rem);
-  border-top: 1px solid var(--line);
+}
+
+.scroll-float {
+  margin: 0;
+}
+
+.scroll-float--mask {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  overflow: hidden;
+}
+
+.scroll-float--open {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.scroll-float__text {
+  display: inline-block;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.blur-text {
+  will-change: auto;
 }
 
 .italic-accent {
@@ -1495,8 +1543,6 @@ html[data-motion="on"] .hero__scroll-line::after {
    ========================================================================== */
 
 .stats-band {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
   background: var(--bg-elevated);
 }
 
@@ -1757,6 +1803,23 @@ html[data-motion="on"] .hero__scroll-line::after {
   }
 }
 
+.service-row.is-current {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.service-row.is-current .service-row__title {
+  color: var(--bg);
+}
+
+.service-row.is-current .service-row__desc {
+  color: rgba(11, 11, 12, 0.72);
+}
+
+.service-row.is-current .service-row__index {
+  color: var(--accent-deep);
+}
+
 /* ==========================================================================
    Tech stack
    ========================================================================== */
@@ -1764,7 +1827,7 @@ html[data-motion="on"] .hero__scroll-line::after {
 .stack-console {
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  overflow: hidden;
+  overflow: clip;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -1773,15 +1836,17 @@ html[data-motion="on"] .hero__scroll-line::after {
 .stack-inspector {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: 450px;
   padding: clamp(1.5rem, 2.8vw, 2.6rem);
-  overflow: hidden;
+  overflow: clip;
   border-right: 1px solid var(--line);
   background: var(--bg-elevated);
 }
 
 .stack-inspector__inner {
+  position: sticky;
+  top: clamp(5.5rem, 12vh, 7rem);
   width: 100%;
   animation: inspector-in 0.22s var(--ease) both;
 }
@@ -1863,7 +1928,6 @@ html[data-motion="on"] .hero__scroll-line::after {
 
 .stack-inspector__meter {
   display: grid;
-  grid-template-columns: repeat(13, minmax(0, 1fr));
   gap: 4px;
   margin-top: clamp(1.75rem, 3vw, 2.5rem);
 }
@@ -1912,10 +1976,6 @@ html[data-motion="on"] .hero__scroll-line::after {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.55rem;
-}
-
-.stack-group:nth-child(2) .stack-list {
-  grid-template-columns: 1fr;
 }
 
 .stack-tile {
@@ -2389,7 +2449,6 @@ html[data-motion="on"] .project-tile__img {
   overflow: clip;
   padding-top: clamp(2rem, 3.6vw, 2.9rem);
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
   background: var(--bg);
 }
 
@@ -2855,8 +2914,7 @@ html[data-motion="off"] .pixel-burst-layer {
     padding: 1.1rem;
   }
 
-  .stack-list,
-  .stack-group:nth-child(2) .stack-list {
+  .stack-list {
     grid-template-columns: 1fr;
   }
 

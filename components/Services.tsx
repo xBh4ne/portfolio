@@ -1,16 +1,21 @@
 import type { Translations } from "@/locales";
+import AnimatedHeading from "./AnimatedHeading";
+import AnimatedText from "./AnimatedText";
 
 export default function Services({ t }: { t: Translations }) {
   return (
     <section id="services" className="section services">
       <div className="shell">
         <div className="section-head">
-          <h2 className="section-head__title reveal-left">
-            {t.services.title}.
-          </h2>
-          <p className="section-head__desc reveal-blur">
-            {t.services.subtitle}
-          </p>
+          <AnimatedHeading
+            className="section-head__title"
+            text={`${t.services.title}.`}
+            effect="float"
+          />
+          <AnimatedText
+            className="section-head__desc"
+            text={t.services.subtitle}
+          />
         </div>
 
         <div className="service-list">

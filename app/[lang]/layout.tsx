@@ -4,7 +4,9 @@ import "../globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import MotionProvider from "@/components/motion/MotionProvider";
 import PixelBurst from "@/components/PixelBurst";
+import ScrollCinematics from "@/components/ScrollCinematics";
 import ScrollProgress from "@/components/ScrollProgress";
+import SmoothScroll from "@/components/SmoothScroll";
 import { fontVariables } from "@/lib/fonts";
 import { MOTION_INIT_SCRIPT } from "@/lib/motion-script";
 import {
@@ -35,25 +37,30 @@ export async function generateMetadata({
     lang === "it"
       ? [
           "Jason Bini",
-          "Fullstack Web Developer",
-          "sviluppatore web",
+          "Fullstack Developer",
+          "sviluppatore fullstack",
           "portfolio",
           "React",
           "Next.js",
           "TypeScript",
-          "Tailwind CSS",
-          "freelance Italia",
+          "Java",
+          "Spring Boot",
+          "PHP",
+          "Symfony",
+          "PostgreSQL",
         ]
       : [
           "Jason Bini",
-          "Fullstack Web Developer",
-          "web developer",
+          "Fullstack Developer",
           "portfolio",
           "React",
           "Next.js",
           "TypeScript",
-          "Tailwind CSS",
-          "freelance Italy",
+          "Java",
+          "Spring Boot",
+          "PHP",
+          "Symfony",
+          "PostgreSQL",
         ];
 
   return {
@@ -177,8 +184,16 @@ export default async function RootLayout({
           "TypeScript",
           "Tailwind CSS",
           "Node.js",
-          "Web Development",
-          "UI Design",
+          "Java",
+          "Spring Boot",
+          "PHP",
+          "Symfony",
+          "C#",
+          "ASP.NET Core",
+          "PostgreSQL",
+          "MySQL",
+          "REST APIs",
+          "Docker",
           "Web Performance",
           "SEO",
         ],
@@ -205,6 +220,8 @@ export default async function RootLayout({
           {t.common.skipToContent}
         </a>
         <MotionProvider>
+          <SmoothScroll />
+          <ScrollCinematics />
           <ScrollProgress />
           <CustomCursor />
           <PixelBurst />

@@ -8,6 +8,8 @@ import {
   type StackKey,
 } from "@/lib/site";
 import type { Translations } from "@/locales";
+import AnimatedHeading from "./AnimatedHeading";
+import AnimatedText from "./AnimatedText";
 import TechIcon from "./icons/TechIcons";
 
 const GROUP_ORDER: readonly StackGroup[] = ["frontend", "backend", "workflow"];
@@ -31,12 +33,15 @@ export default function TechStack({ t }: { t: Translations }) {
     <section id="stack" className="section stack">
       <div className="shell">
         <div className="section-head">
-          <h2 className="section-head__title reveal-right">
-            {t.techStack.title}
-          </h2>
-          <p className="section-head__desc reveal-left">
-            {t.techStack.description}
-          </p>
+          <AnimatedHeading
+            className="section-head__title"
+            text={t.techStack.title}
+            effect="blur"
+          />
+          <AnimatedText
+            className="section-head__desc"
+            text={t.techStack.description}
+          />
         </div>
 
         <div className="stack-console reveal-scale">
@@ -64,7 +69,13 @@ export default function TechStack({ t }: { t: Translations }) {
                 {t.techStack.items[selected]}
               </p>
 
-              <div className="stack-inspector__meter" aria-hidden="true">
+              <div
+                className="stack-inspector__meter"
+                aria-hidden="true"
+                style={{
+                  gridTemplateColumns: `repeat(${ALL_STACKS.length}, minmax(0, 1fr))`,
+                }}
+              >
                 {ALL_STACKS.map((key, index) => (
                   <span
                     key={key}

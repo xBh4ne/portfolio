@@ -5,6 +5,7 @@ import { AnimatePresence, m } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMotionPreference } from "@/lib/motion-preference";
 import { SOCIAL_LABELS } from "@/lib/site";
+import { lockSmoothScroll, scrollToPosition } from "@/lib/smooth-scroll";
 import type { Lang, Translations } from "@/locales";
 import { SocialIcon } from "./icons/BrandIcons";
 import { PixelMark } from "./icons/PixelMark";
@@ -58,6 +59,7 @@ export default function SiteHeader({
     main?.setAttribute("inert", "");
     footer?.setAttribute("inert", "");
     document.body.style.overflow = "hidden";
+    lockSmoothScroll(true);
 
     const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 40);
 
@@ -97,6 +99,7 @@ export default function SiteHeader({
       main?.removeAttribute("inert");
       footer?.removeAttribute("inert");
       document.body.style.overflow = previousOverflow;
+      lockSmoothScroll(false);
       if (restoreFocusRef.current) {
         triggerRef.current?.focus();
       }
@@ -114,7 +117,9 @@ export default function SiteHeader({
 
     window.requestAnimationFrame(() => {
       if (id === "home") {
-        window.scrollTo({ top: 0, behavior: enabled ? "smooth" : "auto" });
+        if (!scrollToPosition(0, enabled)) {
+          window.scrollTo({ top: 0, behavior: enabled ? "smooth" : "auto" });
+        }
         window.history.replaceState(null, "", window.location.pathname);
         return;
       }
@@ -122,10 +127,12 @@ export default function SiteHeader({
       if (target) {
         target.setAttribute("tabindex", "-1");
         target.focus({ preventScroll: true });
-        target.scrollIntoView({
-          behavior: enabled ? "smooth" : "auto",
-          block: "start",
-        });
+        if (!scrollToPosition(target, enabled)) {
+          target.scrollIntoView({
+            behavior: enabled ? "smooth" : "auto",
+            block: "start",
+          });
+        }
       }
       window.history.replaceState(null, "", `#${id}`);
     });

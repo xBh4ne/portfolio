@@ -17,12 +17,20 @@ export const STACK_KEYS = [
   "tailwind",
   "react",
   "nextjs",
-  "astro",
   "nodejs",
+  "php",
+  "symfony",
+  "java",
+  "spring",
+  "dotnet",
+  "postgresql",
+  "mysql",
+  "docker",
   "git",
   "github",
+  "postman",
+  "wordpress",
   "figma",
-  "vscode",
 ] as const;
 
 export type StackKey = (typeof STACK_KEYS)[number];
@@ -36,12 +44,20 @@ export const STACK_LABELS: Record<StackKey, string> = {
   tailwind: "Tailwind CSS",
   react: "React",
   nextjs: "Next.js",
-  astro: "Astro",
   nodejs: "Node.js",
+  php: "PHP",
+  symfony: "Symfony",
+  java: "Java",
+  spring: "Spring Boot",
+  dotnet: "C# / ASP.NET Core",
+  postgresql: "PostgreSQL",
+  mysql: "MySQL",
+  docker: "Docker",
   git: "Git",
   github: "GitHub",
+  postman: "Postman",
+  wordpress: "WordPress",
   figma: "Figma",
-  vscode: "VS Code",
 };
 
 export const STACK_GROUPS: Record<StackGroup, readonly StackKey[]> = {
@@ -53,10 +69,18 @@ export const STACK_GROUPS: Record<StackGroup, readonly StackKey[]> = {
     "tailwind",
     "react",
     "nextjs",
-    "astro",
   ],
-  backend: ["nodejs"],
-  workflow: ["git", "github", "figma", "vscode"],
+  backend: ["nodejs", "php", "symfony", "java", "spring", "dotnet"],
+  workflow: [
+    "postgresql",
+    "mysql",
+    "docker",
+    "git",
+    "github",
+    "postman",
+    "wordpress",
+    "figma",
+  ],
 };
 
 export const SOCIAL_LABELS: Record<string, string> = {

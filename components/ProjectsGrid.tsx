@@ -6,6 +6,8 @@ import imgOstudio from "@/app/assets/projects/ostudio.webp";
 import imgRecap from "@/app/assets/projects/recap.webp";
 import imgSarnano from "@/app/assets/projects/sarnanocomix.webp";
 import type { Translations } from "@/locales";
+import AnimatedHeading from "./AnimatedHeading";
+import AnimatedText from "./AnimatedText";
 import Magnetic from "./Magnetic";
 
 const TILE_REVEALS = [
@@ -31,12 +33,15 @@ export default function ProjectsGrid({ t }: { t: Translations }) {
     <section id="projects" className="section projects">
       <div className="shell">
         <div className="section-head">
-          <h2 className="section-head__title reveal-left">
-            {t.projects.title}
-          </h2>
-          <p className="section-head__desc reveal-right">
-            {t.projects.description}
-          </p>
+          <AnimatedHeading
+            className="section-head__title"
+            text={t.projects.title}
+            effect="wave"
+          />
+          <AnimatedText
+            className="section-head__desc"
+            text={t.projects.description}
+          />
         </div>
 
         <div className="projects-grid">

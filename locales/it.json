@@ -1,11 +1,10 @@
 {
   "meta": {
-    "title": "Jason Bini | Junior Fullstack Web Developer",
-    "description": "Sono Jason Bini, sviluppatore web fullstack junior in Italia. Lavoro con React, Next.js, TypeScript e Tailwind CSS. Nel portfolio trovi progetti, strumenti e contatti.",
-    "ogAlt": "Jason Bini, Junior Fullstack Web Developer",
+    "title": "Jason Bini | Fullstack Developer",
+    "description": "Sono Jason Bini, fullstack developer junior in Italia. Lavoro su frontend e backend con React, Next.js, TypeScript, Java, Spring Boot, PHP e Symfony. Nel portfolio trovi progetti, competenze e contatti.",
+    "ogAlt": "Jason Bini, Fullstack Developer",
     "locale": "it_IT"
   },
-
   "common": {
     "skipToContent": "Vai al contenuto",
     "languageLabel": "Lingua",
@@ -18,12 +17,10 @@
       "off": "OFF"
     }
   },
-
   "brand": {
-    "role": "Full-stack Web Developer",
+    "role": "Fullstack Developer",
     "location": "Tolentino (MC), Italia"
   },
-
   "navbar": {
     "logo": "Jason Bini",
     "menu": {
@@ -33,82 +30,118 @@
       },
       "dialogLabel": "Menu di navigazione",
       "voices": [
-        { "id": "home", "index": "00", "label": "Home" },
-        { "id": "about", "index": "01", "label": "Chi sono" },
-        { "id": "services", "index": "02", "label": "Cosa faccio" },
-        { "id": "stack", "index": "03", "label": "Tech stack" },
-        { "id": "projects", "index": "04", "label": "Progetti" },
-        { "id": "contact", "index": "05", "label": "Contattami" }
+        {
+          "id": "home",
+          "index": "00",
+          "label": "Home"
+        },
+        {
+          "id": "about",
+          "index": "01",
+          "label": "Chi sono"
+        },
+        {
+          "id": "services",
+          "index": "02",
+          "label": "Cosa faccio"
+        },
+        {
+          "id": "stack",
+          "index": "03",
+          "label": "Tech stack"
+        },
+        {
+          "id": "projects",
+          "index": "04",
+          "label": "Progetti"
+        },
+        {
+          "id": "contact",
+          "index": "05",
+          "label": "Contattami"
+        }
       ]
     }
   },
-
   "hero": {
     "overTitle": "Ciao, sono Jason",
     "title": {
       "partOne": "Un Junior",
       "highlight": "Fullstack",
-      "partTwo": "Web Developer"
+      "partTwo": "Developer"
     },
-    "description": "Sviluppo siti e applicazioni web veloci e curati nell'interfaccia. Lavoro con React, Next.js e TypeScript, dal frontend agli strumenti backend. Il resto lo fanno codice solido e design ragionato.",
+    "description": "Sviluppo applicazioni web complete, dall'interfaccia al database. Lavoro con React, Next.js e TypeScript sul frontend, e con Java, Spring Boot, PHP e Symfony sul backend. Il resto lo fanno codice solido e design ragionato.",
     "buttons": {
       "primary": "Lavoriamo insieme",
       "secondary": "Scarica il CV"
     },
     "scroll": "Scorri per esplorare",
     "heroSideChips": [
-      { "title": "1+", "description": "Anni di esperienza" },
-      { "title": "4+", "description": "Progetti consegnati" },
-      { "title": "95%", "description": "Clienti soddisfatti" },
-      { "title": "4", "description": "Clienti totali" }
+      {
+        "title": "96",
+        "description": "Voto di laurea su 110"
+      },
+      {
+        "title": "2",
+        "description": "Stage"
+      },
+      {
+        "title": "5",
+        "description": "Linguaggi di programmazione"
+      },
+      {
+        "title": "4+",
+        "description": "Progetti consegnati"
+      }
     ]
   },
-
   "stats": {
     "ariaLabel": "Numeri in sintesi"
   },
-
   "about": {
-    "title": "Web moderno. Approccio umano.",
-    "subtitle": "Sono Jason Bini, sviluppatore web fullstack junior. Lavoro dall'Italia.",
+    "title": "Frontend e backend. Approccio umano.",
+    "subtitle": "Sono Jason Bini, fullstack developer junior. Lavoro dall'Italia.",
     "description": [
-      "Mi occupo di applicazioni web moderne e performanti, con attenzione all'esperienza utente e all'identità di brand. Sul frontend lavoro con React, Next.js, TypeScript e Tailwind CSS; dietro le quinte uso strumenti backend che tengono tutto in ordine.",
-      "Ho iniziato perché mi affascinava l'idea di usare internet per raccontare storie, creare connessioni e far crescere attività reali. Quella curiosità è diventata il mio lavoro. Oggi tratto ogni progetto come un caso a sé, da risolvere con creatività e competenze tecniche. Continuo a studiare e cerco lavori che abbiano un impatto vero sulla vita delle persone."
+      "Sono Jason Bini, fullstack developer junior, laureato in Informatica per la Comunicazione Digitale all'Università di Camerino. Lavoro su frontend e backend: React, Next.js, TypeScript e Tailwind CSS da una parte; Java e Spring Boot, PHP e Symfony, C# e ASP.NET Core, Node.js, PostgreSQL e MySQL dall'altra.",
+      "Ho fatto stage in VIVI Autoparts, dove mi sono occupato del sito WordPress, di PHP e delle prestazioni, e in SIS Group, tra gestione dei contenuti e SEO. Ho iniziato perché mi affascinava l'idea di usare internet per raccontare storie, creare connessioni e far crescere attività reali. Quella curiosità è diventata il mio lavoro. Oggi tratto ogni progetto come un caso a sé e continuo a studiare."
     ],
     "portraitAlt": "Ritratto in bianco e nero di Jason Bini"
   },
-
   "features": [
     {
       "title": "Interfacce facili da usare",
       "description": "Parto da come le persone leggono e navigano. Ogni scelta di layout e tipografia serve a portarle dove vogliono arrivare, senza passaggi inutili."
     },
     {
-      "title": "Identità visiva e strategia",
-      "description": "Un logo da solo non basta. Costruisco un'identità coerente (colori, caratteri, ritmo) che rende riconoscibile il tuo brand e dà alle persone un motivo per sceglierti."
+      "title": "Frontend e backend insieme",
+      "description": "Non mi fermo all'interfaccia: scrivo API REST, gestisco autenticazione e ruoli, modello database e collego servizi esterni."
     },
     {
       "title": "Codice pulito, prima il mobile",
       "description": "Scrivo codice ordinato e leggero, pensato prima per lo schermo del telefono. Il sito poi funziona bene su tablet, desktop e schermi grandi."
     },
     {
-      "title": "Siti che portano contatti",
-      "description": "Un sito bello ma fermo non serve a nessuno. Strutturo pagine e contenuti per guidare chi arriva verso l'azione che conta: scriverti, chiedere un preventivo, comprare."
+      "title": "Performance, SEO e contenuti",
+      "description": "Ottimizzo immagini e tempi di caricamento, curo la struttura per i motori di ricerca e organizzo i contenuti in CMS come WordPress e Sanity."
     }
   ],
-
   "services": {
     "title": "Come lavoro",
-    "subtitle": "Quattro principi che uso in ogni progetto, dal primo wireframe alla pubblicazione."
+    "subtitle": "Quattro cose su cui lavoro in ogni progetto, dal frontend al backend."
   },
-
   "techStack": {
     "title": "Tech Stack",
-    "description": "Gli strumenti con cui lavoro ogni giorno per costruire siti moderni e pronti a crescere.",
+    "description": "Gli strumenti che uso ogni giorno, dal frontend al backend.",
     "categories": {
-      "frontend": { "label": "Frontend" },
-      "backend": { "label": "Backend" },
-      "workflow": { "label": "Design & Workflow" }
+      "frontend": {
+        "label": "Frontend"
+      },
+      "backend": {
+        "label": "Backend"
+      },
+      "workflow": {
+        "label": "Database & strumenti"
+      }
     },
     "items": {
       "html": "La base di ogni pagina: struttura chiara, tag semantici e accessibilità.",
@@ -118,12 +151,20 @@
       "tailwind": "Stili coerenti e veloci da gestire, costruiti direttamente nei componenti.",
       "react": "Componenti riutilizzabili e stato dell'interfaccia sotto controllo.",
       "nextjs": "Il framework React che uso per siti veloci, con rendering ibrido e buona SEO.",
-      "astro": "Siti veloci e orientati ai contenuti, con isole interattive dove servono.",
-      "nodejs": "API e logica lato server, sempre in JavaScript.",
+      "nodejs": "API e logica lato server con JavaScript.",
+      "php": "Backend per siti e applicazioni, spesso insieme a WordPress o Symfony.",
+      "symfony": "Framework PHP con routing, form, ORM Doctrine e sicurezza.",
+      "java": "Il linguaggio che uso di più sul backend: tipizzato, solido, insieme a Spring.",
+      "spring": "API REST, autenticazione e accesso ai dati con Spring Boot, Security e Data JPA.",
+      "dotnet": "C# e ASP.NET Core MVC per applicazioni web e servizi REST.",
+      "postgresql": "Database relazionale per dati strutturati, query e vincoli.",
+      "mysql": "Database relazionale usato con PHP, Symfony e Doctrine.",
+      "docker": "Ambienti di sviluppo e pubblicazione riproducibili.",
       "git": "Versioni, cronologia e un modo sicuro per tornare indietro quando serve.",
       "github": "Repository, review del codice e pubblicazione continua.",
-      "figma": "Prototipi e file condivisi per progettare l'interfaccia prima di scrivere codice.",
-      "vscode": "L'editor di tutti i giorni: estensioni, debug e scorciatoie."
+      "postman": "Documentazione e test delle API REST.",
+      "wordpress": "Temi e funzionalità personalizzate in PHP, gestione dei contenuti e SEO.",
+      "figma": "Prototipi e file condivisi per progettare l'interfaccia prima di scrivere codice."
     },
     "stacks": [
       "html",
@@ -133,15 +174,22 @@
       "tailwind",
       "react",
       "nextjs",
-      "astro",
       "nodejs",
+      "php",
+      "symfony",
+      "java",
+      "spring",
+      "dotnet",
+      "postgresql",
+      "mysql",
+      "docker",
       "git",
       "github",
-      "figma",
-      "vscode"
+      "postman",
+      "wordpress",
+      "figma"
     ]
   },
-
   "projects": {
     "title": "Progetti",
     "description": "Alcuni progetti reali, seguiti dalla prima bozza alla pubblicazione.",
@@ -193,24 +241,41 @@
       }
     ]
   },
-
   "contactMe": {
     "title": "Costruiamo qualcosa insieme",
     "downloadCv": "Scarica il CV",
     "contacts": [
-      { "label": "Email", "info": "jasonbini@tuta.io" },
-      { "label": "Telefono", "info": "+39 3334343274" },
-      { "label": "Dove mi trovo", "info": "Tolentino (MC), Italia" }
+      {
+        "label": "Email",
+        "info": "jasonbini@tuta.io"
+      },
+      {
+        "label": "Telefono",
+        "info": "+39 3334343274"
+      },
+      {
+        "label": "Dove mi trovo",
+        "info": "Tolentino (MC), Italia"
+      }
     ],
     "social": {
       "label": "Trovami online",
       "items": [
-        { "link": "https://github.com/xBh4ne", "icon": "github" },
-        { "link": "https://www.linkedin.com/in/jasonbini/", "icon": "linkedin" }
+        {
+          "link": "https://github.com/xBh4ne",
+          "icon": "github"
+        },
+        {
+          "link": "https://www.linkedin.com/in/jasonbini/",
+          "icon": "linkedin"
+        }
       ]
     },
     "form": {
-      "name": { "label": "Nome e cognome", "placeholder": "Mario Rossi" },
+      "name": {
+        "label": "Nome e cognome",
+        "placeholder": "Mario Rossi"
+      },
       "email": {
         "label": "Email",
         "placeholder": "mario@esempio.com"
@@ -232,7 +297,6 @@
       "direct": "Oppure scrivimi a"
     }
   },
-
   "footer": {
     "copyright": "© 2026 Jason Bini",
     "wordmark": "Jason Bini"
