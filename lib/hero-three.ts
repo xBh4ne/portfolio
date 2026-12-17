@@ -1,54 +1,167 @@
 import {
   ACESFilmicToneMapping,
+  Box3,
+  CanvasTexture,
   DirectionalLight,
-  Euler,
+  DoubleSide,
   Group,
   HemisphereLight,
+  type Material,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-  Object3D,
   PerspectiveCamera,
-  Quaternion,
+  PlaneGeometry,
+  PMREMGenerator,
   Scene,
+  SRGBColorSpace,
   Timer,
   TorusGeometry,
   Vector3,
   WebGLRenderer,
 } from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import {
-  CAMERA_BASE_Z,
-  CAMERA_FOV,
-  type CubePalette,
-  ORBIT_RADIUS,
-  ORBIT_TILE_SIZE,
-  SYMBOL_SHAPES,
-  type SymbolShape,
-} from "./hero-code";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 
 export type HeroSceneHandle = {
   dispose: () => void;
   pulse: (normX: number, normY: number) => void;
 };
 
-type GlyphRuntime = {
-  spec: SymbolShape;
-  group: Group;
-  disp: number;
-  vel: number;
-};
-
+const CAMERA_FOV = 30;
+const CAMERA_BASE_Z = 8.4;
 const PIXEL_RATIO_MOBILE = 1.5;
 const PIXEL_RATIO_DESKTOP = 1.75;
-const BASE_YAW = 0.34;
-const BASE_PITCH = -0.04;
+const MODEL_URL = "/models/hero-laptop.glb";
+const ORBIT_RADIUS = 2.08;
+const BASE_TILT_X = 0.38;
+const BASE_YAW = -0.52;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
+function createScreenTexture(): CanvasTexture | null {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 640;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const ivory = "#f2eee6";
+  const gold = "#d9a441";
+  const muted = "#8c877e";
+  const dim = "#4b4740";
+
+  ctx.fillStyle = "#0b0b0c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Title bar with window dots.
+  ctx.fillStyle = "#121214";
+  ctx.fillRect(0, 0, canvas.width, 58);
+  ctx.fillStyle = gold;
+  ctx.beginPath();
+  ctx.arc(34, 29, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = ivory;
+  ctx.beginPath();
+  ctx.arc(62, 29, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = dim;
+  ctx.beginPath();
+  ctx.arc(90, 29, 8, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.font = '500 22px "Geist Mono", ui-monospace, monospace';
+  ctx.fillStyle = muted;
+  ctx.fillText("developer.ts", 130, 37);
+
+  type Segment = [text: string, color: string];
+  const lines: Array<Segment[]> = [
+    [
+      ["const ", gold],
+      ["stack", ivory],
+      [" = ", muted],
+      ["{", ivory],
+    ],
+    [
+      ["  frontend", ivory],
+      [": ", muted],
+      ['"react + next"', gold],
+      [",", ivory],
+    ],
+    [
+      ["  backend", ivory],
+      [": ", muted],
+      ['"java + spring"', gold],
+      [",", ivory],
+    ],
+    [
+      ["  database", ivory],
+      [": ", muted],
+      ['"postgres + mysql"', gold],
+      [",", ivory],
+    ],
+    [["};", ivory]],
+    [],
+    [
+      ["function ", gold],
+      ["build", ivory],
+      ["(", muted],
+      ["idea", ivory],
+      [") {", muted],
+    ],
+    [
+      ["  return ", gold],
+      ["design", ivory],
+      ["(", muted],
+      ["idea", ivory],
+      [") + ", muted],
+    ],
+    [
+      ["    ", ivory],
+      ["code", ivory],
+      ["(", muted],
+      ["idea", ivory],
+      [");", muted],
+    ],
+    [["}", ivory]],
+    [],
+    [["// fullstack developer", muted]],
+  ];
+
+  ctx.font = '500 29px "Geist Mono", ui-monospace, monospace';
+  ctx.textBaseline = "middle";
+  let y = 106;
+  lines.forEach((segments, index) => {
+    ctx.fillStyle = dim;
+    ctx.fillText(String(index + 1).padStart(2, "0"), 26, y);
+
+    let x = 84;
+    for (const [text, color] of segments) {
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+      x += ctx.measureText(text).width;
+    }
+    y += 41;
+  });
+
+  // Blinking-style gold cursor after the last line.
+  ctx.fillStyle = gold;
+  ctx.fillRect(84, y - 39, 16, 32);
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+export async function mountHeroScene(
+  container: HTMLElement,
+): Promise<HeroSceneHandle | null> {
   let renderer: WebGLRenderer;
 
   try {
@@ -63,7 +176,7 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
 
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.96;
+  renderer.toneMappingExposure = 1.04;
 
   const canvas = renderer.domElement;
   canvas.className = "hero-3d__canvas";
@@ -79,140 +192,161 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   );
   camera.position.set(0, 0, CAMERA_BASE_Z);
 
-  scene.add(new HemisphereLight(0xfff3df, 0x1a1714, 0.62));
+  scene.add(new HemisphereLight(0xfff3df, 0x1a1714, 0.55));
 
-  const keyLight = new DirectionalLight(0xfff1d6, 2.7);
+  const keyLight = new DirectionalLight(0xfff1d6, 2.4);
   keyLight.position.set(-3.4, 5.2, 4.8);
   scene.add(keyLight);
 
-  const rimLight = new DirectionalLight(0xffc36b, 2.3);
-  rimLight.position.set(4.2, -1.5, -3.2);
+  const rimLight = new DirectionalLight(0xffc36b, 2.6);
+  rimLight.position.set(4.4, 0.6, -3.2);
   scene.add(rimLight);
 
-  const fillLight = new DirectionalLight(0xc7d7ff, 0.5);
+  const fillLight = new DirectionalLight(0xc7d7ff, 0.45);
   fillLight.position.set(3.6, 3.2, 4.4);
   scene.add(fillLight);
 
-  const frontLight = new DirectionalLight(0xffffff, 0.8);
+  const frontLight = new DirectionalLight(0xffffff, 0.9);
   frontLight.position.set(0, 1.2, 5.5);
   scene.add(frontLight);
 
-  const materials: Record<CubePalette, MeshStandardMaterial> = {
-    ivory: new MeshStandardMaterial({
-      color: 0xebe5d9,
-      roughness: 0.46,
-      metalness: 0.04,
-    }),
-    gold: new MeshStandardMaterial({
-      color: 0xd9a441,
-      roughness: 0.26,
-      metalness: 0.62,
-    }),
-    charcoal: new MeshStandardMaterial({
-      color: 0x514c44,
-      roughness: 0.56,
-      metalness: 0.18,
-    }),
-  };
+  let envTexture: ReturnType<PMREMGenerator["fromScene"]> | null = null;
+  const pmrem = new PMREMGenerator(renderer);
+  try {
+    const room = new RoomEnvironment();
+    envTexture = pmrem.fromScene(room, 0.04);
+    scene.environment = envTexture.texture;
+    scene.environmentIntensity = 0.85;
+    room.dispose();
+  } catch {
+    // Environment lighting is optional; direct lights still keep the model lit.
+  } finally {
+    pmrem.dispose();
+  }
 
-  const geometries = new Set<RoundedBoxGeometry>();
-  const geometryCache = new Map<string, RoundedBoxGeometry>();
-  const getBoxGeometry = (
-    width: number,
-    height: number,
-    depth: number,
-    radius: number,
-  ) => {
-    const key = [width, height, depth, radius]
-      .map((value) => value.toFixed(3))
-      .join("|");
-    let geometry = geometryCache.get(key);
-    if (!geometry) {
-      geometry = new RoundedBoxGeometry(
-        width,
-        height,
-        depth,
-        3,
-        Math.min(radius, Math.min(width, height, depth) * 0.46),
-      );
-      geometryCache.set(key, geometry);
-      geometries.add(geometry);
-    }
-    return geometry;
-  };
+  const ktx2 = new KTX2Loader()
+    .setTranscoderPath("/basis/")
+    .detectSupport(renderer);
+  const loader = new GLTFLoader()
+    .setKTX2Loader(ktx2)
+    .setMeshoptDecoder(MeshoptDecoder);
 
-  const sculpture = new Group();
-  sculpture.rotation.set(BASE_PITCH, BASE_YAW, 0);
-  scene.add(sculpture);
+  let gltf: Awaited<ReturnType<GLTFLoader["loadAsync"]>>;
+  try {
+    gltf = await loader.loadAsync(MODEL_URL);
+  } catch {
+    ktx2.dispose();
+    envTexture?.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    canvas.remove();
+    return null;
+  }
+  ktx2.dispose();
 
-  const glyphs: GlyphRuntime[] = SYMBOL_SHAPES.map((spec) => {
-    const group = new Group();
-    group.position.set(spec.x, spec.y, spec.z);
-    group.rotation.z = spec.rotZ;
-    sculpture.add(group);
+  const model = gltf.scene;
+  const screenTexture = createScreenTexture();
+  let screenMesh: Mesh | null = null;
 
-    for (const stroke of spec.strokes) {
-      const dx = stroke.x2 - stroke.x1;
-      const dy = stroke.y2 - stroke.y1;
-      const length = Math.hypot(dx, dy);
-      const geometry = getBoxGeometry(
-        length,
-        stroke.thickness,
-        stroke.depth,
-        stroke.thickness * 0.44,
-      );
-      const mesh = new Mesh(geometry, materials[stroke.palette]);
-      mesh.position.set(
-        (stroke.x1 + stroke.x2) / 2,
-        (stroke.y1 + stroke.y2) / 2,
-        stroke.z,
-      );
-      mesh.rotation.z = Math.atan2(dy, dx);
-      group.add(mesh);
+  model.traverse((child) => {
+    if (!(child instanceof Mesh)) return;
+    const material = child.material;
+    const name = child.name.toLowerCase();
+    const materialName =
+      !Array.isArray(material) && material?.name
+        ? String(material.name).toLowerCase()
+        : "";
+
+    if (name === "screen" || materialName === "screen") {
+      screenMesh = child;
     }
 
-    for (const joint of spec.joints) {
-      const geometry = getBoxGeometry(
-        joint.size,
-        joint.size,
-        joint.depth,
-        joint.size * 0.34,
-      );
-      const mesh = new Mesh(geometry, materials[joint.palette]);
-      mesh.position.set(joint.x, joint.y, joint.z);
-      group.add(mesh);
+    if (Array.isArray(material)) {
+      for (const item of material) {
+        if (item instanceof MeshStandardMaterial) item.envMapIntensity = 0.9;
+      }
+    } else if (material instanceof MeshStandardMaterial) {
+      material.envMapIntensity = 0.9;
     }
-
-    return { spec, group, disp: 0, vel: 0 };
   });
 
-  const satelliteGeometry = new RoundedBoxGeometry(1, 1, 1, 1, 0.16);
-  geometries.add(satelliteGeometry);
+  let screenOverlay: Mesh | null = null;
+  let screenOverlayGeometry: PlaneGeometry | null = null;
+  let screenOverlayMaterial: MeshBasicMaterial | null = null;
+  const targetScreen = screenMesh as Mesh | null;
+  if (targetScreen?.geometry && screenTexture) {
+    const geometry = targetScreen.geometry;
+    if (!geometry.boundingBox) geometry.computeBoundingBox();
+    const box = geometry.boundingBox;
+    if (box) {
+      const width = (box.max.x - box.min.x) * 0.94;
+      const height = (box.max.z - box.min.z) * 0.92;
+      const plane = new PlaneGeometry(width, height);
+      plane.rotateX(Math.PI / 2);
+      screenOverlayGeometry = plane;
+      screenOverlayMaterial = new MeshBasicMaterial({
+        map: screenTexture,
+        toneMapped: false,
+        side: DoubleSide,
+      });
+      screenOverlay = new Mesh(plane, screenOverlayMaterial);
+      screenOverlay.position.set(
+        (box.min.x + box.max.x) / 2,
+        box.min.y - 0.035,
+        (box.min.z + box.max.z) / 2,
+      );
+      screenOverlay.renderOrder = 2;
+      targetScreen.add(screenOverlay);
+    }
+  }
+
+  model.updateMatrixWorld(true);
+  const bounds = new Box3().setFromObject(model);
+  const size = bounds.getSize(new Vector3());
+  const center = bounds.getCenter(new Vector3());
+  const fitScale = 2.78 / Math.max(size.x, 0.001);
+  model.scale.setScalar(fitScale);
+  model.position.set(
+    -center.x * fitScale,
+    -center.y * fitScale,
+    -center.z * fitScale,
+  );
+
+  const modelGroup = new Group();
+  modelGroup.add(model);
+
+  const sculpture = new Group();
+  sculpture.position.set(-0.16, 0, 0);
+  sculpture.rotation.set(BASE_TILT_X, BASE_YAW, 0);
+  sculpture.add(modelGroup);
+  scene.add(sculpture);
+
+  const goldMaterial = new MeshStandardMaterial({
+    color: 0xd9a441,
+    roughness: 0.26,
+    metalness: 0.62,
+  });
 
   const orbitTilt = new Group();
   orbitTilt.rotation.set(1.06, 0, 0.4);
   sculpture.add(orbitTilt);
 
-  const ringGeometry = new TorusGeometry(ORBIT_RADIUS, 0.006, 6, 160);
+  const ringGeometry = new TorusGeometry(ORBIT_RADIUS, 0.005, 6, 160);
   const ringMaterial = new MeshBasicMaterial({
     color: 0xf2eee6,
     transparent: true,
-    opacity: 0.5,
-    depthTest: false,
+    opacity: 0.42,
     depthWrite: false,
   });
   const ring = new Mesh(ringGeometry, ringMaterial);
   ring.rotation.x = Math.PI / 2;
-  ring.renderOrder = 10;
   orbitTilt.add(ring);
 
-  const satellite = new Mesh(satelliteGeometry, materials.gold);
-  satellite.scale.setScalar(ORBIT_TILE_SIZE);
+  const satelliteGeometry = new RoundedBoxGeometry(1, 1, 1, 2, 0.16);
+  const satellite = new Mesh(satelliteGeometry, goldMaterial);
+  satellite.scale.setScalar(0.075);
   orbitTilt.add(satellite);
 
-  const dummy = new Object3D();
-  const quaternion = new Quaternion();
-  const euler = new Euler();
   const satellitePosition = new Vector3();
 
   const state = {
@@ -230,6 +364,8 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     targetPointerYaw: 0,
     targetPointerPitch: 0,
     rollKick: 0,
+    pressDisp: 0,
+    pressVel: 0,
   };
 
   const timer = new Timer();
@@ -239,42 +375,21 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   let disposed = false;
   let visible = true;
 
-  function renderGlyphs(time: number, delta: number) {
-    const damping = 6.2;
-    const stiffness = 38;
-
-    for (const glyph of glyphs) {
-      glyph.vel += (-stiffness * glyph.disp - damping * glyph.vel) * delta;
-      glyph.disp += glyph.vel * delta;
-      if (glyph.disp > 0.34) {
-        glyph.disp = 0.34;
-        glyph.vel *= -0.3;
-      } else if (glyph.disp < -0.2) {
-        glyph.disp = -0.2;
-        glyph.vel *= -0.3;
-      }
-
-      const { spec, group } = glyph;
-      const floatY =
-        Math.sin(time * spec.floatSpeed + spec.phase) * spec.floatAmp;
-      const floatZ =
-        Math.cos(time * spec.floatSpeed * 0.83 + spec.phase) *
-        spec.floatAmp *
-        0.9;
-      const pulseScale = 1 + Math.min(0.07, Math.abs(glyph.vel) * 0.008);
-
-      group.position.set(
-        spec.x,
-        spec.y + floatY,
-        spec.z + glyph.disp * 0.85 + floatZ,
-      );
-      group.rotation.set(
-        Math.sin(time * 0.33 + spec.phase) * 0.035,
-        Math.sin(time * 0.3 + spec.phase) * 0.05,
-        spec.rotZ + Math.sin(time * 0.42 + spec.phase) * 0.018,
-      );
-      group.scale.setScalar(pulseScale);
+  function renderAsset(time: number, delta: number) {
+    state.pressVel += (-46 * state.pressDisp - 6.4 * state.pressVel) * delta;
+    state.pressDisp += state.pressVel * delta;
+    if (state.pressDisp > 0.5) {
+      state.pressDisp = 0.5;
+      state.pressVel *= -0.3;
+    } else if (state.pressDisp < -0.3) {
+      state.pressDisp = -0.3;
+      state.pressVel *= -0.3;
     }
+
+    const bob = Math.sin(time * 0.85) * 0.055;
+    modelGroup.position.set(0, bob + state.pressDisp * 0.32, 0);
+    modelGroup.rotation.z = Math.sin(time * 0.5) * 0.012;
+    modelGroup.scale.setScalar(1 + state.pressDisp * 0.045);
   }
 
   function renderOrbit(time: number) {
@@ -293,8 +408,8 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       state.dragYaw += state.dragVelY * delta;
       state.dragPitch = clamp(
         state.dragPitch + state.dragVelX * delta,
-        -0.52,
-        0.52,
+        -0.5,
+        0.5,
       );
       const decay = Math.exp(-delta * 2.3);
       state.dragVelY *= decay;
@@ -308,14 +423,11 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       (state.targetPointerPitch - state.pointerPitch) * ease;
 
     sculpture.rotation.set(
-      BASE_PITCH +
+      BASE_TILT_X +
         state.dragPitch +
         state.pointerPitch +
         Math.cos(time * 0.3) * 0.035,
-      BASE_YAW +
-        state.dragYaw +
-        state.pointerYaw +
-        Math.sin(time * 0.36) * 0.11,
+      BASE_YAW + state.dragYaw + state.pointerYaw + Math.sin(time * 0.36) * 0.1,
       Math.sin(time * 0.24) * 0.018 + state.dragPitch * 0.1 + state.rollKick,
     );
   }
@@ -326,7 +438,7 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     const time = timer.getElapsed();
 
     applyRotations(time, delta);
-    renderGlyphs(time, delta);
+    renderAsset(time, delta);
     renderOrbit(time);
 
     renderer.render(scene, camera);
@@ -344,19 +456,9 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     renderer.setAnimationLoop(null);
   }
 
-  function pulse(normX: number, normY: number) {
-    const clickX = (normX - 0.5) * 4.8;
-    const clickY = (0.5 - normY) * 3.2;
-    const sigma = 1.15;
-
-    for (const glyph of glyphs) {
-      const dx = glyph.spec.x - clickX;
-      const dy = glyph.spec.y - clickY;
-      const weight = Math.exp(-(dx * dx + dy * dy) / (2 * sigma * sigma));
-      glyph.vel += 7.6 * weight + 0.6;
-    }
-
-    state.rollKick += (normX - 0.5) * 0.32;
+  function pulse(normX: number) {
+    state.pressVel += 2.1;
+    state.rollKick += (normX - 0.5) * 0.36;
   }
 
   function resize() {
@@ -368,18 +470,18 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     const halfTan = Math.tan((CAMERA_FOV * Math.PI) / 360);
     const baseAspect = baseW / baseH;
     const baseZ = Math.max(
-      compact ? 7.8 : CAMERA_BASE_Z,
-      3.6 / (2 * halfTan * baseAspect),
+      compact ? 8.6 : CAMERA_BASE_Z,
+      3.2 / (2 * halfTan * baseAspect),
     );
     const pxPerUnit = baseH / (2 * baseZ * halfTan);
 
     const bleedX = Math.max(
       compact ? 30 : 48,
-      Math.ceil(2.7 * pxPerUnit - baseW / 2 + 10),
+      Math.ceil(2.55 * pxPerUnit - baseW / 2 + 10),
     );
     const bleedY = Math.max(
       compact ? 20 : 36,
-      Math.ceil(2.5 * pxPerUnit - baseH / 2 + 10),
+      Math.ceil(2.45 * pxPerUnit - baseH / 2 + 10),
     );
     const width = baseW + bleedX * 2;
     const height = baseH + bleedY * 2;
@@ -416,8 +518,8 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       -1,
       1,
     );
-    state.targetPointerYaw = relX * 0.28;
-    state.targetPointerPitch = relY * 0.13;
+    state.targetPointerYaw = relX * 0.26;
+    state.targetPointerPitch = relY * 0.12;
   }
 
   function onPointerDown(event: PointerEvent) {
@@ -441,7 +543,7 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     state.moved += Math.abs(deltaX) + Math.abs(deltaY);
 
     state.dragYaw += deltaX * 0.0075;
-    state.dragPitch = clamp(state.dragPitch + deltaY * 0.0045, -0.52, 0.52);
+    state.dragPitch = clamp(state.dragPitch + deltaY * 0.0045, -0.5, 0.5);
     state.dragVelY = clamp(deltaX * 0.4, -5, 5);
     state.dragVelX = clamp(deltaY * 0.25, -2.4, 2.4);
   }
@@ -458,10 +560,7 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     ) {
       const rect = container.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        pulse(
-          (event.clientX - rect.left) / rect.width,
-          (event.clientY - rect.top) / rect.height,
-        );
+        pulse((event.clientX - rect.left) / rect.width);
       }
     }
   }
@@ -511,8 +610,10 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   renderer.render(scene, camera);
   start();
 
-  return {
-    pulse,
+  const handle: HeroSceneHandle = {
+    pulse() {
+      pulse(0.5);
+    },
     dispose() {
       if (disposed) return;
       disposed = true;
@@ -528,12 +629,32 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       timer.dispose();
 
+      const geometries = new Set<{ dispose: () => void }>();
+      const materialsToDispose = new Set<Material>();
+      model.traverse((child) => {
+        if (!(child instanceof Mesh)) return;
+        geometries.add(child.geometry);
+        const material = child.material;
+        if (Array.isArray(material)) {
+          for (const item of material) materialsToDispose.add(item);
+        } else if (material) {
+          materialsToDispose.add(material);
+        }
+      });
       for (const geometry of geometries) geometry.dispose();
+      for (const material of materialsToDispose) material.dispose();
+      screenTexture?.dispose();
+      screenOverlayMaterial?.dispose();
+      screenOverlayGeometry?.dispose();
+      screenOverlay?.removeFromParent();
+      model.removeFromParent();
+      modelGroup.removeFromParent();
+
       ringGeometry.dispose();
       ringMaterial.dispose();
-      materials.ivory.dispose();
-      materials.gold.dispose();
-      materials.charcoal.dispose();
+      satelliteGeometry.dispose();
+      goldMaterial.dispose();
+      envTexture?.dispose();
 
       renderer.dispose();
       renderer.forceContextLoss();
@@ -541,4 +662,6 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       container.classList.remove("is-dragging");
     },
   };
+
+  return handle;
 }

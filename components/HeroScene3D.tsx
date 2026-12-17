@@ -55,9 +55,13 @@ export default function HeroScene3D({
       if (!supportsWebGl()) return;
 
       void import("@/lib/hero-three")
-        .then((module) => {
+        .then(async (module) => {
           if (cancelled) return;
-          const handle = module.mountHeroScene(container);
+          const handle = await module.mountHeroScene(container);
+          if (cancelled) {
+            handle?.dispose();
+            return;
+          }
           if (!handle) return;
           dispose = handle.dispose;
           container.classList.add("is-ready");

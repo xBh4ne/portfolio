@@ -128,3 +128,7 @@ The project is ready for Vercel: import the repository, keep the default Next.js
 - **GitHub:** [@xBh4ne](https://github.com/xBh4ne)
 - **LinkedIn:** [linkedin.com/in/jasonbini](https://linkedin.com/in/jasonbini)
 - **Email:** [jasonbini@tuta.io](mailto:jasonbini@tuta.io)
+
+## 3D hero asset
+
+The hero laptop is a ready-made CC0 model, ["Laptop" by tevy](https://tevy.dev/models/laptop) (CC0 1.0), loaded locally from `public/models/hero-laptop.glb` (LOD1). The static fallback in `public/images/hero-laptop-fallback.webp` is a render of the same scene.
