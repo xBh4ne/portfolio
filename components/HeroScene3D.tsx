@@ -48,6 +48,14 @@ export default function HeroScene3D({
     let timeoutHandle = 0;
     let loadHandler: (() => void) | null = null;
     let dispose: (() => void) | null = null;
+    const intentEvents = [
+      "pointermove",
+      "pointerdown",
+      "touchstart",
+      "scroll",
+      "wheel",
+      "keydown",
+    ] as const;
 
     const start = () => {
       if (started || cancelled) return;
@@ -73,23 +81,42 @@ export default function HeroScene3D({
 
     const idleWindow = window as IdleWindow;
     const schedule = () => {
-      if (cancelled) return;
+      if (cancelled || started) return;
       if (typeof idleWindow.requestIdleCallback === "function") {
-        idleHandle = idleWindow.requestIdleCallback(start, { timeout: 1800 });
+        idleHandle = idleWindow.requestIdleCallback(start, { timeout: 600 });
       } else {
-        timeoutHandle = window.setTimeout(start, 320);
+        timeoutHandle = window.setTimeout(start, 80);
+      }
+    };
+
+    const clearIntentListeners = () => {
+      for (const name of intentEvents) {
+        window.removeEventListener(name, onIntent);
+      }
+    };
+
+    const onIntent = () => {
+      clearIntentListeners();
+      schedule();
+    };
+
+    const arm = () => {
+      if (cancelled || started) return;
+      for (const name of intentEvents) {
+        window.addEventListener(name, onIntent, { once: true, passive: true });
       }
     };
 
     if (document.readyState === "complete") {
-      schedule();
+      arm();
     } else {
-      loadHandler = schedule;
+      loadHandler = arm;
       window.addEventListener("load", loadHandler, { once: true });
     }
 
     return () => {
       cancelled = true;
+      clearIntentListeners();
       if (loadHandler) window.removeEventListener("load", loadHandler);
       if (idleHandle && idleWindow.cancelIdleCallback) {
         idleWindow.cancelIdleCallback(idleHandle);
