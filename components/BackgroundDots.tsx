@@ -160,46 +160,31 @@ export default function BackgroundDots() {
 
     const buildDots = () => {
       const compact = width < 768;
-      const spacing = compact ? 44 : width < 1100 ? 54 : 60;
-      const cols = Math.ceil(width / spacing) + 1;
-      const rows = Math.ceil(height / spacing) + 1;
+      const spacing = compact ? 38 : width < 1100 ? 48 : 54;
+      const cols = Math.max(1, Math.floor(width / spacing) + 1);
+      const rows = Math.max(1, Math.floor(height / spacing) + 1);
+      const offsetX = (width - (cols - 1) * spacing) / 2;
+      const offsetY = (height - (rows - 1) * spacing) / 2;
+      const baseRadius = compact ? 0.85 : 0.95;
       const nextDots: Dot[] = [];
 
       for (let row = 0; row < rows; row += 1) {
         for (let col = 0; col < cols; col += 1) {
-          const h1 = hash(col, row);
-          const h2 = hash(col + 17.3, row + 5.1);
-          const h3 = hash(col + 3.7, row + 29.4);
-
-          if (h3 < (compact ? 0.3 : 0.2)) continue;
-
-          const jitterX = (h1 - 0.5) * spacing * 0.62;
-          const jitterY = (h2 - 0.5) * spacing * 0.62;
-          const baseX = col * spacing + jitterX;
-          const baseY = row * spacing + jitterY;
-          if (
-            baseX < -spacing * 0.5 ||
-            baseX > width + spacing * 0.5 ||
-            baseY < -spacing * 0.5 ||
-            baseY > height + spacing * 0.5
-          ) {
-            continue;
-          }
-
-          const scaleSeed = hash(col + 9.2, row + 13.7);
-          const radius =
-            (compact ? 0.85 : 0.95) + scaleSeed * (compact ? 0.55 : 0.7);
+          const baseX = offsetX + col * spacing;
+          const baseY = offsetY + row * spacing;
+          const h1 = hash(col + 4.2, row + 9.7);
+          const h2 = hash(col + 13.5, row + 2.3);
 
           nextDots.push({
             baseX,
             baseY,
             x: baseX,
             y: baseY,
-            radius,
-            alpha: 0.16 + h3 * 0.16,
+            radius: baseRadius,
+            alpha: 0.2,
             influence: 0,
-            scatterX: Math.cos(h2 * Math.PI * 2) * 0.9,
-            scatterY: Math.sin(h1 * Math.PI * 2) * 0.9,
+            scatterX: Math.cos(h1 * Math.PI * 2) * 0.9,
+            scatterY: Math.sin(h2 * Math.PI * 2) * 0.9,
           });
         }
       }
