@@ -209,6 +209,15 @@ main section:focus {
   padding-block: clamp(4.25rem, 8vw, 7.5rem);
 }
 
+.title-anim__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.title-anim__char {
+  display: inline-block;
+}
+
 .blur-text {
   will-change: auto;
 }

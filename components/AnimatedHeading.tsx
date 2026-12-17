@@ -14,13 +14,20 @@ export default function AnimatedHeading({
 }: AnimatedHeadingProps) {
   const { enabled } = useMotionPreference();
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const words = text.split(" ");
 
   useEffect(() => {
     const heading = headingRef.current;
     if (!heading) return;
 
+    const chars = Array.from(
+      heading.querySelectorAll<HTMLElement>(".title-anim__char"),
+    );
+
     if (!enabled) {
-      for (const animation of heading.getAnimations()) animation.cancel();
+      for (const char of chars) {
+        for (const animation of char.getAnimations()) animation.cancel();
+      }
       return;
     }
 
@@ -28,26 +35,32 @@ export default function AnimatedHeading({
     const play = () => {
       if (played) return;
       played = true;
-      if (typeof heading.animate !== "function") return;
-      heading.animate(
-        [
-          { opacity: 0.25, transform: "translate3d(0, 14px, 0)" },
-          { opacity: 1, transform: "none" },
-        ],
-        {
-          duration: 600,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-        },
-      );
+      if (chars.length === 0 || typeof chars[0].animate !== "function") return;
+      const ink = getComputedStyle(heading).color;
+
+      chars.forEach((char, index) => {
+        char.animate(
+          [
+            {
+              opacity: 0.3,
+              transform: "translate3d(0, 0.5em, 0)",
+              color: "#d9a441",
+            },
+            { opacity: 1, transform: "none", color: ink },
+          ],
+          {
+            duration: 680,
+            delay: index * 32,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "backwards",
+          },
+        );
+      });
     };
 
-    const rect = heading.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      play();
+    if (typeof IntersectionObserver === "undefined") {
       return;
     }
-
-    if (typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -56,7 +69,7 @@ export default function AnimatedHeading({
           play();
         }
       },
-      { rootMargin: "0px 0px 18% 0px", threshold: 0.05 },
+      { rootMargin: "0px 0px 12% 0px", threshold: 0 },
     );
     observer.observe(heading);
 
@@ -64,8 +77,19 @@ export default function AnimatedHeading({
   }, [enabled]);
 
   return (
-    <h2 ref={headingRef} className={className}>
-      {text}
+    <h2 ref={headingRef} className={className} aria-label={text}>
+      {words.map((word, wordIndex) => (
+        <span key={`${word}-${wordIndex}`} aria-hidden="true">
+          <span className="title-anim__word">
+            {Array.from(word).map((char, charIndex) => (
+              <span className="title-anim__char" key={`${char}-${charIndex}`}>
+                {char}
+              </span>
+            ))}
+          </span>
+          {wordIndex < words.length - 1 ? " " : null}
+        </span>
+      ))}
     </h2>
   );
 }
