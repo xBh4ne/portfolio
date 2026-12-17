@@ -2478,6 +2478,18 @@ html[data-motion="on"] .footer__wordmark.is-pending .footer__letter {
     opacity 0.2s ease;
 }
 
+.cursor-ring::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+}
+
 .cursor-ring.is-hover {
   width: 58px;
   height: 58px;
