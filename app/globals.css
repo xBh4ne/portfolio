@@ -214,11 +214,15 @@ main section:focus {
   white-space: nowrap;
 }
 
+.title-anim__line {
+  display: block;
+}
+
 .title-anim__char {
   display: inline-block;
 }
 
-html[data-motion="on"] .section-head__title.is-pending .title-anim__char {
+html[data-motion="on"] .is-pending .title-anim__char {
   opacity: 0.35;
   transform: translate3d(0, 0.4em, 0);
   color: var(--accent);
@@ -446,12 +450,6 @@ html[data-motion="on"] .scene-in {
   overflow: hidden;
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
-}
-
-.about__title .line-mask,
-.contact__title .line-mask {
-  padding-top: 0.12em;
-  margin-top: -0.12em;
 }
 
 .line-inner {
@@ -1611,10 +1609,6 @@ html[data-motion="on"] .hero__scroll-line::after {
   color: var(--ink);
 }
 
-.about__title .line-inner {
-  padding-bottom: 0.08em;
-}
-
 .about__subtitle {
   max-width: 34ch;
   margin-bottom: 1.35rem;
@@ -1803,23 +1797,6 @@ html[data-motion="on"] .hero__scroll-line::after {
   .service-row:hover .service-row__index {
     color: var(--accent-deep);
   }
-}
-
-.service-row.is-current {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.service-row.is-current .service-row__title {
-  color: var(--bg);
-}
-
-.service-row.is-current .service-row__desc {
-  color: rgba(11, 11, 12, 0.72);
-}
-
-.service-row.is-current .service-row__index {
-  color: var(--accent-deep);
 }
 
 /* ==========================================================================
@@ -2260,10 +2237,6 @@ html[data-motion="on"] .project-tile__img {
   letter-spacing: -0.055em;
   text-wrap: balance;
   color: var(--ink);
-}
-
-.contact__title .line-inner {
-  padding-bottom: 0.08em;
 }
 
 .contact-details {

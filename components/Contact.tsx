@@ -1,6 +1,7 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import { CV_PATH, SOCIAL_LABELS } from "@/lib/site";
 import type { Translations } from "@/locales";
+import AnimatedHeading from "./AnimatedHeading";
 import ContactForm from "./ContactForm";
 import { SocialIcon } from "./icons/BrandIcons";
 
@@ -19,16 +20,13 @@ export default function Contact({ t }: { t: Translations }) {
       <div className="shell">
         <div className="contact__grid">
           <div className="contact__info">
-            <h2 className="contact__title">
-              <span className="line-mask">
-                <span className="line-inner reveal-left">{titleFirst}</span>
-              </span>
-              <span className="line-mask">
-                <span className="line-inner italic-accent reveal-right">
-                  {titleLast}
-                </span>
-              </span>
-            </h2>
+            <AnimatedHeading
+              className="contact__title"
+              lines={[
+                { text: titleFirst },
+                { text: titleLast, className: "italic-accent" },
+              ]}
+            />
 
             <dl className="contact-details reveal-up">
               {emailContact ? (

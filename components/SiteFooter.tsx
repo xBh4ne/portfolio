@@ -41,7 +41,7 @@ export default function SiteFooter({ t }: { t: Translations }) {
   return (
     <footer id="site-footer" className="site-footer">
       <div className="shell">
-        <div className="footer__top">
+        <div className="footer__top reveal-up">
           <a href="#home" className="brand" aria-label={t.navbar.logo}>
             <span className="brand__mark" aria-hidden="true">
               <PixelMark className="brand__pixel" />
@@ -78,11 +78,11 @@ export default function SiteFooter({ t }: { t: Translations }) {
           </ul>
         </div>
 
-        <div className="footer__wordmark" aria-hidden="true">
+        <div className="footer__wordmark reveal-scale" aria-hidden="true">
           <AnimatedWordmark text={t.footer.wordmark} />
         </div>
 
-        <div className="footer__bottom">
+        <div className="footer__bottom reveal-up">
           <p>{t.footer.copyright}</p>
           <a className="footer__top-link" href="#home">
             {t.common.backToTop}

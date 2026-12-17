@@ -62,23 +62,6 @@ export default function ScrollCinematics() {
         });
       }
 
-      // The service row crossing the reading line lights up while scrolling.
-      const rows = gsap.utils.toArray<HTMLElement>(".service-row");
-      rows.forEach((row) => {
-        const trigger = ScrollTrigger.create({
-          trigger: row,
-          start: "top 58%",
-          end: "bottom 58%",
-          onToggle: (self) => {
-            row.classList.toggle("is-current", self.isActive);
-          },
-        });
-        cleanups.push(() => {
-          trigger.kill();
-          row.classList.remove("is-current");
-        });
-      });
-
       // Stats band pops in with a short stagger the first time it enters.
       const statsBand = document.querySelector<HTMLElement>(".stats-band");
       const stats = gsap.utils.toArray<HTMLElement>(".stat");

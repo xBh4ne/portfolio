@@ -2,6 +2,7 @@ import { MapPin } from "lucide-react";
 import Image from "next/image";
 import portrait from "@/app/assets/images/portrait.webp";
 import type { Translations } from "@/locales";
+import AnimatedHeading from "./AnimatedHeading";
 
 function splitTitle(title: string): [string, string] {
   const splitAt = title.indexOf(". ");
@@ -17,18 +18,15 @@ export default function About({ t }: { t: Translations }) {
       <div className="shell">
         <div className="about__grid">
           <div className="about__copy">
-            <h2 className="about__title">
-              <span className="line-mask">
-                <span className="line-inner reveal-left">{titleFirst}</span>
-              </span>
-              {titleSecond ? (
-                <span className="line-mask">
-                  <span className="line-inner italic-accent reveal-right">
-                    {titleSecond}
-                  </span>
-                </span>
-              ) : null}
-            </h2>
+            <AnimatedHeading
+              className="about__title"
+              lines={[
+                { text: titleFirst },
+                ...(titleSecond
+                  ? [{ text: titleSecond, className: "italic-accent" }]
+                  : []),
+              ]}
+            />
 
             <p className="about__subtitle reveal-blur">{t.about.subtitle}</p>
             {t.about.description.map((paragraph) => (
