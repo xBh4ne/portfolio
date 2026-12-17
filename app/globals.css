@@ -2456,19 +2456,32 @@ html[data-motion="on"] .footer__wordmark.is-pending .footer__letter {
    Cursor & pixel burst
    ========================================================================== */
 
+.cursor-dot,
 .cursor-ring {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 260;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: opacity 0.2s ease;
+}
+
+.cursor-ring {
   width: 36px;
   height: 36px;
   margin: -18px 0 0 -18px;
   border: 1px solid rgba(242, 238, 230, 0.62);
   border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform;
   transition:
     width 0.25s var(--ease),
     height 0.25s var(--ease),
@@ -2476,18 +2489,6 @@ html[data-motion="on"] .footer__wordmark.is-pending .footer__letter {
     border-color 0.2s ease,
     background-color 0.2s ease,
     opacity 0.2s ease;
-}
-
-.cursor-ring::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--ink);
-  transform: translate(-50%, -50%);
 }
 
 .cursor-ring.is-hover {
@@ -2505,7 +2506,8 @@ html[data-motion="on"] .footer__wordmark.is-pending .footer__letter {
   background: rgba(242, 238, 230, 0.16);
 }
 
-.cursor-ring.is-text {
+.cursor-ring.is-text,
+.cursor-dot.is-text {
   opacity: 0 !important;
 }
 
@@ -2523,11 +2525,13 @@ html[data-motion="on"] .footer__wordmark.is-pending .footer__letter {
 }
 
 @media (pointer: coarse) {
+  .cursor-dot,
   .cursor-ring {
     display: none;
   }
 }
 
+html[data-motion="off"] .cursor-dot,
 html[data-motion="off"] .cursor-ring,
 html[data-motion="off"] .pixel-burst-layer {
   display: none;
