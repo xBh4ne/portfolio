@@ -17,7 +17,7 @@ function buildFallbackSvg() {
     )
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560"><ellipse cx="260" cy="284" rx="212" ry="88" fill="none" stroke="#f2eee6" stroke-opacity="0.16" stroke-width="1.2" transform="rotate(-19 260 284)"/><g>${dustMarkup}</g><g>${cubeMarkup}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560"><ellipse cx="260" cy="284" rx="212" ry="88" fill="none" stroke="#f2eee6" stroke-opacity="0.42" stroke-width="1.5" transform="rotate(-19 260 284)"/><g>${dustMarkup}</g><g>${cubeMarkup}</g></svg>`;
 }
 
 const FALLBACK_URI = `url("data:image/svg+xml,${encodeURIComponent(buildFallbackSvg())}")`;

@@ -209,19 +209,22 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   orbitTilt.rotation.set(1.06, 0, 0.4);
   scene.add(orbitTilt);
 
-  const ringGeometry = new TorusGeometry(2.02, 0.0055, 4, 128);
+  const ORBIT_RADIUS = 1.8;
+  const ringGeometry = new TorusGeometry(ORBIT_RADIUS, 0.0095, 6, 160);
   const ringMaterial = new MeshBasicMaterial({
     color: 0xf2eee6,
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.62,
+    depthTest: false,
     depthWrite: false,
   });
   const ring = new Mesh(ringGeometry, ringMaterial);
   ring.rotation.x = Math.PI / 2;
+  ring.renderOrder = 10;
   orbitTilt.add(ring);
 
   const satellite = new Mesh(cubeGeometry, materials.gold);
-  satellite.scale.setScalar(RIBBON_CUBE_SIZE * 0.92);
+  satellite.scale.setScalar(RIBBON_CUBE_SIZE * 1.02);
   orbitTilt.add(satellite);
 
   const dummy = new Object3D();
@@ -343,7 +346,11 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
 
   function renderOrbit(time: number) {
     const angle = time * 0.5 + 0.9;
-    satellitePosition.set(Math.cos(angle) * 2.02, 0, Math.sin(angle) * 2.02);
+    satellitePosition.set(
+      Math.cos(angle) * ORBIT_RADIUS,
+      0,
+      Math.sin(angle) * ORBIT_RADIUS,
+    );
     satellite.position.copy(satellitePosition);
     satellite.rotation.set(time * 0.5, angle * 1.4, time * 0.35);
   }
@@ -433,7 +440,7 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     camera.aspect = width / height;
     const halfTan = Math.tan((CAMERA_FOV * Math.PI) / 360);
     const baseZ = width < 520 ? 7.5 : CAMERA_BASE_Z;
-    const fitWidthZ = 3.25 / (2 * halfTan * camera.aspect);
+    const fitWidthZ = 3.6 / (2 * halfTan * camera.aspect);
     camera.position.set(0, 0, Math.max(baseZ, fitWidthZ));
     camera.updateProjectionMatrix();
 
