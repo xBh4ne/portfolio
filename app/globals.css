@@ -3498,8 +3498,12 @@ html[data-motion="off"] .pixel-burst-layer {
 }
 
 /* Cookie banner */
-body.has-cookie-banner {
+html[data-cookie-consent="pending"] body {
   padding-bottom: 9.5rem;
+}
+
+html[data-cookie-consent="set"] .cookie-banner {
+  display: none;
 }
 
 .cookie-banner {
@@ -3597,7 +3601,7 @@ body.has-cookie-banner {
 }
 
 @media (max-width: 760px) {
-  body.has-cookie-banner {
+  html[data-cookie-consent="pending"] body {
     padding-bottom: 17rem;
   }
 

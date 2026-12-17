@@ -34,13 +34,7 @@ export default function ContactForm({ form }: { form: FormLabels }) {
   };
 
   return (
-    <form
-      className="contact-form"
-      onSubmit={handleSubmit}
-      action={`mailto:${email}`}
-      method="post"
-      encType="text/plain"
-    >
+    <form className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-form__row">
         <div className="field">
           <label className="field__label" htmlFor="contact-name">

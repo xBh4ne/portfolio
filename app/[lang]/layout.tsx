@@ -10,6 +10,7 @@ import RevealController from "@/components/RevealController";
 import ScrollCinematics from "@/components/ScrollCinematics";
 import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
+import { COOKIE_INIT_SCRIPT } from "@/lib/cookie-script";
 import { fontVariables } from "@/lib/fonts";
 import { MOTION_INIT_SCRIPT } from "@/lib/motion-script";
 import {
@@ -219,6 +220,7 @@ export default async function RootLayout({
     <html lang={lang} className={fontVariables} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: MOTION_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: COOKIE_INIT_SCRIPT }} />
         <a className="skip-link" href="#main-content">
           {t.common.skipToContent}
         </a>

@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { COOKIE_STORAGE_KEY } from "@/lib/cookie-script";
 import type { Lang, Translations } from "@/locales";
-
-export const COOKIE_STORAGE_KEY = "jb-cookie-consent-v1";
 
 type CookieBannerProps = {
   lang: Lang;
@@ -12,7 +11,7 @@ type CookieBannerProps = {
 };
 
 export default function CookieBanner({ lang, labels }: CookieBannerProps) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const bannerRef = useRef<HTMLElement>(null);
   const focusOnOpenRef = useRef(false);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -24,24 +23,23 @@ export default function CookieBanner({ lang, labels }: CookieBannerProps) {
     } catch {
       hasChoice = false;
     }
-    if (!hasChoice) setVisible(true);
+    document.documentElement.dataset.cookieConsent = hasChoice
+      ? "set"
+      : "pending";
+    setVisible(!hasChoice);
 
     const open = () => {
       returnFocusRef.current =
         document.activeElement instanceof HTMLElement
           ? document.activeElement
           : null;
+      document.documentElement.dataset.cookieConsent = "pending";
       focusOnOpenRef.current = true;
       setVisible(true);
     };
     window.addEventListener("jb:cookiepreferences", open);
     return () => window.removeEventListener("jb:cookiepreferences", open);
   }, []);
-
-  useEffect(() => {
-    document.body.classList.toggle("has-cookie-banner", visible);
-    return () => document.body.classList.remove("has-cookie-banner");
-  }, [visible]);
 
   useEffect(() => {
     if (!visible || !focusOnOpenRef.current) return;
@@ -62,6 +60,7 @@ export default function CookieBanner({ lang, labels }: CookieBannerProps) {
     } catch {
       // Storage can be unavailable in private browsing; the notice still closes.
     }
+    document.documentElement.dataset.cookieConsent = "set";
     setVisible(false);
     const previousFocus = returnFocusRef.current;
     returnFocusRef.current = null;
