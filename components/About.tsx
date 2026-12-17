@@ -42,6 +42,12 @@ export default function About({ t }: { t: Translations }) {
             </div>
             <figure className="portrait">
               <div className="portrait__frame reveal-clip">
+                <img
+                  src={portrait.src}
+                  alt=""
+                  aria-hidden="true"
+                  className="portrait__occluder"
+                />
                 <Image
                   src={portrait}
                   alt={t.about.portraitAlt}
