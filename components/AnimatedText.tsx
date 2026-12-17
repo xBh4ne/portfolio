@@ -72,6 +72,8 @@ export default function AnimatedText({
       className={className}
       animateBy="words"
       trigger="view"
+      threshold={0}
+      rootMargin="0px 0px -18% 0px"
       delay={delay}
       stepDuration={0.6}
       easing={[0.22, 1, 0.36, 1]}

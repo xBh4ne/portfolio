@@ -4,6 +4,7 @@ import "../globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import MotionProvider from "@/components/motion/MotionProvider";
 import PixelBurst from "@/components/PixelBurst";
+import RevealController from "@/components/RevealController";
 import ScrollCinematics from "@/components/ScrollCinematics";
 import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -221,6 +222,7 @@ export default async function RootLayout({
         </a>
         <MotionProvider>
           <SmoothScroll />
+          <RevealController />
           <ScrollCinematics />
           <ScrollProgress />
           <CustomCursor />

@@ -64,7 +64,7 @@ export default function CountUp({
           }
         }
       },
-      { threshold: 0.45 },
+      { rootMargin: "0px 0px -18% 0px", threshold: 0 },
     );
 
     observer.observe(element);

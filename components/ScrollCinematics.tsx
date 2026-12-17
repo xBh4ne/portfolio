@@ -68,7 +68,7 @@ export default function ScrollCinematics() {
       if (statsBand && stats.length > 0) {
         const trigger = ScrollTrigger.create({
           trigger: statsBand,
-          start: "top 90%",
+          start: "top 82%",
           once: true,
           onEnter: () => {
             gsap.from(stats, {

@@ -469,118 +469,6 @@ html[data-motion="on"] .scene-in {
   will-change: transform;
 }
 
-/* Scroll-driven reveals */
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 30px, 0) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes reveal-left {
-  from {
-    opacity: 0;
-    transform: translate3d(-46px, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes reveal-right {
-  from {
-    opacity: 0;
-    transform: translate3d(46px, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes reveal-scale {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.93);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes reveal-tilt {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 32px, 0) rotate(2deg) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes reveal-blur {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 20px, 0);
-    filter: blur(9px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  html[data-motion="on"] .reveal,
-  html[data-motion="on"] .reveal-up,
-  html[data-motion="on"] .reveal-left,
-  html[data-motion="on"] .reveal-right,
-  html[data-motion="on"] .reveal-scale,
-  html[data-motion="on"] .reveal-blur {
-    animation-timeline: view();
-    animation-range: entry 0% entry 60%;
-    animation-fill-mode: both;
-    animation-timing-function: linear;
-  }
-
-  html[data-motion="on"] .reveal,
-  html[data-motion="on"] .reveal-up {
-    animation-name: reveal-up;
-  }
-
-  html[data-motion="on"] .reveal-left {
-    animation-name: reveal-left;
-  }
-
-  html[data-motion="on"] .reveal-right {
-    animation-name: reveal-right;
-  }
-
-  html[data-motion="on"] .reveal-scale {
-    animation-name: reveal-scale;
-  }
-
-  html[data-motion="on"] .reveal-blur {
-    animation-name: reveal-blur;
-  }
-
-  html[data-motion="on"] .reveal-tilt {
-    animation-name: reveal-tilt;
-    animation-timeline: view();
-    animation-range: entry 0% entry 60%;
-    animation-fill-mode: both;
-    animation-timing-function: linear;
-  }
-}
-
 /* Master switch: disables every CSS animation and transition. */
 html[data-motion="off"] *,
 html[data-motion="off"] *::before,
@@ -1653,26 +1541,11 @@ html[data-motion="on"] .hero__scroll-line::after {
   }
 }
 
-@keyframes clip-reveal {
-  from {
-    clip-path: inset(0 0 86% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
 @supports (animation-timeline: view()) {
   html[data-motion="on"] .portrait-orbit {
     animation: orbit-scroll linear both;
     animation-timeline: view();
     animation-range: entry 0% exit 100%;
-  }
-
-  html[data-motion="on"] .reveal-clip {
-    animation: clip-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 60%;
   }
 }
 
@@ -1682,27 +1555,52 @@ html[data-motion="on"] .hero__scroll-line::after {
 }
 
 .portrait__frame {
+  position: relative;
+  isolation: isolate;
   aspect-ratio: 4 / 5;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.portrait__frame::before {
+  content: "";
+  position: absolute;
+  inset: 7% 5% 2% 11%;
+  z-index: 0;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
   background: var(--surface-2);
 }
 
+.portrait__frame::after {
+  content: "";
+  position: absolute;
+  right: 2%;
+  bottom: 1%;
+  z-index: 0;
+  width: 34%;
+  height: 40%;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
 .portrait__img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 22%;
-  outline: 1px solid rgba(255, 255, 255, 0.1);
-  outline-offset: -1px;
-  filter: grayscale(1) contrast(1.06) brightness(0.94);
-  transition: filter 0.6s ease;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.62))
+    drop-shadow(12px 10px 22px rgba(217, 164, 65, 0.12));
+  transition:
+    transform 0.6s var(--ease),
+    filter 0.6s ease;
 }
 
 @media (hover: hover) {
   .portrait__frame:hover .portrait__img {
-    filter: grayscale(0.15) contrast(1.03) brightness(0.97);
+    transform: translateY(-6px) scale(1.015);
+    filter: drop-shadow(0 36px 42px rgba(0, 0, 0, 0.68))
+      drop-shadow(14px 12px 26px rgba(217, 164, 65, 0.2));
   }
 }
 

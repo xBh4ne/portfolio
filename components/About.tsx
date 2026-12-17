@@ -47,7 +47,7 @@ export default function About({ t }: { t: Translations }) {
                   alt={t.about.portraitAlt}
                   className="portrait__img"
                   placeholder="blur"
-                  sizes="(max-width: 900px) 88vw, (max-width: 1200px) 42vw, 430px"
+                  sizes="(max-width: 900px) 88vw, (max-width: 1200px) 42vw, 540px"
                   quality={84}
                 />
               </div>
