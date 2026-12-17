@@ -68,19 +68,16 @@ export default function TechStack({ t }: { t: Translations }) {
                 {t.techStack.items[selected]}
               </p>
 
-              <div
-                className="stack-inspector__meter"
-                aria-hidden="true"
-                style={{
-                  gridTemplateColumns: `repeat(${ALL_STACKS.length}, minmax(0, 1fr))`,
-                }}
-              >
-                {ALL_STACKS.map((key, index) => (
-                  <span
-                    key={key}
-                    className={index <= selectedIndex ? "is-filled" : undefined}
-                  />
-                ))}
+              <div className="stack-inspector__art" aria-hidden="true">
+                <img
+                  key={selected}
+                  src={`/images/stack/${selected}.svg`}
+                  alt=""
+                  className={`stack-inspector__logo stack-inspector__logo--${selected}`}
+                  width={240}
+                  height={200}
+                  decoding="async"
+                />
               </div>
             </div>
           </aside>

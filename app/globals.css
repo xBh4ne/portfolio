@@ -1768,20 +1768,40 @@ html[data-motion="on"] .hero__scroll-line::after {
   color: var(--muted);
 }
 
-.stack-inspector__meter {
-  display: grid;
-  gap: 4px;
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+.stack-inspector__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(340px, 56vh, 540px);
+  margin-top: clamp(1.5rem, 2.6vw, 2.2rem);
+  padding-top: clamp(1.25rem, 2.2vw, 1.8rem);
+  border-top: 1px solid var(--line);
 }
 
-.stack-inspector__meter span {
-  height: 3px;
-  background: var(--line-strong);
-  transition: background-color 0.25s ease;
+.stack-inspector__logo {
+  display: block;
+  width: 86%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.38));
+  animation: logo-in 0.32s var(--ease) both;
 }
 
-.stack-inspector__meter span.is-filled {
-  background: var(--accent);
+.stack-inspector__logo--github,
+.stack-inspector__logo--wordpress {
+  filter: brightness(0) invert(0.94)
+    drop-shadow(0 14px 26px rgba(0, 0, 0, 0.38));
+}
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .stack-map {
@@ -3059,6 +3079,12 @@ html[data-motion="off"] .pixel-burst-layer {
 
   .hero__buttons > .magnetic {
     flex-basis: 100%;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 981px) {
+  .stack-inspector__art {
+    height: clamp(240px, 34vh, 340px);
   }
 }
 

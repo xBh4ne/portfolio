@@ -13,7 +13,8 @@
       "!.next",
       "!dist",
       "!build",
-      "!public/basis"
+      "!public/basis",
+      "!public/images/stack"
     ]
   },
   "formatter": {
