@@ -23,7 +23,7 @@ type Pointer = {
 const INFLUENCE_RADIUS = 150;
 const MAX_DISPLACEMENT = 20;
 const GRAY_RGB = [146, 141, 132] as const;
-const GOLD_RGB = [217, 164, 65] as const;
+const ACCENT_RGB = [167, 139, 250] as const;
 
 function hash(x: number, y: number) {
   const value = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
@@ -58,13 +58,13 @@ export default function BackgroundDots() {
       for (const dot of dots) {
         const influence = dot.influence;
         const r = Math.round(
-          GRAY_RGB[0] + (GOLD_RGB[0] - GRAY_RGB[0]) * influence,
+          GRAY_RGB[0] + (ACCENT_RGB[0] - GRAY_RGB[0]) * influence,
         );
         const g = Math.round(
-          GRAY_RGB[1] + (GOLD_RGB[1] - GRAY_RGB[1]) * influence,
+          GRAY_RGB[1] + (ACCENT_RGB[1] - GRAY_RGB[1]) * influence,
         );
         const b = Math.round(
-          GRAY_RGB[2] + (GOLD_RGB[2] - GRAY_RGB[2]) * influence,
+          GRAY_RGB[2] + (ACCENT_RGB[2] - GRAY_RGB[2]) * influence,
         );
         const alpha = dot.alpha * (1 + influence * 2.35);
         const radius = dot.radius * (1 + influence * 1.15);

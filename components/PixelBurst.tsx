@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useMotionPreference } from "@/lib/motion-preference";
 
-const COLORS = ["#d9a441", "#f2eee6", "#a8a399", "#d9a441"];
+const COLORS = ["#a78bfa", "#f2eee6", "#a8a399", "#a78bfa"];
 
 export default function PixelBurst() {
   const { enabled } = useMotionPreference();

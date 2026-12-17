@@ -52,7 +52,7 @@ function createScreenTexture(): CanvasTexture | null {
   if (!ctx) return null;
 
   const ivory = "#f2eee6";
-  const gold = "#d9a441";
+  const accent = "#a78bfa";
   const muted = "#8c877e";
   const dim = "#4b4740";
 
@@ -62,7 +62,7 @@ function createScreenTexture(): CanvasTexture | null {
   // Title bar with window dots.
   ctx.fillStyle = "#121214";
   ctx.fillRect(0, 0, canvas.width, 58);
-  ctx.fillStyle = gold;
+  ctx.fillStyle = accent;
   ctx.beginPath();
   ctx.arc(34, 29, 8, 0, Math.PI * 2);
   ctx.fill();
@@ -82,7 +82,7 @@ function createScreenTexture(): CanvasTexture | null {
   type Segment = [text: string, color: string];
   const lines: Array<Segment[]> = [
     [
-      ["const ", gold],
+      ["const ", accent],
       ["stack", ivory],
       [" = ", muted],
       ["{", ivory],
@@ -90,32 +90,32 @@ function createScreenTexture(): CanvasTexture | null {
     [
       ["  frontend", ivory],
       [": ", muted],
-      ['"react + next"', gold],
+      ['"react + next"', accent],
       [",", ivory],
     ],
     [
       ["  backend", ivory],
       [": ", muted],
-      ['"java + spring"', gold],
+      ['"java + spring"', accent],
       [",", ivory],
     ],
     [
       ["  database", ivory],
       [": ", muted],
-      ['"postgres + mysql"', gold],
+      ['"postgres + mysql"', accent],
       [",", ivory],
     ],
     [["};", ivory]],
     [],
     [
-      ["function ", gold],
+      ["function ", accent],
       ["build", ivory],
       ["(", muted],
       ["idea", ivory],
       [") {", muted],
     ],
     [
-      ["  return ", gold],
+      ["  return ", accent],
       ["design", ivory],
       ["(", muted],
       ["idea", ivory],
@@ -149,8 +149,8 @@ function createScreenTexture(): CanvasTexture | null {
     y += 41;
   });
 
-  // Blinking-style gold cursor after the last line.
-  ctx.fillStyle = gold;
+  // Blinking-style accent cursor after the last line.
+  ctx.fillStyle = accent;
   ctx.fillRect(84, y - 39, 16, 32);
 
   const texture = new CanvasTexture(canvas);
@@ -198,7 +198,7 @@ export async function mountHeroScene(
   keyLight.position.set(-3.4, 5.2, 4.8);
   scene.add(keyLight);
 
-  const rimLight = new DirectionalLight(0xffc36b, 2.6);
+  const rimLight = new DirectionalLight(0xb69cff, 2.6);
   rimLight.position.set(4.4, 0.6, -3.2);
   scene.add(rimLight);
 
@@ -322,7 +322,7 @@ export async function mountHeroScene(
   scene.add(sculpture);
 
   const goldMaterial = new MeshStandardMaterial({
-    color: 0xd9a441,
+    color: 0xa78bfa,
     roughness: 0.26,
     metalness: 0.62,
   });

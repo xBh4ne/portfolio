@@ -15,9 +15,9 @@
   --line: rgba(244, 240, 232, 0.12);
   --line-strong: rgba(244, 240, 232, 0.22);
   --control-border: rgba(244, 240, 232, 0.32);
-  --accent: #d9a441;
-  --accent-ink: #151006;
-  --accent-deep: #7a5610;
+  --accent: #a78bfa;
+  --accent-ink: #130a26;
+  --accent-deep: #6d28d9;
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
@@ -740,7 +740,7 @@ html[data-motion="off"] .scroll-progress {
 
 .motion-toggle.is-on .motion-toggle__track {
   border-color: var(--accent);
-  background: rgba(217, 164, 65, 0.24);
+  background: rgba(167, 139, 250, 0.24);
 }
 
 .motion-toggle.is-on .motion-toggle__thumb {
@@ -1545,8 +1545,8 @@ html[data-motion="on"] .hero__scroll-line::after {
   z-index: 0;
   background: radial-gradient(
     ellipse at 54% 40%,
-    rgba(217, 164, 65, 0.24),
-    rgba(217, 164, 65, 0.085) 40%,
+    rgba(167, 139, 250, 0.24),
+    rgba(167, 139, 250, 0.085) 40%,
     transparent 68%
   );
   filter: blur(22px);
