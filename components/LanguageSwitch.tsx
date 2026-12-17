@@ -21,11 +21,11 @@ export default function LanguageSwitch({
     <Link
       href={`/${next}`}
       hrefLang={next}
-      lang={next}
+      lang={lang}
       className={`lang-switch ${className}`}
-      aria-label={`${label}: ${LOCALE_NAMES[next]}`}
+      aria-label={`${lang.toUpperCase()} — ${label}: ${LOCALE_NAMES[next]}`}
     >
-      {next.toUpperCase()}
+      {lang.toUpperCase()}
     </Link>
   );
 }
