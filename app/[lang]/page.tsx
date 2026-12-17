@@ -41,7 +41,7 @@ export default async function HomePage({
         <About t={t} />
         <Services t={t} />
         <TechStack t={t} />
-        <ProjectsGrid t={t} />
+        <ProjectsGrid t={t.projects} opensInNewTab={t.common.opensInNewTab} />
         <Contact t={t} />
       </main>
       <SiteFooter lang={lang} t={t} />

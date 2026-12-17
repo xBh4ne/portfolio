@@ -205,6 +205,12 @@
     },
     "previewAlt": "anteprima del sito",
     "latestLabel": "Ultimo progetto",
+
+    "view": {
+      "label": "Vista progetti",
+      "grid": "Griglia",
+      "list": "Lista"
+    },
     "items": [
       {
         "name": "Niccolò",

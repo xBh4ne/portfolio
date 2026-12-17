@@ -205,6 +205,12 @@
     },
     "previewAlt": "website preview",
     "latestLabel": "Latest project",
+
+    "view": {
+      "label": "Project view",
+      "grid": "Grid",
+      "list": "List"
+    },
     "items": [
       {
         "name": "Niccolò",

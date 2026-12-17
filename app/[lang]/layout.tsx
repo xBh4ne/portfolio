@@ -13,6 +13,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { COOKIE_INIT_SCRIPT } from "@/lib/cookie-script";
 import { fontVariables } from "@/lib/fonts";
 import { MOTION_INIT_SCRIPT } from "@/lib/motion-script";
+import { PROJECTS_VIEW_INIT_SCRIPT } from "@/lib/projects-view";
 import {
   GITHUB_URL,
   LINKEDIN_URL,
@@ -221,6 +222,9 @@ export default async function RootLayout({
       <body>
         <script dangerouslySetInnerHTML={{ __html: MOTION_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: COOKIE_INIT_SCRIPT }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: PROJECTS_VIEW_INIT_SCRIPT }}
+        />
         <a className="skip-link" href="#main-content">
           {t.common.skipToContent}
         </a>
