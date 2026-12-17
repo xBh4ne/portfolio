@@ -1559,8 +1559,8 @@ html[data-motion="on"] .hero__scroll-line::after {
   z-index: 0;
   background: radial-gradient(
     ellipse at 54% 40%,
-    rgba(217, 164, 65, 0.16),
-    rgba(217, 164, 65, 0.05) 40%,
+    rgba(217, 164, 65, 0.24),
+    rgba(217, 164, 65, 0.085) 40%,
     transparent 68%
   );
   filter: blur(22px);
