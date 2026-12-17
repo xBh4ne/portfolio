@@ -1,37 +1,11 @@
 import { ArrowUp } from "lucide-react";
 import { SOCIAL_LABELS } from "@/lib/site";
 import type { Translations } from "@/locales";
+import AnimatedWordmark from "./AnimatedWordmark";
 import { SocialIcon } from "./icons/BrandIcons";
 import { PixelMark } from "./icons/PixelMark";
 
 const FOOTER_NAV_IDS = new Set(["about", "services", "projects", "contact"]);
-
-function AnimatedWordmark({ text }: { text: string }) {
-  const words = text.split(" ");
-  let letterIndex = 0;
-
-  return words.map((word) => {
-    const wordStart = letterIndex;
-
-    return (
-      <span className="footer__word" key={`${word}-${wordStart}`}>
-        {Array.from(word).map((char) => {
-          const index = letterIndex;
-          letterIndex += 1;
-          return (
-            <span
-              className="footer__letter"
-              key={`${char}-${index}`}
-              style={{ "--i": index } as React.CSSProperties}
-            >
-              {char}
-            </span>
-          );
-        })}
-      </span>
-    );
-  });
-}
 
 export default function SiteFooter({ t }: { t: Translations }) {
   const footerVoices = t.navbar.menu.voices.filter((voice) =>
@@ -78,9 +52,7 @@ export default function SiteFooter({ t }: { t: Translations }) {
           </ul>
         </div>
 
-        <div className="footer__wordmark reveal-scale" aria-hidden="true">
-          <AnimatedWordmark text={t.footer.wordmark} />
-        </div>
+        <AnimatedWordmark text={t.footer.wordmark} />
 
         <div className="footer__bottom reveal-up">
           <p>{t.footer.copyright}</p>
