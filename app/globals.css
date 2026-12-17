@@ -218,6 +218,12 @@ main section:focus {
   display: inline-block;
 }
 
+html[data-motion="on"] .section-head__title.is-pending .title-anim__char {
+  opacity: 0.35;
+  transform: translate3d(0, 0.4em, 0);
+  color: var(--accent);
+}
+
 .blur-text {
   will-change: auto;
 }

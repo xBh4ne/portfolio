@@ -24,10 +24,24 @@ export default function AnimatedHeading({
       heading.querySelectorAll<HTMLElement>(".title-anim__char"),
     );
 
-    if (!enabled) {
+    const cancel = () => {
       for (const char of chars) {
         for (const animation of char.getAnimations()) animation.cancel();
       }
+    };
+
+    if (!enabled) {
+      cancel();
+      heading.classList.remove("is-pending");
+      return;
+    }
+
+    if (
+      chars.length === 0 ||
+      typeof chars[0].animate !== "function" ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      heading.classList.remove("is-pending");
       return;
     }
 
@@ -35,22 +49,22 @@ export default function AnimatedHeading({
     const play = () => {
       if (played) return;
       played = true;
-      if (chars.length === 0 || typeof chars[0].animate !== "function") return;
+      heading.classList.remove("is-pending");
       const ink = getComputedStyle(heading).color;
 
       chars.forEach((char, index) => {
         char.animate(
           [
             {
-              opacity: 0.3,
-              transform: "translate3d(0, 0.5em, 0)",
+              opacity: 0.35,
+              transform: "translate3d(0, 0.4em, 0)",
               color: "#d9a441",
             },
             { opacity: 1, transform: "none", color: ink },
           ],
           {
-            duration: 680,
-            delay: index * 32,
+            duration: 820,
+            delay: index * 38,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             fill: "backwards",
           },
@@ -58,10 +72,17 @@ export default function AnimatedHeading({
       });
     };
 
-    if (typeof IntersectionObserver === "undefined") {
+    const rect = heading.getBoundingClientRect();
+    if (rect.bottom <= 0) {
+      heading.classList.remove("is-pending");
+      return;
+    }
+    if (rect.top < window.innerHeight * 0.82 && rect.bottom > 0) {
+      play();
       return;
     }
 
+    heading.classList.add("is-pending");
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -69,11 +90,14 @@ export default function AnimatedHeading({
           play();
         }
       },
-      { rootMargin: "0px 0px 12% 0px", threshold: 0 },
+      { rootMargin: "0px 0px -18% 0px", threshold: 0.01 },
     );
     observer.observe(heading);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      heading.classList.remove("is-pending");
+    };
   }, [enabled]);
 
   return (
