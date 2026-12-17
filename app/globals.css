@@ -1769,28 +1769,22 @@ html[data-motion="on"] .hero__scroll-line::after {
 }
 
 .stack-inspector__art {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: clamp(340px, 56vh, 540px);
   margin-top: clamp(1.5rem, 2.6vw, 2.2rem);
   padding-top: clamp(1.25rem, 2.2vw, 1.8rem);
   border-top: 1px solid var(--line);
 }
 
-.stack-inspector__logo {
+.stack-inspector__image {
   display: block;
-  width: 86%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.38));
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 1140;
+  max-height: clamp(340px, 56vh, 560px);
+  object-fit: cover;
+  object-position: 50% 0%;
+  border: 1px solid var(--line-strong);
+  background: #0f0f11;
   animation: logo-in 0.32s var(--ease) both;
-}
-
-.stack-inspector__logo--github,
-.stack-inspector__logo--wordpress {
-  filter: brightness(0) invert(0.94)
-    drop-shadow(0 14px 26px rgba(0, 0, 0, 0.38));
 }
 
 @keyframes logo-in {
@@ -3083,8 +3077,8 @@ html[data-motion="off"] .pixel-burst-layer {
 }
 
 @media (max-height: 760px) and (min-width: 981px) {
-  .stack-inspector__art {
-    height: clamp(240px, 34vh, 340px);
+  .stack-inspector__image {
+    max-height: clamp(280px, 42vh, 420px);
   }
 }
 

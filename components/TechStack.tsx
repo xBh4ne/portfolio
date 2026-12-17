@@ -71,11 +71,11 @@ export default function TechStack({ t }: { t: Translations }) {
               <div className="stack-inspector__art" aria-hidden="true">
                 <img
                   key={selected}
-                  src={`/images/stack/${selected}.svg`}
+                  src={`/images/stack/${selected}.webp`}
                   alt=""
-                  className={`stack-inspector__logo stack-inspector__logo--${selected}`}
-                  width={240}
-                  height={200}
+                  className="stack-inspector__image"
+                  width={1000}
+                  height={1140}
                   decoding="async"
                 />
               </div>

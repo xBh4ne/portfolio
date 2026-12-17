@@ -133,6 +133,6 @@ The project is ready for Vercel: import the repository, keep the default Next.js
 
 The hero laptop is a ready-made CC0 model, ["Laptop" by tevy](https://tevy.dev/models/laptop) (CC0 1.0), loaded locally from `public/models/hero-laptop.glb` (LOD1). The static fallback in `public/images/hero-laptop-fallback.webp` is a render of the same scene.
 
-## Tech stack logos
+## Tech stack visuals
 
-The technology logos in `public/images/stack/` come from [SVG Logos](https://github.com/gilbarbara/logos) via Iconify (CC0 1.0).
+The reference images in `public/images/stack/` are locally generated code/UI screenshots (WebP) used to illustrate each technology in the Tech Stack inspector.
