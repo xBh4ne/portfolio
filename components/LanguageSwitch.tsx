@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { LANGS, type Lang } from "@/locales";
+import type { Lang } from "@/locales";
+
+const LOCALE_NAMES: Record<Lang, string> = {
+  it: "Italiano",
+  en: "English",
+};
 
 export default function LanguageSwitch({
   lang,
@@ -10,23 +15,17 @@ export default function LanguageSwitch({
   label: string;
   className?: string;
 }) {
+  const next: Lang = lang === "it" ? "en" : "it";
+
   return (
-    <nav className={`lang-switch ${className}`} aria-label={label}>
-      {LANGS.map((code) => {
-        const active = code === lang;
-        return (
-          <Link
-            key={code}
-            href={`/${code}`}
-            hrefLang={code}
-            lang={code}
-            aria-current={active ? "page" : undefined}
-            className={`lang-switch__item ${active ? "is-active" : ""}`}
-          >
-            {code.toUpperCase()}
-          </Link>
-        );
-      })}
-    </nav>
+    <Link
+      href={`/${next}`}
+      hrefLang={next}
+      lang={next}
+      className={`lang-switch ${className}`}
+      aria-label={`${label}: ${LOCALE_NAMES[next]}`}
+    >
+      {next.toUpperCase()}
+    </Link>
   );
 }
