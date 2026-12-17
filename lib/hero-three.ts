@@ -1,11 +1,9 @@
 import {
   ACESFilmicToneMapping,
   DirectionalLight,
-  DynamicDrawUsage,
   Euler,
   Group,
   HemisphereLight,
-  InstancedMesh,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
@@ -20,11 +18,9 @@ import {
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import {
-  buildFloaters,
   CAMERA_BASE_Z,
   CAMERA_FOV,
   type CubePalette,
-  type FloaterSpec,
   ORBIT_RADIUS,
   ORBIT_TILE_SIZE,
   SYMBOL_SHAPES,
@@ -41,12 +37,6 @@ type GlyphRuntime = {
   group: Group;
   disp: number;
   vel: number;
-};
-
-type FloaterRuntime = {
-  spec: FloaterSpec;
-  mesh: InstancedMesh;
-  index: number;
 };
 
 const PIXEL_RATIO_MOBILE = 1.5;
@@ -196,50 +186,8 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     return { spec, group, disp: 0, vel: 0 };
   });
 
-  const floaterGeometry = new RoundedBoxGeometry(1, 1, 1, 1, 0.16);
-  geometries.add(floaterGeometry);
-  const floaterSpecs = buildFloaters();
-  const floaterCounts: Record<CubePalette, number> = {
-    ivory: 0,
-    gold: 0,
-    charcoal: 0,
-  };
-  for (const spec of floaterSpecs) floaterCounts[spec.palette] += 1;
-
-  const floaterMeshes: Record<CubePalette, InstancedMesh> = {
-    ivory: new InstancedMesh(
-      floaterGeometry,
-      materials.ivory,
-      floaterCounts.ivory,
-    ),
-    gold: new InstancedMesh(
-      floaterGeometry,
-      materials.gold,
-      floaterCounts.gold,
-    ),
-    charcoal: new InstancedMesh(
-      floaterGeometry,
-      materials.charcoal,
-      floaterCounts.charcoal,
-    ),
-  };
-  for (const palette of Object.keys(floaterMeshes) as CubePalette[]) {
-    const mesh = floaterMeshes[palette];
-    mesh.instanceMatrix.setUsage(DynamicDrawUsage);
-    mesh.frustumCulled = false;
-    scene.add(mesh);
-  }
-
-  const floaterCursors: Record<CubePalette, number> = {
-    ivory: 0,
-    gold: 0,
-    charcoal: 0,
-  };
-  const floaters: FloaterRuntime[] = floaterSpecs.map((spec) => {
-    const index = floaterCursors[spec.palette];
-    floaterCursors[spec.palette] += 1;
-    return { spec, mesh: floaterMeshes[spec.palette], index };
-  });
+  const satelliteGeometry = new RoundedBoxGeometry(1, 1, 1, 1, 0.16);
+  geometries.add(satelliteGeometry);
 
   const orbitTilt = new Group();
   orbitTilt.rotation.set(1.06, 0, 0.4);
@@ -258,7 +206,7 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   ring.renderOrder = 10;
   orbitTilt.add(ring);
 
-  const satellite = new Mesh(floaterGeometry, materials.gold);
+  const satellite = new Mesh(satelliteGeometry, materials.gold);
   satellite.scale.setScalar(ORBIT_TILE_SIZE);
   orbitTilt.add(satellite);
 
@@ -281,7 +229,6 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     pointerPitch: 0,
     targetPointerYaw: 0,
     targetPointerPitch: 0,
-    burst: 0,
     rollKick: 0,
   };
 
@@ -328,33 +275,6 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       );
       group.scale.setScalar(pulseScale);
     }
-  }
-
-  function renderFloaters(time: number) {
-    for (const floater of floaters) {
-      const { spec } = floater;
-      const angle = spec.angle + time * spec.speed;
-      const radius =
-        spec.radius +
-        Math.sin(time * 0.62 + spec.phase) * 0.1 +
-        state.burst * 0.35;
-
-      dummy.position.set(
-        Math.cos(angle) * radius,
-        spec.y + Math.sin(time * 0.8 + spec.phase) * 0.14 + state.burst * 0.04,
-        Math.sin(angle) * radius * spec.flatten,
-      );
-      euler.set(time * spec.spin, angle, time * spec.spin * 0.7);
-      quaternion.setFromEuler(euler);
-      dummy.quaternion.copy(quaternion);
-      dummy.scale.setScalar(spec.size * (1 + state.burst * 0.28));
-      dummy.updateMatrix();
-      floater.mesh.setMatrixAt(floater.index, dummy.matrix);
-    }
-
-    floaterMeshes.ivory.instanceMatrix.needsUpdate = true;
-    floaterMeshes.gold.instanceMatrix.needsUpdate = true;
-    floaterMeshes.charcoal.instanceMatrix.needsUpdate = true;
   }
 
   function renderOrbit(time: number) {
@@ -405,11 +325,8 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
     const delta = Math.min(timer.getDelta(), 0.05);
     const time = timer.getElapsed();
 
-    state.burst *= Math.exp(-delta * 2.8);
-
     applyRotations(time, delta);
     renderGlyphs(time, delta);
-    renderFloaters(time);
     renderOrbit(time);
 
     renderer.render(scene, camera);
@@ -439,7 +356,6 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       glyph.vel += 7.6 * weight + 0.6;
     }
 
-    state.burst = 1;
     state.rollKick += (normX - 0.5) * 0.32;
   }
 
@@ -612,7 +528,6 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       timer.dispose();
 
-      for (const mesh of Object.values(floaterMeshes)) mesh.dispose();
       for (const geometry of geometries) geometry.dispose();
       ringGeometry.dispose();
       ringMaterial.dispose();

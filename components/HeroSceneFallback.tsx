@@ -1,14 +1,7 @@
 import { projectFallbackScene } from "@/lib/hero-code";
 
 function buildFallbackSvg() {
-  const { strokes, cubes, dust } = projectFallbackScene(0.4);
-
-  const dustMarkup = dust
-    .map(
-      (dot) =>
-        `<rect x="${(dot.x - dot.size / 2).toFixed(1)}" y="${(dot.y - dot.size / 2).toFixed(1)}" width="${dot.size.toFixed(1)}" height="${dot.size.toFixed(1)}" fill="${dot.fill}" opacity="${dot.opacity.toFixed(2)}"/>`,
-    )
-    .join("");
+  const { strokes, cubes } = projectFallbackScene(0.4);
 
   const strokeMarkup = strokes
     .map(
@@ -24,7 +17,7 @@ function buildFallbackSvg() {
     )
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560"><ellipse cx="260" cy="280" rx="238" ry="92" fill="none" stroke="#f2eee6" stroke-opacity="0.4" stroke-width="1.5" transform="rotate(-18 260 280)"/><g>${dustMarkup}</g><g>${strokeMarkup}</g><g>${cubeMarkup}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560"><ellipse cx="260" cy="280" rx="238" ry="92" fill="none" stroke="#f2eee6" stroke-opacity="0.4" stroke-width="1.5" transform="rotate(-18 260 280)"/><g>${strokeMarkup}</g><g>${cubeMarkup}</g></svg>`;
 }
 
 const FALLBACK_URI = `url("data:image/svg+xml,${encodeURIComponent(buildFallbackSvg())}")`;

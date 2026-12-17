@@ -33,24 +33,6 @@ export type SymbolShape = {
   joints: SymbolJoint[];
 };
 
-export type FloaterSpec = {
-  radius: number;
-  angle: number;
-  y: number;
-  flatten: number;
-  speed: number;
-  size: number;
-  palette: CubePalette;
-  phase: number;
-  spin: number;
-};
-
-export type Vec3Out = {
-  x: number;
-  y: number;
-  z: number;
-};
-
 export const CAMERA_FOV = 30;
 export const CAMERA_BASE_Z = 8.4;
 export const ORBIT_RADIUS = 2.3;
@@ -64,11 +46,6 @@ const PALETTE_RGB: Record<CubePalette, [number, number, number]> = {
   gold: [217, 164, 65],
   charcoal: [88, 83, 74],
 };
-
-function hash(x: number, y: number, seed: number) {
-  const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
-  return n - Math.floor(n);
-}
 
 function polyline(
   points: Array<[number, number]>,
@@ -333,39 +310,6 @@ function scaleShape(shape: SymbolShape): SymbolShape {
 
 export const SYMBOL_SHAPES: SymbolShape[] = buildShapes().map(scaleShape);
 
-export function buildFloaters(count = 118): FloaterSpec[] {
-  const floaters: FloaterSpec[] = [];
-
-  for (let index = 0; index < count; index += 1) {
-    const h1 = hash(index, 1, 13);
-    const h2 = hash(index, 2, 13);
-    const h3 = hash(index, 3, 13);
-    const h4 = hash(index, 4, 13);
-    const h5 = hash(index, 5, 13);
-    const near = h1 > 0.7;
-
-    let palette: CubePalette = "ivory";
-    if (h4 > 0.76) palette = "gold";
-    else if (h4 < 0.14) palette = "charcoal";
-
-    floaters.push({
-      radius: near ? 1.05 + h3 * 0.75 : 1.55 + h3 * 0.88,
-      angle: h2 * Math.PI * 2,
-      y: (hash(index, 6, 13) - 0.5) * (near ? 2.2 : 3.7),
-      flatten: 0.55 + h5 * 0.4,
-      speed: (0.1 + h5 * 0.24) * (h1 > 0.5 ? 1 : -1),
-      size:
-        (near ? 0.028 + h5 * 0.038 : 0.021 + h5 * 0.034) +
-        (palette === "gold" ? 0.006 : 0),
-      palette,
-      phase: h4 * Math.PI * 2,
-      spin: (h1 - 0.5) * 1.6,
-    });
-  }
-
-  return floaters;
-}
-
 function paletteFill(palette: CubePalette, brightness: number) {
   const [r, g, b] = PALETTE_RGB[palette];
   const bg: [number, number, number] = [11, 11, 12];
@@ -393,18 +337,9 @@ export type ProjectedCube = {
   depth: number;
 };
 
-export type ProjectedDust = {
-  x: number;
-  y: number;
-  size: number;
-  fill: string;
-  opacity: number;
-};
-
 export type FallbackScene = {
   strokes: ProjectedStroke[];
   cubes: ProjectedCube[];
-  dust: ProjectedDust[];
 };
 
 export function projectFallbackScene(time = 0.4): FallbackScene {
@@ -476,45 +411,7 @@ export function projectFallbackScene(time = 0.4): FallbackScene {
     }
   }
 
-  const floaters = buildFloaters();
-  for (let index = 0; index < floaters.length; index += 1) {
-    const dot = floaters[index];
-    const angle = dot.angle + time * dot.speed;
-    const radius = dot.radius + Math.sin(time * 0.62 + dot.phase) * 0.1;
-    const x = Math.cos(angle) * radius;
-    const z = Math.sin(angle) * radius * dot.flatten;
-    const y = dot.y + Math.sin(time * 0.8 + dot.phase) * 0.14;
-    const projected = projectPoint(x, y, z);
-    const size = Math.max(2.4, dot.size * scale * projected.persp);
-    cubes.push({
-      x: projected.x,
-      y: projected.y,
-      size,
-      fill: paletteFill(dot.palette, 0.74 + projected.persp * 0.14),
-      depth: projected.depth,
-    });
-  }
-
   cubes.sort((a, b) => a.depth - b.depth);
 
-  const dust = floaters
-    .filter((_, index) => index % 6 === 0)
-    .map((dot) => {
-      const angle = dot.angle + dot.phase * 0.4;
-      const z = Math.sin(angle) * dot.radius * 0.4;
-      const projected = projectPoint(
-        Math.cos(angle) * dot.radius * 0.9,
-        dot.y * 0.9,
-        z,
-      );
-      return {
-        x: projected.x,
-        y: projected.y,
-        size: Math.max(2, dot.size * scale * 1.7 * projected.persp),
-        fill: paletteFill(dot.palette, 0.66 + projected.persp * 0.12),
-        opacity: 0.45 + projected.persp * 0.18,
-      };
-    });
-
-  return { strokes, cubes, dust };
+  return { strokes, cubes };
 }
