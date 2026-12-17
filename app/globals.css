@@ -1520,15 +1520,19 @@ html[data-motion="on"] .hero__scroll-line::after {
 
 @keyframes orbit-spin {
   from {
-    transform: rotate(-20deg);
+    transform: rotate(-30deg);
   }
   to {
-    transform: rotate(340deg);
+    transform: rotate(330deg);
   }
 }
 
-html[data-motion="on"] .portrait-orbit {
-  animation: orbit-spin 26s linear infinite;
+@supports (animation-timeline: view()) {
+  html[data-motion="on"] .portrait-orbit {
+    animation: orbit-spin linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
 }
 
 .portrait {
