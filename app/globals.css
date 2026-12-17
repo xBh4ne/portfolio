@@ -457,6 +457,12 @@ html[data-motion="on"] .scene-in {
   margin-bottom: -0.14em;
 }
 
+.about__title .line-mask,
+.contact__title .line-mask {
+  padding-top: 0.12em;
+  margin-top: -0.12em;
+}
+
 .line-inner {
   display: block;
 }
@@ -543,7 +549,7 @@ html[data-motion="on"] .scene-in {
   html[data-motion="on"] .reveal-scale,
   html[data-motion="on"] .reveal-blur {
     animation-timeline: view();
-    animation-range: entry 0% entry 86%;
+    animation-range: entry 0% entry 60%;
     animation-fill-mode: both;
     animation-timing-function: linear;
   }
@@ -572,7 +578,7 @@ html[data-motion="on"] .scene-in {
   html[data-motion="on"] .reveal-tilt {
     animation-name: reveal-tilt;
     animation-timeline: view();
-    animation-range: entry 0% entry 90%;
+    animation-range: entry 0% entry 60%;
     animation-fill-mode: both;
     animation-timing-function: linear;
   }
@@ -914,7 +920,12 @@ html[data-motion="off"] .scroll-progress {
   inset: 0 0 auto 0;
   z-index: 50;
   padding-top: max(0.85rem, env(safe-area-inset-top));
+  background: transparent;
   pointer-events: none;
+}
+
+.site-header--scrolled {
+  background: var(--bg);
 }
 
 .header-bar {
@@ -1689,7 +1700,7 @@ html[data-motion="on"] .hero__scroll-line::after {
   html[data-motion="on"] .reveal-clip {
     animation: clip-reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 78%;
+    animation-range: entry 0% entry 60%;
   }
 }
 

@@ -7,21 +7,13 @@ import type { BlurTextProps } from "./BlurText";
 type AnimatedTextProps = {
   text: string;
   className?: string;
-  effect?: BlurTextProps["effect"];
-  direction?: BlurTextProps["direction"];
   delay?: number;
-  blur?: number;
-  distance?: number;
 };
 
 export default function AnimatedText({
   text,
   className = "",
-  effect = "blur",
-  direction = "bottom",
-  delay = 55,
-  blur = 8,
-  distance = 26,
+  delay = 38,
 }: AnimatedTextProps) {
   const { enabled } = useMotionPreference();
   const fallbackRef = useRef<HTMLParagraphElement>(null);
@@ -79,13 +71,12 @@ export default function AnimatedText({
       text={text}
       className={className}
       animateBy="words"
-      effect={effect}
-      direction={direction}
-      delay={delay}
-      blur={blur}
-      distance={distance}
       trigger="view"
-      stepDuration={0.55}
+      delay={delay}
+      stepDuration={0.6}
+      easing={[0.22, 1, 0.36, 1]}
+      animationFrom={{ opacity: 0, y: 14 }}
+      animationTo={[{ opacity: 1, y: 0 }]}
     />
   );
 }

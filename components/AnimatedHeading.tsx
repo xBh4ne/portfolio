@@ -9,6 +9,7 @@ type AnimatedHeadingProps = {
   className?: string;
   effect?: ScrollFloatProps["effect"];
   splitBy?: ScrollFloatProps["splitBy"];
+  order?: ScrollFloatProps["order"];
   stagger?: number;
   smoothing?: number;
   fromColor?: string;
@@ -19,6 +20,7 @@ export default function AnimatedHeading({
   className = "",
   effect = "float",
   splitBy = "chars",
+  order = "start",
   stagger = 0.035,
   smoothing = 0.4,
   fromColor = "#d9a441",
@@ -80,6 +82,7 @@ export default function AnimatedHeading({
       textClassName="scroll-float__text"
       effect={effect}
       splitBy={splitBy}
+      order={order}
       stagger={stagger}
       smoothing={smoothing}
       fromColor={fromColor}

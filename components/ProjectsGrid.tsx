@@ -36,7 +36,7 @@ export default function ProjectsGrid({ t }: { t: Translations }) {
           <AnimatedHeading
             className="section-head__title"
             text={t.projects.title}
-            effect="wave"
+            effect="float"
           />
           <AnimatedText
             className="section-head__desc"
