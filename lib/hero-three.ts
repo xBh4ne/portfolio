@@ -207,14 +207,14 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
 
   const orbitTilt = new Group();
   orbitTilt.rotation.set(1.06, 0, 0.4);
-  scene.add(orbitTilt);
+  sculpture.add(orbitTilt);
 
-  const ORBIT_RADIUS = 1.8;
-  const ringGeometry = new TorusGeometry(ORBIT_RADIUS, 0.0095, 6, 160);
+  const ORBIT_RADIUS = 2.02;
+  const ringGeometry = new TorusGeometry(ORBIT_RADIUS, 0.006, 6, 160);
   const ringMaterial = new MeshBasicMaterial({
     color: 0xf2eee6,
     transparent: true,
-    opacity: 0.62,
+    opacity: 0.55,
     depthTest: false,
     depthWrite: false,
   });
@@ -224,7 +224,7 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   orbitTilt.add(ring);
 
   const satellite = new Mesh(cubeGeometry, materials.gold);
-  satellite.scale.setScalar(RIBBON_CUBE_SIZE * 1.02);
+  satellite.scale.setScalar(RIBBON_CUBE_SIZE * 0.96);
   orbitTilt.add(satellite);
 
   const dummy = new Object3D();
@@ -427,21 +427,34 @@ export function mountHeroScene(container: HTMLElement): HeroSceneHandle | null {
   }
 
   function resize() {
-    const width = container.clientWidth;
-    const height = container.clientHeight;
-    if (width < 2 || height < 2) return;
+    const baseW = container.clientWidth;
+    const baseH = container.clientHeight;
+    if (baseW < 2 || baseH < 2) return;
 
-    const ratio = width < 520 ? PIXEL_RATIO_MOBILE : PIXEL_RATIO_DESKTOP;
+    const compact = baseW < 520;
+    const bleedX = compact ? 28 : 78;
+    const bleedY = compact ? 20 : 42;
+    const width = baseW + bleedX * 2;
+    const height = baseH + bleedY * 2;
+
+    const ratio = compact ? PIXEL_RATIO_MOBILE : PIXEL_RATIO_DESKTOP;
     const dpr = Math.min(window.devicePixelRatio || 1, ratio);
 
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
+    canvas.style.left = `${-bleedX}px`;
+    canvas.style.top = `${-bleedY}px`;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
 
     camera.aspect = width / height;
     const halfTan = Math.tan((CAMERA_FOV * Math.PI) / 360);
-    const baseZ = width < 520 ? 7.5 : CAMERA_BASE_Z;
-    const fitWidthZ = 3.6 / (2 * halfTan * camera.aspect);
-    camera.position.set(0, 0, Math.max(baseZ, fitWidthZ));
+    const baseAspect = baseW / baseH;
+    const baseZ = Math.max(
+      compact ? 7.5 : CAMERA_BASE_Z,
+      3.6 / (2 * halfTan * baseAspect),
+    );
+    camera.position.set(0, 0, baseZ * (height / baseH));
     camera.updateProjectionMatrix();
 
     if (!running) {
