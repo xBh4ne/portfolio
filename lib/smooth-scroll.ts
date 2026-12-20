@@ -14,9 +14,11 @@ type SmoothScrollInstance = {
 };
 
 let instance: SmoothScrollInstance | null = null;
+let locked = false;
 
 export function setSmoothScrollInstance(next: SmoothScrollInstance | null) {
   instance = next;
+  if (next && locked) next.stop();
 }
 
 export function scrollToPosition(
@@ -29,7 +31,8 @@ export function scrollToPosition(
   return true;
 }
 
-export function lockSmoothScroll(locked: boolean) {
+export function lockSmoothScroll(next: boolean) {
+  locked = next;
   if (!instance) return;
   if (locked) instance.stop();
   else instance.start();

@@ -9,10 +9,12 @@ import PixelBurst from "@/components/PixelBurst";
 import RevealController from "@/components/RevealController";
 import ScrollCinematics from "@/components/ScrollCinematics";
 import ScrollProgress from "@/components/ScrollProgress";
+import SitePreloader from "@/components/SitePreloader";
 import SmoothScroll from "@/components/SmoothScroll";
 import { COOKIE_INIT_SCRIPT } from "@/lib/cookie-script";
 import { fontVariables } from "@/lib/fonts";
 import { MOTION_INIT_SCRIPT } from "@/lib/motion-script";
+import { PRELOADER_INIT_SCRIPT } from "@/lib/preloader-script";
 import { PROJECTS_VIEW_INIT_SCRIPT } from "@/lib/projects-view";
 import {
   GITHUB_URL,
@@ -220,11 +222,13 @@ export default async function RootLayout({
   return (
     <html lang={lang} className={fontVariables} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: PRELOADER_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: MOTION_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: COOKIE_INIT_SCRIPT }} />
         <script
           dangerouslySetInnerHTML={{ __html: PROJECTS_VIEW_INIT_SCRIPT }}
         />
+        <SitePreloader label={t.common.loading} />
         <a className="skip-link" href="#main-content">
           {t.common.skipToContent}
         </a>

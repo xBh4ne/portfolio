@@ -50,7 +50,7 @@ export function PixelMark({ className }: IconProps) {
           fill="currentColor"
         />
       ))}
-      <rect x="21.7" y="-0.4" width="1.6" height="1.6" fill="#e8b24c" />
+      <rect x="21.7" y="-0.4" width="1.6" height="1.6" fill="var(--accent)" />
     </svg>
   );
 }
