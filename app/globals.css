@@ -2593,18 +2593,12 @@ html[data-projects-view="list"] .project-tile--featured .project-tile__footer {
 }
 
 @media (max-width: 760px) {
+  .projects .section-head {
+    margin-bottom: 1.35rem;
+  }
+
   .projects-toolbar {
-    justify-content: flex-end;
-  }
-
-  .projects-toolbar__label {
     display: none;
-  }
-
-  .view-switch__btn {
-    min-height: 44px;
-    padding: 0 0.9rem;
-    font-size: 0.74rem;
   }
 
   html[data-projects-view="list"] .project-tile,

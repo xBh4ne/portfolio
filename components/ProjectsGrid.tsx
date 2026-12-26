@@ -17,8 +17,10 @@ import imgRecap from "@/app/assets/projects/recap.webp";
 import imgSarnano from "@/app/assets/projects/sarnanocomix.webp";
 import imgStudentspace from "@/app/assets/projects/studentspace.webp";
 import {
+  isMobileProjectsViewport,
+  PROJECTS_MOBILE_QUERY,
   type ProjectsView,
-  readProjectsView,
+  readStoredProjectsView,
   setProjectsView,
 } from "@/lib/projects-view";
 import type { Translations } from "@/locales";
@@ -62,10 +64,25 @@ export default function ProjectsGrid({
   const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
-    setViewState(readProjectsView());
+    const media = window.matchMedia(PROJECTS_MOBILE_QUERY);
+    const syncView = () => {
+      if (media.matches) {
+        document.documentElement.dataset.projectsView = "grid";
+        setViewState("grid");
+        return;
+      }
+      const next = readStoredProjectsView();
+      document.documentElement.dataset.projectsView = next;
+      setViewState(next);
+    };
+
+    syncView();
+    media.addEventListener("change", syncView);
+    return () => media.removeEventListener("change", syncView);
   }, []);
 
   const handleViewChange = (next: ProjectsView) => {
+    if (isMobileProjectsViewport()) return;
     setProjectsView(next);
     setViewState(next);
   };
