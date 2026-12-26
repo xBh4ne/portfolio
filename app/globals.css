@@ -953,7 +953,7 @@ html[data-preloader="on"] .site-preloader {
   display: inline-flex;
   align-items: baseline;
   font-family: var(--font-pixel);
-  font-size: 0.9rem;
+  font-size: 1.06rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -3508,7 +3508,7 @@ html[data-motion="off"] .pixel-burst-layer {
   }
 
   .brand__name {
-    font-size: 0.78rem;
+    font-size: 0.9rem;
   }
 
   .lang-switch {
@@ -3642,7 +3642,7 @@ html[data-motion="off"] .pixel-burst-layer {
 
 @media (max-width: 380px) {
   .site-header .brand__name {
-    font-size: 0.68rem;
+    font-size: 0.78rem;
   }
 
   .hero__buttons > .magnetic {
