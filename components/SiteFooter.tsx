@@ -5,7 +5,6 @@ import type { Lang, Translations } from "@/locales";
 import AnimatedWordmark from "./AnimatedWordmark";
 import CookiePreferencesButton from "./CookiePreferencesButton";
 import { SocialIcon } from "./icons/BrandIcons";
-import { PixelMark } from "./icons/PixelMark";
 
 const FOOTER_NAV_IDS = new Set(["about", "services", "projects", "contact"]);
 
@@ -25,9 +24,6 @@ export default function SiteFooter({
       <div className="shell">
         <div className="footer__top reveal-up">
           <a href="#home" className="brand" aria-label={t.navbar.logo}>
-            <span className="brand__mark" aria-hidden="true">
-              <PixelMark className="brand__pixel" />
-            </span>
             <span className="brand__name">{t.navbar.logo}</span>
           </a>
 

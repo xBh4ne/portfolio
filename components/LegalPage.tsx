@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { LEGAL_LINKS, LEGAL_SLUGS, type LegalPageContent } from "@/lib/legal";
 import type { Lang, Translations } from "@/locales";
-import { PixelMark } from "./icons/PixelMark";
 import LanguageSwitch from "./LanguageSwitch";
 
 type LegalPageProps = {
@@ -24,9 +23,6 @@ export default function LegalPage({
       <header className="legal-header">
         <div className="shell legal-header__bar">
           <Link href={`/${lang}`} className="brand" aria-label="Jason Bini">
-            <span className="brand__mark" aria-hidden="true">
-              <PixelMark className="brand__pixel" />
-            </span>
             <span className="brand__name">Jason Bini</span>
           </Link>
           <div className="legal-header__actions">

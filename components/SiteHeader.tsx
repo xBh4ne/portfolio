@@ -7,8 +7,8 @@ import { useMotionPreference } from "@/lib/motion-preference";
 import { SOCIAL_LABELS } from "@/lib/site";
 import { lockSmoothScroll, scrollToPosition } from "@/lib/smooth-scroll";
 import type { Lang, Translations } from "@/locales";
+import BrandName from "./BrandName";
 import { SocialIcon } from "./icons/BrandIcons";
-import { PixelMark } from "./icons/PixelMark";
 import LanguageSwitch from "./LanguageSwitch";
 import MotionToggle from "./MotionToggle";
 
@@ -146,10 +146,7 @@ export default function SiteHeader({
         <div className="shell">
           <div className="header-bar">
             <a href="#home" className="brand" aria-label={navbar.logo}>
-              <span className="brand__mark" aria-hidden="true">
-                <PixelMark className="brand__pixel" />
-              </span>
-              <span className="brand__name">{navbar.logo}</span>
+              <BrandName text={navbar.logo} idle={!menuOpen} />
             </a>
 
             <div className="header-actions">
@@ -204,10 +201,7 @@ export default function SiteHeader({
                     className="brand"
                     onClick={(event) => handleNavigate(event, "home")}
                   >
-                    <span className="brand__mark" aria-hidden="true">
-                      <PixelMark className="brand__pixel" />
-                    </span>
-                    <span className="brand__name">{navbar.logo}</span>
+                    <BrandName text={navbar.logo} idle={menuOpen} />
                   </a>
                   <button
                     ref={closeRef}

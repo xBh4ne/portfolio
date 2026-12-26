@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { lockSmoothScroll } from "@/lib/smooth-scroll";
-import { PixelMark } from "./icons/PixelMark";
 
 const MIN_VISIBLE_MS = 650;
 const MAX_LOAD_WAIT_MS = 8000;
@@ -158,9 +157,6 @@ export default function SitePreloader({ label }: { label: string }) {
       aria-hidden="true"
     >
       <div className="site-preloader__inner">
-        <div className="site-preloader__mark">
-          <PixelMark className="site-preloader__pixel" />
-        </div>
         <p className="site-preloader__name">Jason Bini</p>
         <p className="site-preloader__status">
           <span className="site-preloader__pixels">
