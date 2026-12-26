@@ -243,16 +243,8 @@
         "tags": ["Web app", "C#", "ASP.NET Core"]
       },
       {
-        "name": "MiniTask",
-        "description": "A full-stack task manager built as a learning project: React 19 and Vite on the frontend, a Spring Boot REST API and PostgreSQL on the backend. It includes a panel that logs every HTTP request between UI and server.",
-        "year": 2026,
-        "url": "https://github.com/xBh4ne/minitask",
-        "source": "github",
-        "tags": ["Web app", "React", "Spring Boot"]
-      },
-      {
         "name": "Niccolò",
-        "description": "A responsive portfolio site for game developer Niccolò, built with Next.js and Tailwind CSS. It has a project carousel, platform badges and an “About Me” section written in Markdown. I focused on speed, a clean interface and SEO metadata.",
+        "description": "A portfolio site for game developer Niccolò, built with Next.js. It showcases games and tools made with Unity and Godot, a blog and contact details in a warm, minimal look; I focused on speed, a clean interface and SEO metadata.",
         "year": 2026,
         "url": "https://niccololucozzi.space",
         "source": "site",

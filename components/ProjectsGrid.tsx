@@ -11,7 +11,6 @@ import { type CSSProperties, useEffect, useState } from "react";
 import imgEasyweather from "@/app/assets/projects/easyweather.webp";
 import imgHackhub from "@/app/assets/projects/hackhub.webp";
 import imgHoverbox from "@/app/assets/projects/hoverbox.webp";
-import imgMinitask from "@/app/assets/projects/minitask.webp";
 import imgNiccolo from "@/app/assets/projects/niccolo.webp";
 import imgOstudio from "@/app/assets/projects/ostudio.webp";
 import imgRecap from "@/app/assets/projects/recap.webp";
@@ -42,7 +41,6 @@ const PROJECT_IMAGES: Record<string, StaticImageData> = {
   HackHub: imgHackhub,
   StudentSpace: imgStudentspace,
   EasyWeather: imgEasyweather,
-  MiniTask: imgMinitask,
   Niccolò: imgNiccolo,
   Ostudio: imgOstudio,
   "Sarnano Comix": imgSarnano,
