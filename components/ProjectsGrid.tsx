@@ -1,13 +1,22 @@
 "use client";
 
-import { ArrowUpRight, LayoutGrid, List as ListIcon } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  LayoutGrid,
+  List as ListIcon,
+} from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
+import imgEasyweather from "@/app/assets/projects/easyweather.webp";
+import imgHackhub from "@/app/assets/projects/hackhub.webp";
 import imgHoverbox from "@/app/assets/projects/hoverbox.webp";
+import imgMinitask from "@/app/assets/projects/minitask.webp";
 import imgNiccolo from "@/app/assets/projects/niccolo.webp";
 import imgOstudio from "@/app/assets/projects/ostudio.webp";
 import imgRecap from "@/app/assets/projects/recap.webp";
 import imgSarnano from "@/app/assets/projects/sarnanocomix.webp";
+import imgStudentspace from "@/app/assets/projects/studentspace.webp";
 import {
   type ProjectsView,
   readProjectsView,
@@ -16,7 +25,10 @@ import {
 import type { Translations } from "@/locales";
 import AnimatedHeading from "./AnimatedHeading";
 import AnimatedText from "./AnimatedText";
+import { GitHubIcon } from "./icons/BrandIcons";
 import Magnetic from "./Magnetic";
+
+const INITIAL_VISIBLE = 5;
 
 const TILE_REVEALS = [
   "reveal-scale",
@@ -27,6 +39,10 @@ const TILE_REVEALS = [
 ];
 
 const PROJECT_IMAGES: Record<string, StaticImageData> = {
+  HackHub: imgHackhub,
+  StudentSpace: imgStudentspace,
+  EasyWeather: imgEasyweather,
+  MiniTask: imgMinitask,
   Niccolò: imgNiccolo,
   Ostudio: imgOstudio,
   "Sarnano Comix": imgSarnano,
@@ -41,8 +57,9 @@ export default function ProjectsGrid({
   t: Translations["projects"];
   opensInNewTab: string;
 }) {
-  const items = [...t.items].sort((a, b) => b.year - a.year);
+  const items = t.items;
   const [view, setViewState] = useState<ProjectsView>("grid");
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     setViewState(readProjectsView());
@@ -52,6 +69,9 @@ export default function ProjectsGrid({
     setProjectsView(next);
     setViewState(next);
   };
+
+  const hasMore = items.length > INITIAL_VISIBLE;
+  const visibleItems = expanded ? items : items.slice(0, INITIAL_VISIBLE);
 
   return (
     <section id="projects" className="section projects">
@@ -90,10 +110,20 @@ export default function ProjectsGrid({
         </div>
 
         <div className="projects-grid" id="projects-collection">
-          {items.map((item, index) => {
+          {visibleItems.map((item, index) => {
             const featured = index === 0;
+            const isGithub = item.source === "github";
             const online = Boolean(item.url);
             const image = PROJECT_IMAGES[item.name];
+            const isExtra = index >= INITIAL_VISIBLE;
+            const revealClass = isExtra
+              ? "project-tile--more"
+              : (TILE_REVEALS[index] ?? "reveal-up");
+            const statusText = isGithub
+              ? t.status.openSource
+              : online
+                ? t.status.online
+                : t.status.offline;
             const listSizes = "(max-width: 760px) 104px, 260px";
             const imageSizes =
               view === "list"
@@ -101,11 +131,17 @@ export default function ProjectsGrid({
                 : featured
                   ? "(max-width: 900px) 92vw, (max-width: 1300px) 58vw, 760px"
                   : "(max-width: 900px) 92vw, (max-width: 1300px) 46vw, 620px";
+            const tileStyle = isExtra
+              ? ({
+                  "--more-index": index - INITIAL_VISIBLE,
+                } as CSSProperties)
+              : undefined;
 
             return (
               <article
-                className={`project-tile ${TILE_REVEALS[index] ?? "reveal-up"} ${featured ? "project-tile--featured" : ""}`}
+                className={`project-tile ${revealClass} ${featured ? "project-tile--featured" : ""}`}
                 key={item.name}
+                style={tileStyle}
               >
                 <div className="project-tile__media">
                   <Image
@@ -132,7 +168,7 @@ export default function ProjectsGrid({
                         className={`status-dot ${online ? "" : "status-dot--muted"}`}
                         aria-hidden="true"
                       />
-                      {online ? t.status.online : t.status.offline}
+                      {statusText}
                     </span>
                   </div>
                 </div>
@@ -157,8 +193,16 @@ export default function ProjectsGrid({
                         className={`status-dot ${online ? "" : "status-dot--muted"}`}
                         aria-hidden="true"
                       />
-                      {online ? t.status.online : t.status.offline}
+                      {statusText}
                     </span>
+                  </div>
+
+                  <div className="project-tile__tags">
+                    {item.tags.map((tag) => (
+                      <span className="project-tile__tag" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
                   </div>
 
                   <p className="project-tile__desc">{item.description}</p>
@@ -167,14 +211,27 @@ export default function ProjectsGrid({
                     {item.url ? (
                       <Magnetic strength={featured ? 6 : 4}>
                         <a
-                          className="btn btn--primary btn--sm"
+                          className={`btn btn--primary btn--sm ${isGithub ? "project-tile__github" : ""}`}
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${t.buttons.visit} ${item.name} — ${opensInNewTab}`}
+                          aria-label={
+                            isGithub
+                              ? `${item.name} — ${t.buttons.github} — ${opensInNewTab}`
+                              : `${t.buttons.visit} ${item.name} — ${opensInNewTab}`
+                          }
                         >
-                          {t.buttons.visit}
-                          <ArrowUpRight size={16} aria-hidden="true" />
+                          {isGithub ? (
+                            <>
+                              <GitHubIcon className="project-tile__github-icon" />
+                              {t.buttons.github}
+                            </>
+                          ) : (
+                            <>
+                              {t.buttons.visit}
+                              <ArrowUpRight size={16} aria-hidden="true" />
+                            </>
+                          )}
                         </a>
                       </Magnetic>
                     ) : (
@@ -191,6 +248,21 @@ export default function ProjectsGrid({
             );
           })}
         </div>
+
+        {hasMore ? (
+          <div className="projects-more">
+            <button
+              type="button"
+              className="btn btn--ghost projects-more__btn"
+              aria-expanded={expanded}
+              aria-controls="projects-collection"
+              onClick={() => setExpanded((value) => !value)}
+            >
+              {expanded ? t.more.hide : t.more.show}
+              <ChevronDown size={16} aria-hidden="true" />
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

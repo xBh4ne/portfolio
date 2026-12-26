@@ -195,58 +195,100 @@
   },
   "projects": {
     "title": "Progetti",
-    "description": "Alcuni progetti reali, seguiti dalla prima bozza alla pubblicazione.",
+    "description": "Siti web, web app e backend reali, dal primo prototipo alla pubblicazione.",
     "buttons": {
       "visit": "Visita",
-      "offline": "Offline"
+      "offline": "Offline",
+      "github": "GitHub"
     },
     "status": {
       "online": "Online",
-      "offline": "Offline"
+      "offline": "Offline",
+      "openSource": "Open source"
     },
-    "previewAlt": "anteprima del sito",
+    "previewAlt": "anteprima del progetto",
     "latestLabel": "Ultimo progetto",
-
     "view": {
       "label": "Vista progetti",
       "grid": "Griglia",
       "list": "Lista"
     },
+    "more": {
+      "show": "Mostra altro",
+      "hide": "Mostra meno"
+    },
     "items": [
+      {
+        "name": "HackHub",
+        "description": "Backend REST per gestire hackathon dall'inizio alla fine: autenticazione JWT, team, inviti, sottomissioni, valutazioni dei giudici e proclamazione del vincitore. È costruito con Java 21 e Spring Boot seguendo un'architettura a livelli ispirata alla DDD, con API documentate in una collezione Postman.",
+        "year": 2026,
+        "url": "https://github.com/xBh4ne/hackhub",
+        "source": "github",
+        "tags": ["API REST", "Java", "Spring Boot"]
+      },
+      {
+        "name": "StudentSpace",
+        "description": "Web app self-hosted per studenti universitari italiani: corsi, esami, voti e tasse in un'unica dashboard, con calendario, grafici e modali asincrone. Realizzata con Symfony 7, PostgreSQL, Twig e Tailwind CSS, con link diretti al portale ESSE3 dell'ateneo.",
+        "year": 2026,
+        "url": "https://github.com/xBh4ne/studentSpace",
+        "source": "github",
+        "tags": ["Web app", "Symfony", "PostgreSQL"]
+      },
+      {
+        "name": "EasyWeather",
+        "description": "Web app ASP.NET Core MVC che mostra meteo attuale e previsioni orarie per qualsiasi città: ricerca con suggerimenti live, sfondi video dinamici e un endpoint XML con i dati. Usa le API di OpenWeather ed è pronta per Docker.",
+        "year": 2026,
+        "url": "https://github.com/xBh4ne/easyWeather",
+        "source": "github",
+        "tags": ["Web app", "C#", "ASP.NET Core"]
+      },
+      {
+        "name": "MiniTask",
+        "description": "Task manager full-stack nato come progetto didattico: React 19 e Vite sul frontend, API REST Spring Boot e PostgreSQL sul backend. Include un pannello che registra ogni chiamata HTTP tra interfaccia e server.",
+        "year": 2026,
+        "url": "https://github.com/xBh4ne/minitask",
+        "source": "github",
+        "tags": ["Web app", "React", "Spring Boot"]
+      },
       {
         "name": "Niccolò",
         "description": "Sito portfolio responsive per lo sviluppatore di videogiochi Niccolò, realizzato con Next.js e Tailwind CSS. Ha un carosello dei progetti, badge delle piattaforme e una sezione “Chi sono” scritta in Markdown. Ho lavorato su prestazioni, chiarezza dell'interfaccia e metadati SEO.",
         "year": 2026,
-        "image": "/images/projects/niccolo.png",
-        "url": "https://niccololucozzi.space"
+        "url": "https://niccololucozzi.space",
+        "source": "site",
+        "tags": ["Sito web", "Next.js"]
       },
       {
         "name": "Ostudio",
         "description": "Sito per uno studio di architettura di Venezia. Poche pagine, molto spazio alle immagini, per lasciare parlare i progetti e rispecchiare lo stile dello studio.",
         "year": 2024,
-        "image": "/images/projects/ostudio.png",
-        "url": "https://www.ostudio.it"
+        "url": "https://www.ostudio.it",
+        "source": "site",
+        "tags": ["Sito web"]
       },
       {
         "name": "Sarnano Comix",
         "description": "Sito del festival di fumetto e cultura pop di Sarnano. Programma, ospiti e informazioni pratiche, tutto in un posto solo per organizzare la visita.",
         "year": 2023,
-        "image": "/images/projects/sarnanocomix.png",
-        "url": "https://www.sarnanocomix.it"
+        "url": "https://www.sarnanocomix.it",
+        "source": "site",
+        "tags": ["Sito web"]
       },
       {
         "name": "Hoverbox",
         "description": "Landing page per un piccolo servizio di web design gestito in due. Siti a prezzo fisso, spiegati senza giri di parole.",
         "year": 2022,
-        "image": "/images/projects/hoverbox.png",
-        "url": ""
+        "url": "",
+        "source": "site",
+        "tags": ["Landing page"]
       },
       {
         "name": "Recap",
         "description": "Progetto nato a scuola, durante le ore di informatica. L'idea: capsule del tempo digitali per archiviare i propri ricordi online invece di seppellirli.",
         "year": 2020,
-        "image": "/images/projects/recap.png",
-        "url": ""
+        "url": "",
+        "source": "site",
+        "tags": ["Web app", "Progetto scolastico"]
       }
     ]
   },

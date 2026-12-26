@@ -2357,6 +2357,85 @@ html[data-motion="on"] .project-tile__img {
   display: none;
 }
 
+.project-tile__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.project-tile__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.48rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.project-tile__tag:first-child {
+  border-color: rgba(167, 139, 250, 0.48);
+  background: rgba(167, 139, 250, 0.1);
+  color: var(--accent);
+}
+
+.project-tile__github-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.project-tile__github:hover .project-tile__github-icon {
+  transform: none;
+}
+
+@keyframes project-more-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-motion="on"] .project-tile--more {
+  animation: project-more-in 0.68s var(--ease) both;
+  animation-delay: calc(var(--more-index, 0) * 70ms);
+}
+
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.projects-more__btn {
+  min-width: 190px;
+  border-color: var(--control-border);
+}
+
+.projects-more__btn svg {
+  color: var(--accent);
+  transition: transform 0.3s var(--ease);
+}
+
+.projects-more__btn:hover svg {
+  transform: translateY(2px);
+}
+
+.projects-more__btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.projects-more__btn[aria-expanded="true"]:hover svg {
+  transform: rotate(180deg) translateY(2px);
+}
+
 @keyframes projects-view-grid-in {
   from {
     opacity: 0;
@@ -2457,6 +2536,10 @@ html[data-projects-view="list"] .project-tile__inline-meta {
   margin-bottom: 0.65rem;
 }
 
+html[data-projects-view="list"] .project-tile__tags {
+  margin-bottom: 0.6rem;
+}
+
 html[data-projects-view="list"] .project-tile__desc,
 html[data-projects-view="list"] .project-tile--featured .project-tile__desc {
   max-width: 62ch;
@@ -2500,6 +2583,7 @@ html[data-projects-view="list"] .project-tile--featured .project-tile__footer {
     grid-template-areas:
       "media head"
       "media meta"
+      "tags tags"
       "desc desc"
       "footer footer";
     grid-template-columns: 104px minmax(0, 1fr);
@@ -2549,6 +2633,11 @@ html[data-projects-view="list"] .project-tile--featured .project-tile__footer {
     .project-tile__status {
     padding: 0.3rem 0.45rem;
     font-size: 0.64rem;
+  }
+
+  html[data-projects-view="list"] .project-tile__tags {
+    grid-area: tags;
+    margin-bottom: 0;
   }
 
   html[data-projects-view="list"] .project-tile__desc {
