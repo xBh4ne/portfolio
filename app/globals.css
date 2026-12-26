@@ -41,10 +41,25 @@
 }
 
 html {
+  overflow-x: hidden;
   overflow-x: clip;
   background: var(--bg);
   scrollbar-color: #34312c var(--bg);
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #34312c;
 }
 
 html[data-motion="on"] {
@@ -82,6 +97,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
   overflow-x: clip;
 }
 
@@ -205,6 +221,7 @@ main section:focus {
 
 .section {
   position: relative;
+  overflow: hidden;
   overflow: clip;
   padding-block: clamp(4.25rem, 8vw, 7.5rem);
 }
@@ -289,7 +306,7 @@ html[data-motion="on"] .is-pending .title-anim__char {
 }
 
 html[data-motion="on"] .header-enter {
-  animation: header-drop 0.65s var(--ease) both;
+  animation: header-drop 0.65s var(--ease) backwards;
   animation-delay: 40ms;
 }
 
@@ -928,17 +945,25 @@ html[data-preloader="on"] .site-preloader {
 
 .site-header--scrolled .header-bar {
   border-color: var(--line-strong);
-  background: rgba(18, 18, 20, 0.42);
-  -webkit-backdrop-filter: blur(16px) saturate(1.15);
-  backdrop-filter: blur(16px) saturate(1.15);
+  background: rgba(18, 18, 20, 0.92);
 }
 
-@supports not (
-    (backdrop-filter: blur(1px)) or
-    (-webkit-backdrop-filter: blur(1px))
+@supports (
+    (-webkit-backdrop-filter: blur(1px)) or
+    (backdrop-filter: blur(1px))
   ) {
   .site-header--scrolled .header-bar {
-    background: rgba(18, 18, 20, 0.92);
+    background: rgba(18, 18, 20, 0.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.35);
+    backdrop-filter: blur(24px) saturate(1.35);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header--scrolled .header-bar {
+    background: rgba(18, 18, 20, 0.95);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -1236,7 +1261,9 @@ html[data-motion="on"] .menu-aside {
   position: relative;
   display: flex;
   align-items: center;
+  min-height: 100vh;
   min-height: 100svh;
+  overflow: hidden;
   overflow: clip;
 }
 
@@ -1613,6 +1640,7 @@ html[data-motion="on"] .hero__scroll-line::after {
    ========================================================================== */
 
 .about {
+  overflow: hidden;
   overflow: clip;
 }
 
@@ -1665,7 +1693,7 @@ html[data-motion="on"] .hero__scroll-line::after {
   z-index: 0;
   width: min(112%, calc(100vw - 1rem));
   aspect-ratio: 1;
-  translate: -50% 0;
+  transform: translateX(-50%);
   border: 1px solid var(--line);
   border-radius: 50%;
   pointer-events: none;
@@ -1685,10 +1713,10 @@ html[data-motion="on"] .hero__scroll-line::after {
 
 @keyframes orbit-spin {
   from {
-    transform: rotate(-30deg);
+    transform: translateX(-50%) rotate(-30deg);
   }
   to {
-    transform: rotate(330deg);
+    transform: translateX(-50%) rotate(330deg);
   }
 }
 
@@ -1745,6 +1773,7 @@ html[data-motion="on"] .hero__scroll-line::after {
   z-index: 0;
   filter: brightness(0) invert(1) brightness(0.043);
   pointer-events: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -1846,6 +1875,7 @@ html[data-motion="on"] .hero__scroll-line::after {
 .stack-console {
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  overflow: hidden;
   overflow: clip;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
@@ -1858,6 +1888,7 @@ html[data-motion="on"] .hero__scroll-line::after {
   align-items: flex-start;
   min-height: 450px;
   padding: clamp(1.5rem, 2.8vw, 2.6rem);
+  overflow: hidden;
   overflow: clip;
   border-right: 1px solid var(--line);
   background: var(--bg-elevated);
@@ -2865,6 +2896,7 @@ html[data-projects-view="list"] .project-tile--featured .project-tile__footer {
 .site-footer {
   position: relative;
   z-index: 1;
+  overflow: hidden;
   overflow: clip;
   padding-top: clamp(2rem, 3.6vw, 2.9rem);
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
@@ -2957,6 +2989,7 @@ html[data-projects-view="list"] .project-tile--featured .project-tile__footer {
   text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
+  -webkit-user-select: none;
   user-select: none;
   color: var(--footer-word);
 }
@@ -3213,6 +3246,7 @@ html[data-motion="off"] .pixel-burst-layer {
 .not-found {
   display: flex;
   align-items: center;
+  min-height: 100vh;
   min-height: 100svh;
   padding-block: 3rem;
 }
