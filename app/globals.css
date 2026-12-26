@@ -2224,6 +2224,10 @@ html[data-projects-view="list"] .view-switch__btn--list {
   transition: transform 0.8s var(--ease);
 }
 
+.project-tile__img--code {
+  object-position: left top;
+}
+
 html[data-motion="on"] .project-tile__img {
   animation: project-img-in 0.75s var(--ease) backwards;
 }
@@ -2470,9 +2474,9 @@ html[data-projects-view="list"] .projects-grid {
 
 html[data-projects-view="list"] .project-tile {
   display: grid;
-  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  grid-template-columns: clamp(240px, 27vw, 360px) minmax(0, 1fr);
   gap: clamp(1.15rem, 2.6vw, 2rem);
-  align-items: center;
+  align-items: stretch;
   padding: clamp(1rem, 2vw, 1.45rem) 0;
   border: 0;
   border-top: 1px solid var(--line);
@@ -2487,15 +2491,15 @@ html[data-projects-view="list"] .project-tile:last-child {
 html[data-projects-view="list"] .project-tile--featured {
   display: grid;
   grid-column: auto;
-  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  grid-template-columns: clamp(240px, 27vw, 360px) minmax(0, 1fr);
   min-height: 0;
 }
 
 html[data-projects-view="list"] .project-tile__media,
 html[data-projects-view="list"] .project-tile--featured .project-tile__media {
   width: 100%;
-  min-height: 0;
-  aspect-ratio: 16 / 10;
+  min-height: 210px;
+  aspect-ratio: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-2);
@@ -2580,7 +2584,7 @@ html[data-projects-view="list"] .project-tile--featured .project-tile__footer {
       "tags tags"
       "desc desc"
       "footer footer";
-    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-columns: 128px minmax(0, 1fr);
     gap: 0.5rem 1rem;
     align-items: start;
     padding: 1.1rem 0;
@@ -2589,6 +2593,7 @@ html[data-projects-view="list"] .project-tile--featured .project-tile__footer {
   html[data-projects-view="list"] .project-tile__media,
   html[data-projects-view="list"] .project-tile--featured .project-tile__media {
     grid-area: media;
+    min-height: 0;
     aspect-ratio: 4 / 3;
     align-self: start;
   }
@@ -2648,7 +2653,7 @@ html[data-projects-view="list"] .project-tile--featured .project-tile__footer {
 @media (max-width: 380px) {
   html[data-projects-view="list"] .project-tile,
   html[data-projects-view="list"] .project-tile--featured {
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
     column-gap: 0.7rem;
   }
 }

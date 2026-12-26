@@ -37,6 +37,8 @@ const TILE_REVEALS = [
   "reveal-left",
 ];
 
+const CODE_PREVIEWS = new Set(["HackHub"]);
+
 const PROJECT_IMAGES: Record<string, StaticImageData> = {
   HackHub: imgHackhub,
   StudentSpace: imgStudentspace,
@@ -149,7 +151,7 @@ export default function ProjectsGrid({
                     placeholder="blur"
                     sizes={imageSizes}
                     quality={82}
-                    className="project-tile__img"
+                    className={`project-tile__img${CODE_PREVIEWS.has(item.name) ? " project-tile__img--code" : ""}`}
                   />
 
                   <div className="project-tile__meta">
