@@ -44,23 +44,28 @@
           "label": "Chi sono"
         },
         {
-          "id": "services",
+          "id": "experience",
           "index": "02",
+          "label": "Esperienze"
+        },
+        {
+          "id": "services",
+          "index": "03",
           "label": "Cosa faccio"
         },
         {
           "id": "stack",
-          "index": "03",
+          "index": "04",
           "label": "Tech stack"
         },
         {
           "id": "projects",
-          "index": "04",
+          "index": "05",
           "label": "Progetti"
         },
         {
           "id": "contact",
-          "index": "05",
+          "index": "06",
           "label": "Contattami"
         }
       ]
@@ -109,6 +114,53 @@
       "Ho fatto stage in VIVI Autoparts, dove mi sono occupato del sito WordPress, di PHP e delle prestazioni, e in SIS Group, tra gestione dei contenuti e SEO. Ho iniziato perché mi affascinava l'idea di usare internet per raccontare storie, creare connessioni e far crescere attività reali. Quella curiosità è diventata il mio lavoro. Oggi tratto ogni progetto come un caso a sé e continuo a studiare."
     ],
     "portraitAlt": "Ritratto in bianco e nero di Jason Bini"
+  },
+  "experience": {
+    "title": "Esperienze",
+    "description": "Gli stage in VIVI Autoparts e SIS Group e il percorso di studi tra Camerino e San Severino Marche.",
+    "workLabel": "Lavoro",
+    "educationLabel": "Formazione",
+    "gradeLabel": "Voto finale",
+    "work": [
+      {
+        "date": "Set — Nov 2025",
+        "tag": "Stage",
+        "title": "VIVI Autoparts",
+        "subtitle": "Tolentino · WordPress, PHP e prestazioni",
+        "points": [
+          "Riprogettazione del sito aziendale su WordPress.",
+          "Personalizzazione di tema e funzionalità con PHP.",
+          "Ottimizzazione delle immagini e miglioramento delle prestazioni."
+        ]
+      },
+      {
+        "date": "Feb — Apr 2021",
+        "tag": "Stage",
+        "title": "SIS Group",
+        "subtitle": "Tolentino · Contenuti, WordPress e SEO",
+        "points": [
+          "Semplificazione del flusso di pubblicazione e gestione dei contenuti.",
+          "Supporto alla personalizzazione di siti web WordPress.",
+          "Ottimizzazione SEO di struttura e contenuti."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "date": "2022 — 2026",
+        "tag": "Laurea",
+        "title": "Informatica per la Comunicazione Digitale",
+        "subtitle": "Università degli Studi di Camerino (UNICAM)",
+        "grade": "96/110"
+      },
+      {
+        "date": "2017 — 2022",
+        "tag": "Diploma",
+        "title": "Diploma tecnico",
+        "subtitle": "ITTS E. Divini · San Severino Marche",
+        "grade": "82/100"
+      }
+    ]
   },
   "features": [
     {

@@ -44,23 +44,28 @@
           "label": "About me"
         },
         {
-          "id": "services",
+          "id": "experience",
           "index": "02",
+          "label": "Experience"
+        },
+        {
+          "id": "services",
+          "index": "03",
           "label": "What I do"
         },
         {
           "id": "stack",
-          "index": "03",
+          "index": "04",
           "label": "Tech stack"
         },
         {
           "id": "projects",
-          "index": "04",
+          "index": "05",
           "label": "Projects"
         },
         {
           "id": "contact",
-          "index": "05",
+          "index": "06",
           "label": "Contact me"
         }
       ]
@@ -109,6 +114,53 @@
       "I interned at VIVI Autoparts, where I worked on the company's WordPress site with PHP and improved its performance, and at SIS Group, handling content workflow and SEO. I got into web development because I liked the idea of using the internet to tell stories, connect people and help real businesses grow. That curiosity became my job. Today I treat every project as its own problem, and I keep studying."
     ],
     "portraitAlt": "Black and white portrait of Jason Bini"
+  },
+  "experience": {
+    "title": "Experience",
+    "description": "My internships at VIVI Autoparts and SIS Group, and my studies between Camerino and San Severino Marche.",
+    "workLabel": "Work",
+    "educationLabel": "Education",
+    "gradeLabel": "Final grade",
+    "work": [
+      {
+        "date": "Sep — Nov 2025",
+        "tag": "Internship",
+        "title": "VIVI Autoparts",
+        "subtitle": "Tolentino · WordPress, PHP and performance",
+        "points": [
+          "Contributed to the redesign of the company website on WordPress.",
+          "Customised the theme and features with PHP.",
+          "Optimised images and improved site performance."
+        ]
+      },
+      {
+        "date": "Feb — Apr 2021",
+        "tag": "Internship",
+        "title": "SIS Group",
+        "subtitle": "Tolentino · Content, WordPress and SEO",
+        "points": [
+          "Simplified the content publishing and management workflow.",
+          "Supported WordPress website customisation.",
+          "Improved SEO across site structure and content."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "date": "2022 — 2026",
+        "tag": "Degree",
+        "title": "Digital Communication Computer Science",
+        "subtitle": "University of Camerino (UNICAM)",
+        "grade": "96/110"
+      },
+      {
+        "date": "2017 — 2022",
+        "tag": "Diploma",
+        "title": "Technical diploma",
+        "subtitle": "ITTS E. Divini · San Severino Marche",
+        "grade": "82/100"
+      }
+    ]
   },
   "features": [
     {

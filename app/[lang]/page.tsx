@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
+import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
 import ProjectsGrid from "@/components/ProjectsGrid";
 import SectionRail from "@/components/SectionRail";
@@ -39,6 +40,7 @@ export default async function HomePage({
         <Hero t={t} />
         <StatsBand t={t} />
         <About t={t} />
+        <Experience t={t} />
         <Services t={t} />
         <TechStack t={t} />
         <ProjectsGrid t={t.projects} opensInNewTab={t.common.opensInNewTab} />

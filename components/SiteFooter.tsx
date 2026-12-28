@@ -6,7 +6,13 @@ import AnimatedWordmark from "./AnimatedWordmark";
 import CookiePreferencesButton from "./CookiePreferencesButton";
 import { SocialIcon } from "./icons/BrandIcons";
 
-const FOOTER_NAV_IDS = new Set(["about", "services", "projects", "contact"]);
+const FOOTER_NAV_IDS = new Set([
+  "about",
+  "experience",
+  "services",
+  "projects",
+  "contact",
+]);
 
 export default function SiteFooter({
   lang,
