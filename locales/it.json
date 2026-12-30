@@ -117,48 +117,53 @@
   },
   "experience": {
     "title": "Esperienze",
-    "description": "Gli stage in VIVI Autoparts e SIS Group e il percorso di studi tra Camerino e San Severino Marche.",
+    "description": "Il percorso dal 2017 a oggi tra formazione e stage, con durate e tappe sulla linea del tempo.",
+    "timelineLabel": "Percorso",
+    "milestonesLabel": "Tappe",
+    "axisLabel": "Tempo",
+    "nowLabel": "Ora",
+    "scrollHint": "Scorri",
     "workLabel": "Lavoro",
     "educationLabel": "Formazione",
     "gradeLabel": "Voto finale",
     "work": [
       {
-        "date": "Set — Nov 2025",
-        "tag": "Stage",
-        "title": "VIVI Autoparts",
-        "subtitle": "Tolentino · WordPress, PHP e prestazioni",
-        "points": [
-          "Riprogettazione del sito aziendale su WordPress.",
-          "Personalizzazione di tema e funzionalità con PHP.",
-          "Ottimizzazione delle immagini e miglioramento delle prestazioni."
-        ]
+        "date": "Feb — Apr 2021",
+        "duration": "3 mesi",
+        "title": "SIS Group",
+        "subtitle": "Stage · Contenuti, WordPress e SEO",
+        "start": 2021.083,
+        "end": 2021.333,
+        "align": "start"
       },
       {
-        "date": "Feb — Apr 2021",
-        "tag": "Stage",
-        "title": "SIS Group",
-        "subtitle": "Tolentino · Contenuti, WordPress e SEO",
-        "points": [
-          "Semplificazione del flusso di pubblicazione e gestione dei contenuti.",
-          "Supporto alla personalizzazione di siti web WordPress.",
-          "Ottimizzazione SEO di struttura e contenuti."
-        ]
+        "date": "Set — Nov 2025",
+        "duration": "3 mesi",
+        "title": "VIVI Autoparts",
+        "subtitle": "Stage · WordPress, PHP e prestazioni",
+        "start": 2025.667,
+        "end": 2025.917,
+        "align": "end"
       }
     ],
     "education": [
       {
-        "date": "2022 — 2026",
-        "tag": "Laurea",
-        "title": "Informatica per la Comunicazione Digitale",
-        "subtitle": "Università degli Studi di Camerino (UNICAM)",
-        "grade": "96/110"
+        "date": "2017 — 2022",
+        "duration": "5 anni",
+        "title": "ITTS E. Divini",
+        "subtitle": "Diploma tecnico · San Severino Marche",
+        "grade": "82/100",
+        "start": 2017,
+        "end": 2022
       },
       {
-        "date": "2017 — 2022",
-        "tag": "Diploma",
-        "title": "Diploma tecnico",
-        "subtitle": "ITTS E. Divini · San Severino Marche",
-        "grade": "82/100"
+        "date": "2022 — 2026",
+        "duration": "4 anni",
+        "title": "Università di Camerino",
+        "subtitle": "Informatica per la Comunicazione Digitale",
+        "grade": "96/110",
+        "start": 2022,
+        "end": 2026
       }
     ]
   },

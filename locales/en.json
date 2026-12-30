@@ -117,48 +117,53 @@
   },
   "experience": {
     "title": "Experience",
-    "description": "My internships at VIVI Autoparts and SIS Group, and my studies between Camerino and San Severino Marche.",
+    "description": "The path from 2017 to today across education and internships, with durations and milestones on a timeline.",
+    "timelineLabel": "Timeline",
+    "milestonesLabel": "Milestones",
+    "axisLabel": "Time",
+    "nowLabel": "Now",
+    "scrollHint": "Swipe",
     "workLabel": "Work",
     "educationLabel": "Education",
     "gradeLabel": "Final grade",
     "work": [
       {
-        "date": "Sep — Nov 2025",
-        "tag": "Internship",
-        "title": "VIVI Autoparts",
-        "subtitle": "Tolentino · WordPress, PHP and performance",
-        "points": [
-          "Contributed to the redesign of the company website on WordPress.",
-          "Customised the theme and features with PHP.",
-          "Optimised images and improved site performance."
-        ]
+        "date": "Feb — Apr 2021",
+        "duration": "3 months",
+        "title": "SIS Group",
+        "subtitle": "Internship · Content and SEO",
+        "start": 2021.083,
+        "end": 2021.333,
+        "align": "start"
       },
       {
-        "date": "Feb — Apr 2021",
-        "tag": "Internship",
-        "title": "SIS Group",
-        "subtitle": "Tolentino · Content, WordPress and SEO",
-        "points": [
-          "Simplified the content publishing and management workflow.",
-          "Supported WordPress website customisation.",
-          "Improved SEO across site structure and content."
-        ]
+        "date": "Sep — Nov 2025",
+        "duration": "3 months",
+        "title": "VIVI Autoparts",
+        "subtitle": "Internship · WordPress and PHP",
+        "start": 2025.667,
+        "end": 2025.917,
+        "align": "end"
       }
     ],
     "education": [
       {
-        "date": "2022 — 2026",
-        "tag": "Degree",
-        "title": "Digital Communication Computer Science",
-        "subtitle": "University of Camerino (UNICAM)",
-        "grade": "96/110"
+        "date": "2017 — 2022",
+        "duration": "5 years",
+        "title": "ITTS E. Divini",
+        "subtitle": "Technical diploma · San Severino Marche",
+        "grade": "82/100",
+        "start": 2017,
+        "end": 2022
       },
       {
-        "date": "2017 — 2022",
-        "tag": "Diploma",
-        "title": "Technical diploma",
-        "subtitle": "ITTS E. Divini · San Severino Marche",
-        "grade": "82/100"
+        "date": "2022 — 2026",
+        "duration": "4 years",
+        "title": "University of Camerino",
+        "subtitle": "Digital Communication Computer Science",
+        "grade": "96/110",
+        "start": 2022,
+        "end": 2026
       }
     ]
   },

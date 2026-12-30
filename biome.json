@@ -52,7 +52,7 @@
   },
   "overrides": [
     {
-      "includes": ["components/LegalPage.tsx"],
+      "includes": ["components/LegalPage.tsx", "components/Experience.tsx"],
       "linter": {
         "rules": {
           "a11y": {
