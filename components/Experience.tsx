@@ -97,14 +97,10 @@ export default function Experience({ t }: { t: Translations }) {
           >
             <div className="timeline__canvas">
               <div className="timeline__row timeline__row--axis">
-                <div className="timeline__row-label timeline__row-label--axis">
-                  <span className="timeline__row-index" aria-hidden="true">
-                    {"//"}
-                  </span>
-                  <span className="timeline__row-name">
-                    {experience.axisLabel}
-                  </span>
-                </div>
+                <div
+                  className="timeline__row-label timeline__row-label--axis"
+                  aria-hidden="true"
+                />
                 <div className="timeline__lane timeline__lane--axis">
                   <div className="timeline__ticks" aria-hidden="true">
                     {AXIS_YEARS.map((year) => (
