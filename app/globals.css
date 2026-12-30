@@ -1841,46 +1841,7 @@ html[data-motion="on"] .hero__scroll-line::after {
 }
 
 .timeline__row {
-  display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
-}
-
-.timeline__row + .timeline__row {
-  border-top: 1px solid var(--line);
-}
-
-.timeline__row-label {
-  position: sticky;
-  left: 0;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.35rem;
-  min-width: 0;
-  padding: 1rem 0.95rem;
-  border-right: 1px solid var(--line);
-  background: var(--bg);
-}
-
-.timeline__row-label--axis {
-  padding-block: 0.55rem;
-}
-
-.timeline__row-index {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  color: var(--accent);
-}
-
-.timeline__row-name {
-  font-size: 0.92rem;
-  font-weight: 550;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  display: block;
 }
 
 .timeline__lane {
@@ -2183,18 +2144,6 @@ html[data-motion="on"] .hero__scroll-line::after {
 
   .timeline__lane--work {
     height: 264px;
-  }
-
-  .timeline__row {
-    grid-template-columns: 104px minmax(0, 1fr);
-  }
-
-  .timeline__row-label {
-    padding: 0.9rem 0.75rem;
-  }
-
-  .timeline__row-name {
-    font-size: 0.85rem;
   }
 
   .timeline__edu-title {

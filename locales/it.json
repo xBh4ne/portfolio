@@ -120,8 +120,6 @@
     "description": "Il percorso dal 2017 a oggi tra formazione e stage, con durate e tappe sulla linea del tempo.",
     "timelineLabel": "Percorso",
     "nowLabel": "Ora",
-    "workLabel": "Lavoro",
-    "educationLabel": "Formazione",
     "gradeLabel": "Voto finale",
     "work": [
       {
