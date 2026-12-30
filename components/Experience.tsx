@@ -73,7 +73,6 @@ function EducationEntryCard({
 
 export default function Experience({ t }: { t: Translations }) {
   const { experience } = t;
-  const milestones = experience.work.length + experience.education.length;
 
   return (
     <section id="experience" className="section experience">
@@ -106,28 +105,6 @@ export default function Experience({ t }: { t: Translations }) {
             className="timeline__corner timeline__corner--br"
             aria-hidden="true"
           />
-
-          <div className="timeline__bar">
-            <div className="timeline__bar-group">
-              <span className="timeline__pulse" aria-hidden="true" />
-              <span className="timeline__bar-label">
-                {experience.timelineLabel}
-              </span>
-              <span className="timeline__bar-sep" aria-hidden="true">
-                /
-              </span>
-              <span className="timeline__bar-range">2017 — 2026</span>
-            </div>
-            <div className="timeline__bar-group timeline__bar-group--meta">
-              <span className="timeline__bar-count">
-                {String(milestones).padStart(2, "0")}{" "}
-                {experience.milestonesLabel}
-              </span>
-              <span className="timeline__bar-swipe" aria-hidden="true">
-                {experience.scrollHint} →
-              </span>
-            </div>
-          </div>
 
           <section
             className="timeline__scroll"
