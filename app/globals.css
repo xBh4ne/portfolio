@@ -1932,30 +1932,13 @@ html[data-motion="on"] .hero__scroll-line::after {
   transform: none;
 }
 
-.timeline__now-label {
-  position: absolute;
-  top: 9px;
-  padding-right: 7px;
-  transform: translateX(-100%);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
+.timeline__tick--now {
   color: var(--accent);
 }
 
-.timeline__now-label::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: 5px;
-  height: 5px;
+.timeline__tick--now::before {
   background: var(--accent);
-  box-shadow: 0 0 8px rgba(167, 139, 250, 0.8);
-  transform: translateY(-50%);
+  opacity: 0.8;
 }
 
 .timeline__now-line {

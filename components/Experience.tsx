@@ -5,7 +5,7 @@ import AnimatedText from "./AnimatedText";
 
 const AXIS_START = 2017;
 const AXIS_END = 2027;
-const NOW = 2026.92;
+const NOW = 2026.85;
 const AXIS_YEARS = Array.from(
   { length: AXIS_END - AXIS_START },
   (_, index) => AXIS_START + index,
@@ -93,7 +93,7 @@ export default function Experience({ t }: { t: Translations }) {
             className="timeline__scroll"
             aria-label={experience.timelineLabel}
             tabIndex={0}
-            data-lenis-prevent
+            data-lenis-prevent-horizontal
           >
             <div className="timeline__canvas">
               <div className="timeline__row timeline__row--axis">
@@ -117,7 +117,7 @@ export default function Experience({ t }: { t: Translations }) {
                       </span>
                     ))}
                     <span
-                      className="timeline__now-label"
+                      className="timeline__tick timeline__tick--now"
                       style={{ left: pct(NOW) }}
                     >
                       {experience.nowLabel}
