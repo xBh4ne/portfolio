@@ -89,23 +89,6 @@ export default function Experience({ t }: { t: Translations }) {
         </div>
 
         <div className="timeline reveal-up">
-          <span
-            className="timeline__corner timeline__corner--tl"
-            aria-hidden="true"
-          />
-          <span
-            className="timeline__corner timeline__corner--tr"
-            aria-hidden="true"
-          />
-          <span
-            className="timeline__corner timeline__corner--bl"
-            aria-hidden="true"
-          />
-          <span
-            className="timeline__corner timeline__corner--br"
-            aria-hidden="true"
-          />
-
           <section
             className="timeline__scroll"
             aria-label={experience.timelineLabel}
