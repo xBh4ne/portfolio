@@ -1,6 +1,6 @@
-JB Dot modifications: Copyright 2027 Jason Bini (condensed square-dot derivative of Doto)
+JB Dot modifications: Copyright 2027 Jason Bini (condensed halftone dot-matrix derivative of Big Shoulders)
 
-Copyright 2024 The Doto Project Authors (https://github.com/oliverlalan/Doto)
+Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

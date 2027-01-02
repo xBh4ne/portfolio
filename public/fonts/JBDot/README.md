@@ -1,13 +1,13 @@
 # JB Dot
 
-Personal dot-matrix display typeface for Jason Bini's portfolio.
+Personal grunge dot-matrix display typeface for Jason Bini's portfolio.
 
 - **Family:** JB Dot
 - **Style:** Regular (single static weight)
-- **Glyphs:** 320 (Latin + Latin Extended, full numerals 0–9, punctuation, accents)
+- **Glyphs:** 332 (Basic Latin, Latin-1, Latin Extended-A, punctuation, accents, full numerals 0–9)
 - **Formats:** `JBDot-Regular.woff2` (web), `JBDot-Regular.ttf` (desktop)
 - **Licence:** SIL Open Font License 1.1 — see `OFL.txt`
-- **Built on:** Doto by Óliver Lalan (OFL 1.1), instantiated at wght 900 / ROND 0, condensed to 78% horizontally and renamed. Modifications Copyright 2027 Jason Bini.
+- **Built on:** Big Shoulders by Patric King / The Big Shoulders Project Authors (OFL 1.1), instantiated at opsz 72 / wght 800, scaled horizontally 108%, re-rendered with an original ordered-dither halftone stipple treatment on a 20-unit grid and renamed. Modifications Copyright 2027 Jason Bini.
 
 ## Web usage
 
