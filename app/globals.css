@@ -1,13 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "PP Kyoto";
-  src: url("/fonts/PPKyoto-Bold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 /* ==========================================================================
    Tokens
    ========================================================================== */
@@ -31,7 +23,7 @@
   --radius-lg: 0px;
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
-  --font-display: "PP Kyoto", ui-serif, Georgia, serif;
+  --font-display: var(--font-doto, "Doto"), ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --shell-max: 1440px;
   --gutter: clamp(1.15rem, 4vw, 4rem);
