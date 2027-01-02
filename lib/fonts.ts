@@ -1,4 +1,4 @@
-import { Geist_Mono, Instrument_Sans } from "next/font/google";
+import { Doto, Geist_Mono, Instrument_Sans } from "next/font/google";
 
 export const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -13,6 +13,16 @@ export const geistMono = Geist_Mono({
   display: "swap",
 });
 
-export const fontVariables = [instrumentSans.variable, geistMono.variable].join(
-  " ",
-);
+export const doto = Doto({
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["ROND"],
+  variable: "--font-doto",
+  display: "swap",
+});
+
+export const fontVariables = [
+  instrumentSans.variable,
+  geistMono.variable,
+  doto.variable,
+].join(" ");
