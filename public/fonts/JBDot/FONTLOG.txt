@@ -1,0 +1,35 @@
+FONTLOG for JB Dot
+==================
+
+Family: JB Dot
+Style: Regular (static display face)
+Version: 1.000
+Date: 2027-01-02
+Author of modifications: Jason Bini (https://www.jasonbini.dev)
+Base typeface: Doto by Óliver Lalan (https://github.com/oliverlalan/Doto), SIL Open Font License 1.1
+
+What is JB Dot?
+---------------
+JB Dot is a personal dot-matrix display typeface built for Jason Bini's portfolio.
+It has a complete Latin and Latin Extended character set, including proportional
+numerals, punctuation and accented letters. It is intended for display use only:
+hero lettering, brand wordmark, stats figures, preloader and footer wordmark.
+
+Changes from the base (Doto)
+----------------------------
+- Instantiated the variable font at weight 900 (wght=900) and square dot shape
+  (ROND=0).
+- Condensed glyph outlines and advances horizontally to 78% (x-scale 0.78),
+  giving tall condensed square-dot letterforms.
+- Frozen to a single static Regular style (OS/2 weight class 400, regular flags).
+- Renamed the family to "JB Dot" (new family, full name, PostScript name and
+  unique ID); removed the base trademark record; kept the base copyright notice
+  (which also credits the original project and designer), and added the
+  modification copyright.
+- No outlines, widths, spacing or kerning were taken from any third-party
+  commercial typeface.
+
+Licence
+-------
+SIL Open Font License 1.1. See OFL.txt. The base Doto copyright and licence
+notice are retained. JB Dot modifications are Copyright 2027 Jason Bini.
