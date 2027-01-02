@@ -1,4 +1,4 @@
-import { Geist_Mono, Instrument_Sans } from "next/font/google";
+import { Geist_Mono, Instrument_Sans, Silkscreen } from "next/font/google";
 
 export const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -13,6 +13,15 @@ export const geistMono = Geist_Mono({
   display: "swap",
 });
 
-export const fontVariables = [instrumentSans.variable, geistMono.variable].join(
-  " ",
-);
+export const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-pixel",
+  display: "swap",
+});
+
+export const fontVariables = [
+  instrumentSans.variable,
+  geistMono.variable,
+  silkscreen.variable,
+].join(" ");
