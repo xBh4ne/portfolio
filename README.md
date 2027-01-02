@@ -20,33 +20,33 @@ Personal portfolio of **Jason Bini**, Fullstack Developer based in Tolentino (MC
 
 ## Highlights
 
-- **Editorial-tech design** — solid near-black surfaces, warm off-white type and a muted purple accent. Instrument Sans carries the reading hierarchy and italic emphasis, Geist Mono is reserved for small metadata, and Doto (dot-matrix) appears only on the most prominent display text: hero headline, stats figures, footer wordmark, brand and preloader.
+- **Editorial-tech design** — solid near-black surfaces, warm off-white type and a muted purple accent. Instrument Sans carries the reading hierarchy and italic emphasis, Geist Mono is reserved for small metadata, and DOTLED (dot-matrix) appears only on the most prominent display text: hero headline, footer wordmark, brand and preloader.
 - **Reviewed against no-slop-ui** — no glassmorphism, no decorative gradients, glows or gradient text, no pill buttons or oversized radii, no eyebrow-label template and no decorative marquee. Controls use 6–8px radii, framed work uses 12px radii.
 - **Bilingual static routes** — `/it` (default) and `/en`, fully rendered on the server with localized metadata, `hreflang`, canonical URLs, sitemap alternates and JSON-LD.
 - **Motion with an off switch** — on every load the hero plays a full entrance where each piece arrives differently (header drops in, intro slides from the left, the kicker skews in, `FULLSTACK` letters drop from below with alternating tilt, `DEVELOPER` letters slide in from the right, the paragraph blurs up from bottom-left, actions enter from bottom-right, the scroll cue rises, the 3D hero scene scales/rotates in from the right and the canvas constellation fades up). Scroll reveals alternate between rise, slide-left, slide-right, scale, tilt and blur; Lenis adds lerp-based wheel smoothing with eased anchor/menu navigation (paused while the menu is open); React Bits `ScrollFloat` animates the section titles with a gold-to-ivory scroll-scrubbed split, and React Bits `BlurText` reveals the section descriptions word by word; GSAP + ScrollTrigger handle the hero copy drift, the service row highlight that follows the reading line and the stats pop-in; plus a kinetic hero title (letters react to the pointer on desktop and wave on touch), a pixel-constellation canvas, a lazy-loaded Three.js pixel-ribbon sculpture (instanced rounded cubes with gold accents, environment lighting, orbiting ring and satellite, pointer parallax, drag to spin with inertia, click/tap pulse, static SVG fallback while loading or when motion is off), orbit rotation and portrait clip reveal, a lighter footer with an always-on per-letter wave wordmark (CSS transform only, still when the page is idle), staggered menu entrance, magnetic CTAs, custom cursor, pixel burst on click, project tiles that reveal in different directions on a reverse-chronological grid with the latest project as a wide featured tile, an interactive tech-stack console with per-technology detail panel and icons, count-up stats and a fixed section rail with active section tracking. A header toggle disables every non-essential animation (CSS and JS alike) and persists in `localStorage`; with motion off the Three.js, Lenis, GSAP and React Bits modules are never loaded and plain static fallbacks stay visible. `prefers-reduced-motion` is respected by default.
-- **Mobile-first performance** — Server Components by default, lazy-loaded Motion features, three self-hosted font families (Doto only on display text), AVIF/WebP responsive images, native touch scrolling and smooth scrolling layered on native scroll position. Production build audited with Lighthouse: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** on mobile and desktop (local throttled audit, December 2026).
+- **Mobile-first performance** — Server Components by default, lazy-loaded Motion features, three self-hosted font families (DOTLED only on display text), AVIF/WebP responsive images, native touch scrolling and smooth scrolling layered on native scroll position. Production build audited with Lighthouse: **100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** on mobile and desktop (local throttled audit, December 2026).
 - **Accessible interactions** — projects shown as a full grid in reverse-chronological order (latest project as a wide featured tile above the smaller tiles), focus-trapped full-screen menu, visible focus rings, skip link, native form validation and a custom bilingual 404 page.
 - **SEO complete** — localized Open Graph/Twitter images, favicons, web manifest, `robots.txt`, localized sitemap and structured data (`Person`, `WebSite`, `ProfilePage`).
 
 ## Tech Stack
 
-| Technology                                                             | Purpose                                                                          |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| [Next.js 16](https://nextjs.org/) (App Router, Turbopack)              | Application framework                                                            |
-| [React 19](https://react.dev/) + React Compiler                        | UI and rendering                                                                 |
-| [TypeScript](https://www.typescriptlang.org/)                          | Type safety                                                                      |
-| [Tailwind CSS 4](https://tailwindcss.com/) + CSS variables             | Layout and styling                                                               |
-| [Motion 15](https://motion.dev/) (`LazyMotion` + `m`)                  | Menu overlay transitions                                                         |
-| CSS scroll-driven animations                                           | Zero-JS scroll reveals                                                           |
-| [Three.js](https://threejs.org/)                                       | Interactive 3D hero sculpture (lazy-loaded)                                      |
-| [Lenis](https://lenis.darkroom.engineering/)                           | Smooth scrolling (lazy-loaded, disabled when motion is off)                      |
-| [GSAP](https://gsap.com/) + ScrollTrigger                              | Scroll cinematics (loaded on first scroll intent)                                |
-| [React Bits](https://reactbits.dev/)                                   | `ScrollFloat` headings and `BlurText` descriptions (copied source)               |
-| [Lucide React](https://lucide.dev/)                                    | Functional icons                                                                 |
-| [next/font](https://nextjs.org/docs/app/api-reference/components/font) | Self-hosted Instrument Sans (roman + italic), Geist Mono and Doto (display only) |
-| [Biome](https://biomejs.dev/)                                          | Linting and formatting                                                           |
-| [pnpm](https://pnpm.io/)                                               | Package management                                                               |
-| [Vercel](https://vercel.com/)                                          | Deployment and image optimization                                                |
+| Technology                                                             | Purpose                                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Next.js 16](https://nextjs.org/) (App Router, Turbopack)              | Application framework                                                              |
+| [React 19](https://react.dev/) + React Compiler                        | UI and rendering                                                                   |
+| [TypeScript](https://www.typescriptlang.org/)                          | Type safety                                                                        |
+| [Tailwind CSS 4](https://tailwindcss.com/) + CSS variables             | Layout and styling                                                                 |
+| [Motion 15](https://motion.dev/) (`LazyMotion` + `m`)                  | Menu overlay transitions                                                           |
+| CSS scroll-driven animations                                           | Zero-JS scroll reveals                                                             |
+| [Three.js](https://threejs.org/)                                       | Interactive 3D hero sculpture (lazy-loaded)                                        |
+| [Lenis](https://lenis.darkroom.engineering/)                           | Smooth scrolling (lazy-loaded, disabled when motion is off)                        |
+| [GSAP](https://gsap.com/) + ScrollTrigger                              | Scroll cinematics (loaded on first scroll intent)                                  |
+| [React Bits](https://reactbits.dev/)                                   | `ScrollFloat` headings and `BlurText` descriptions (copied source)                 |
+| [Lucide React](https://lucide.dev/)                                    | Functional icons                                                                   |
+| [next/font](https://nextjs.org/docs/app/api-reference/components/font) | Self-hosted Instrument Sans (roman + italic), Geist Mono and DOTLED (display only) |
+| [Biome](https://biomejs.dev/)                                          | Linting and formatting                                                             |
+| [pnpm](https://pnpm.io/)                                               | Package management                                                                 |
+| [Vercel](https://vercel.com/)                                          | Deployment and image optimization                                                  |
 
 ## Project Structure
 
@@ -139,8 +139,8 @@ The reference images in `public/images/stack/` are locally generated code/UI scr
 
 ## Fonts
 
-- **Instrument Sans**, **Geist Mono** and **Doto** (display only): Google Fonts, SIL Open Font License 1.1, self-hosted via `next/font`.
-- **Doto** is a variable dot-matrix display typeface by Óliver Lalan ([Google Fonts](https://fonts.google.com/specimen/Doto)).
+- **Instrument Sans** and **Geist Mono**: Google Fonts, SIL Open Font License 1.1, self-hosted via `next/font`.
+- **DOTLED** (display only): dot-matrix typeface by [Billy Argel Fonts](https://billyargel.blogspot.com/), self-hosted from `public/fonts/DOTLED.woff2`. Free for personal use only; a commercial license is required from Billy Argel before any commercial use. Numerals in the demo font are promotional glyphs, so stats figures use Instrument Sans.
 
 ## Compliance and accessibility
 
